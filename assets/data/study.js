@@ -9,7 +9,9 @@
   const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const subj = () => (typeof MODE !== 'undefined' ? MODE : 'econ');
-  const terms = () => { try { return subj() === 'biz' ? BIZTERMS : (subj() === 'ess' ? ESSTERMS : GLOSS); } catch (e) { return []; } };
+  // Flashcards you made from slides (studio-plus.js) come first, then the subject's key terms.
+  const myCards = () => { try { const a = JSON.parse(localStorage.getItem('econ-cards-v1') || '[]'); return Array.isArray(a) ? a.filter(c => c && c.s === subj() && c.f && c.b).map(c => [esc(c.f), esc(c.b), 'Your card']) : []; } catch (e) { return []; } };
+  const terms = () => { let base = []; try { base = subj() === 'biz' ? BIZTERMS : (subj() === 'ess' ? ESSTERMS : GLOSS); } catch (e) { base = []; } return myCards().concat(base); };
   const tid = t => subj() + ':term:' + t[0];
   const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   let srsCur = null, srsShow = false, clzCur = null, clzRes = null, timer = { left: 0, run: false, h: null, paper: null };

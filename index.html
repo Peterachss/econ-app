@@ -514,6 +514,32 @@ h1,h2,h3{text-wrap:balance}
 html.pal-open{overflow:hidden}
 tr.pal-hit td{background:#e9f1ec}
 @media (max-width:560px){.pal-wrap{padding:8px}.pal{max-height:88vh}.pal-foot{display:none}}
+.stp-tabs{display:flex;flex:none;border-bottom:1px solid #cfe3d5;padding:0 14px}
+.stp-tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 12px 8px;margin:0 0 -1px;font:600 14px var(--sans);color:#14513a;cursor:pointer;min-height:40px}
+.stp-tabs button.on{color:#0a3324;border-bottom-color:#0a3324}
+.stp-tabs button:focus-visible{outline:2px solid #2a8f60;outline-offset:-2px}
+.sst-notes.stp-topic-on>:not(.stp-tabs):not(.stp-topic){display:none!important}
+.stp-topic{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 16px 20px;font-size:15px;line-height:1.55;color:#0a3324}
+.stp-topic h4{font:700 18px var(--serif,Georgia,serif);margin:4px 0 6px}.stp-topic h5{font:700 15px var(--sans);margin:16px 0 4px}
+.stp-topic img,.stp-topic svg{max-width:100%;height:auto}.stp-topic table{font-size:13px}
+.stp-basic{background:#e9f1ec;padding:10px 12px;margin:10px 0}.stp-basic ul{margin:6px 0 0;padding-left:18px}
+.stp-none{color:#14513a}
+.stp-card{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 14px;margin:8px 14px 0;background:#f6f7f4;border:1px solid #cfe3d5}
+.stp-card[hidden]{display:none}
+.stp-card label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--sans);color:#14513a}
+.stp-card textarea{font:400 14px var(--sans);padding:6px 8px;border:1px solid #cfe3d5;border-radius:0;resize:vertical;color:#0a3324}
+.stp-card div{display:flex;gap:8px}
+.sst-stage.stp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:16px}
+.stp-split .stp-cmp{grid-column:1;grid-row:1/3;margin:0;min-width:0;display:flex;flex-direction:column}
+.stp-split .sst-frame{grid-column:2;grid-row:1;width:100%;max-width:100%}
+.stp-split .sst-cap{grid-column:2;grid-row:2;width:100%}
+.stp-cmp-f{aspect-ratio:16/9;background:#fff;border:2px solid #2a8f60;overflow:hidden}
+.stp-cmp-f img{width:100%;height:100%;object-fit:contain;display:block}
+.stp-cmp figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 0;font:600 13px var(--sans);color:#14513a}
+.stp-cmp figcaption button{flex:none}
+@media (max-width:760px){.sst-stage.stp-split{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px}.stp-split .stp-cmp{grid-column:1;grid-row:1}.stp-split .sst-frame{grid-column:1;grid-row:2}.stp-split .sst-cap{grid-column:1;grid-row:3}}
+#s-studio:fullscreen{background:#fff;width:100%;height:100%}
+#sst-stx mark{background:#9cc98b;color:#000}
 </style>
 
 </head><body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
@@ -537,17 +563,18 @@ tr.pal-hit td{background:#e9f1ec}
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./assets/ess-slides/manifest.js"></script>
-<script src="./assets/econ-slides/manifest.js"></script>
-<script src="./assets/biz-slides/manifest.js"></script>
-<script src="./assets/photos/manifest.js"></script>
-<script src="./assets/data/basic-econ.js"></script>
-<script src="./assets/data/basic-biz.js"></script>
-<script src="./assets/data/basic-ess.js"></script>
-<script src="./assets/data/calc.js"></script>
-<script src="./assets/data/study.js"></script>
-<script src="./assets/data/progress.js"></script>
-<script src="./assets/data/palette.js"></script>
+<script src="./assets/ess-slides/manifest.js?v=371ba9b0"></script>
+<script src="./assets/econ-slides/manifest.js?v=873b549b"></script>
+<script src="./assets/biz-slides/manifest.js?v=55c2a555"></script>
+<script src="./assets/photos/manifest.js?v=2c5e751d"></script>
+<script src="./assets/data/basic-econ.js?v=78dd5f92"></script>
+<script src="./assets/data/basic-biz.js?v=cc9296a6"></script>
+<script src="./assets/data/basic-ess.js?v=d358cb0a"></script>
+<script src="./assets/data/calc.js?v=684daaa4"></script>
+<script src="./assets/data/study.js?v=e74e3081"></script>
+<script src="./assets/data/progress.js?v=8a85cb08"></script>
+<script src="./assets/data/palette.js?v=7fcbbdd8"></script>
+<script src="./assets/data/studio-plus.js?v=14075907"></script>
 <script>
 
 /* ===== language switch (English default, Vietnamese optional) ===== */
@@ -2087,6 +2114,7 @@ function stuEl(){let el=document.getElementById('s-studio');if(el)return el;
  fr.addEventListener('pointerdown',e=>{if(STU.zoom===1||e.pointerType!=='mouse')return;pan={x:e.clientX,y:e.clientY,l:fr.scrollLeft,t:fr.scrollTop};try{fr.setPointerCapture(e.pointerId)}catch(x){}fr.classList.add('panning')});
  fr.addEventListener('pointermove',e=>{if(!pan)return;fr.scrollLeft=pan.l-(e.clientX-pan.x);fr.scrollTop=pan.t-(e.clientY-pan.y)});
  const endPan=()=>{pan=null;fr.classList.remove('panning')};fr.addEventListener('pointerup',endPan);fr.addEventListener('pointercancel',endPan);
+ if(window.STUPLUS)STUPLUS.init(el);
  return el}
 function stuBuildList(){const f=STU.filt==='all'?'':STU.filt;STU.list=getFilteredSlides(STU.tid,STU.chap,STU.sq,STU.sb,f);
  if(!STU.list.length&&!f&&!STU.find&&(STU.sq||STU.chap!==-1)){STU.sq='';STU.chap=-1;STU.list=getFilteredSlides(STU.tid,-1,'',STU.sb)}
@@ -2106,6 +2134,7 @@ function stuShow(first){const s=STU.list[STU.i],deck=STU.deck,sb=STU.sb,n=STU.li
  const film=document.getElementById('sst-film'),old=film.querySelector('.sst-th.on');if(old){old.classList.remove('on');old.removeAttribute('aria-current');old.tabIndex=-1}
  const th=film.querySelector('[data-sti="'+STU.i+'"]');if(th){th.classList.add('on');th.setAttribute('aria-current','true');th.tabIndex=0;const left=th.offsetLeft-(film.clientWidth-th.offsetWidth)/2;if(film.scrollTo)film.scrollTo({left:Math.max(0,left),behavior:first||stuReduced()?'auto':'smooth'});else film.scrollLeft=Math.max(0,left)}
  try{const last=slideLast();last[sb]={tid:STU.tid,pno:s[0]};localStorage.setItem(SLAST_KEY,JSON.stringify(last))}catch(e){}
+ if(window.STUPLUS)STUPLUS.onShow(s);
  if(n>1)[(STU.i+1)%n,(STU.i-1+n)%n].forEach(j=>{const pre=new Image();pre.src=slidePath(STU.tid,STU.list[j][0],sb)})}
 function stuStep(d){const n=STU.list.length;if(!n)return;STU.i=((STU.i+d)%n+n)%n;stuShow(false)}
 function stuGo(i){if(!STU.list.length)return;STU.i=Math.max(0,Math.min(STU.list.length-1,i));stuShow(false)}
@@ -2592,7 +2621,7 @@ function welcomeEss(){
 function syncEss(){return '<div class="card notes">'+refCrumb+'<h1>Sync log</h1><p class="what">ESS Topics 1.1-1.3 and 2.1-2.5 (SL only) imported from your ESS folder and IB ESS Guide 2024.</p></div>'}
 function welcomeHTML(){return MODE==='biz'?welcomeBiz():(MODE==='ess'?welcomeEss():welcomeEcon())}
 function syncHTML(){return MODE==='biz'?syncBiz():(MODE==='ess'?syncEss():syncEcon())}
-Object.assign(VIDICT,{'Search everything':'Tìm mọi thứ','Up and down to move, Enter to open, Esc to close':'Lên/xuống để chọn, Enter để mở, Esc để đóng','Results':'Kết quả','All topics':'Tất cả chủ đề','SL only':'Chỉ SL','HL extension':'Phần mở rộng HL','Not started':'Chưa bắt đầu','Reviewing':'Đang ôn','Confident':'Tự tin','Understandings checklist':'Bảng kiểm kiến thức','Business understandings checklist':'Bảng kiểm kiến thức Kinh doanh','Understanding':'Kiến thức'});
+Object.assign(VIDICT,{'Topic notes':'Ghi chú chủ đề','Compare':'So sánh','End compare':'Thôi so sánh','Swap':'Đổi chỗ','Full screen':'Toàn màn hình','Exit full screen':'Thoát toàn màn hình','Make flashcard':'Tạo thẻ ghi nhớ','Save flashcard':'Lưu thẻ','Cancel':'Hủy','Question':'Câu hỏi','Answer':'Trả lời','Open the topic page':'Mở trang chủ đề','Flashcard saved. It will come up in Self-test, Due today.':'Đã lưu thẻ. Thẻ sẽ xuất hiện trong Tự kiểm tra, mục Đến hạn hôm nay.','Search everything':'Tìm mọi thứ','Up and down to move, Enter to open, Esc to close':'Lên/xuống để chọn, Enter để mở, Esc để đóng','Results':'Kết quả','All topics':'Tất cả chủ đề','SL only':'Chỉ SL','HL extension':'Phần mở rộng HL','Not started':'Chưa bắt đầu','Reviewing':'Đang ôn','Confident':'Tự tin','Understandings checklist':'Bảng kiểm kiến thức','Business understandings checklist':'Bảng kiểm kiến thức Kinh doanh','Understanding':'Kiến thức'});
 Object.assign(VIDICT,{'Quick slide quiz':'Kiểm tra nhanh slide này','Full quiz':'Làm đầy đủ','All class slides':'Toàn bộ slide bài giảng','ESS class slides':'Toàn bộ slide ESS','Economics class slides':'Toàn bộ slide Kinh tế','Business class slides':'Toàn bộ slide Kinh doanh','Chapters · Player & Grid':'Chương · Trình xem & Lưới','In-app viewer':'Trình xem trong ứng dụng','Chapter':'Chương','Expand':'Mở rộng','Close':'Đóng','Prev':'Trước','Next':'Tiếp','Slide notes':'Ghi chú slide','Hide notes':'Ẩn ghi chú','Show notes':'Hiện ghi chú','Copy notes':'Sao chép ghi chú','Export .md':'Xuất .md','Clear':'Xóa','Notes copied.':'Đã sao chép ghi chú.','Note cleared.':'Đã xóa ghi chú.','No notes for this deck yet.':'Chưa có ghi chú cho bộ slide này.','Could not copy. Use Export .md instead.':'Không sao chép được. Hãy dùng Xuất .md.','Could not export notes.':'Không xuất được ghi chú.','Notes could not be saved in this browser.':'Trình duyệt này không lưu được ghi chú.','Quick recall':'Ôn nhanh','Fill the blank':'Điền vào chỗ trống','Timed exam':'Thi có giờ','Show definition':'Hiện định nghĩa','How well did you know it?':'Bạn nhớ tốt đến đâu?','Again':'Lại','Hard':'Khó','Good':'Tốt','Easy':'Dễ','Check':'Kiểm tra','Next definition':'Định nghĩa tiếp','Missing word':'Từ còn thiếu','Start':'Bắt đầu','Pause':'Tạm dừng','Reset':'Đặt lại','Give me a question':'Cho tôi một câu hỏi','Another question':'Câu hỏi khác','Command terms':'Thuật ngữ lệnh','Time is up.':'Hết giờ.','I got it right':'Tôi trả lời đúng','Still unsure':'Vẫn chưa chắc','New card':'Thẻ mới','Review':'Ôn lại','Calculator':'Máy tính','Calculators':'Máy tính','Change any number and the working updates straight away.':'Đổi bất kỳ số nào, phần lời giải sẽ cập nhật ngay.','Step':'Bước','Working':'Cách tính','Result':'Kết quả','Continue where you left off':'Tiếp tục nơi bạn dừng','Flag':'Gắn cờ','Flagged':'Đã gắn cờ','Noted':'Có ghi chú','My notes':'Ghi chú của tôi','Copy link':'Sao chép liên kết','Copy':'Sao chép','Insert heading':'Chèn tiêu đề','Slide text':'Chữ trên slide','Keyboard shortcuts':'Phím tắt','Link copied.':'Đã sao chép liên kết.','Could not copy the link.':'Không sao chép được liên kết.','No slides match':'Không có slide phù hợp','No slides match.':'Không có slide phù hợp.','Study':'Học','Study tools':'Công cụ học','Sections on this page':'Các phần trong trang','No quiz for this page.':'Trang này chưa có câu hỏi.','Export all notes (.md)':'Xuất toàn bộ ghi chú (.md)','Backup (.json)':'Sao lưu (.json)','Restore (.json)':'Khôi phục (.json)','Backup saved.':'Đã lưu bản sao lưu.','No notes for this subject yet.':'Môn này chưa có ghi chú.','That file is not a valid backup.':'Tệp này không phải bản sao lưu hợp lệ.','Could not read that file.':'Không đọc được tệp này.','That slide link is out of date.':'Liên kết slide này đã cũ.','Could not save the restored notes in this browser.':'Trình duyệt này không lưu được ghi chú đã khôi phục.','Previous or next slide':'Slide trước hoặc sau','First or last slide':'Slide đầu hoặc cuối','Write a note':'Viết ghi chú','Hide or show notes':'Ẩn hoặc hiện ghi chú','Flag the slide for review':'Gắn cờ slide để ôn lại','Jump to a slide or search':'Đến slide hoặc tìm kiếm','Show this list':'Hiện danh sách này','Leave the notes box, then close':'Rời ô ghi chú, rồi đóng','No text was found on this slide.':'Không tìm thấy chữ trên slide này.','Define:':'Định nghĩa:','Next term →':'Câu tiếp →','In one sentence, what is':'Trong một câu, đây là gì:','How do you draw the':'Cách vẽ đồ thị','diagram?':'?','← Prev':'← Trước','Next →':'Tiếp →','No slides match that filter.':'Không có slide nào khớp bộ lọc.','SL understandings checklist (120)':'Bảng kiểm 120 kiến thức SL','Basic understanding (plain English)':'Hiểu cơ bản (dễ hiểu)','Understandings checklist (SL)':'Bảng kiểm kiến thức (SL)','SL understandings checklist':'Bảng kiểm kiến thức SL','Still need to cover':'Chưa nắm vững','Need to cover':'Cần ôn thêm','Class':'Trên lớp','Home':'Ở nhà','Got it':'Đã hiểu','Slide player':'Trình xem từng slide','Grid view':'Xem dạng lưới','Economics':'Kinh tế học','business app':'business app','Human resources':'Nguồn nhân lực','Finance':'Tài chính','Operations':'Vận hành','All courses › DP Business Management':'Tất cả khóa học › DP Quản trị kinh doanh','Every topic in IB Business Management for Grades 11 and 12: key terms, models, formulas and worked examples, imported from your class slides. Notes are in English only for now.':'Mọi chủ đề trong IB Quản trị kinh doanh cho lớp 11 và 12: thuật ngữ chính, mô hình, công thức và ví dụ có lời giải, nhập từ bài giảng trên lớp của bạn. Ghi chú hiện chỉ có tiếng Anh.','- a recall question for every topic':'- một câu hỏi ôn lại cho mỗi chủ đề','- every definition from your slides':'- mọi định nghĩa trong bài giảng của bạn','- every calculation in one place':'- mọi phép tính ở một nơi','Business slides imported from your BUSINESS folder. Text was read from the slide images, so check anything important against the slides.':'Bài giảng Kinh doanh được nhập từ thư mục BUSINESS của bạn. Văn bản được đọc từ ảnh slide, nên hãy đối chiếu với slide những điều quan trọng.','Imported into the app':'Đã nhập vào ứng dụng','Not fully imported':'Chưa nhập đầy đủ','Formula sheet':'Bảng công thức','Subject':'Môn học'});
 const econCrumbF=()=>econCrumb;
 function applyMode(){
