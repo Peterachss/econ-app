@@ -40,8 +40,8 @@
 
   // ---- Expand all / Collapse all, print button ----
   function decorate() {
-    const art = document.querySelector('#main article.art'); if (!art || art.dataset.rd) return;
-    art.dataset.rd = '1';
+    const art = document.querySelector('#main article.art'); if (!art || art.dataset.rdInit) return;
+    art.dataset.rdInit = '1';
     const secs = Array.from(art.querySelectorAll(':scope > section')).filter(s => s.querySelector(':scope > h3'));
     secs.forEach((s, i) => { const h = s.querySelector(':scope > h3'); h.classList.add('rd-h'); h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'true'); if (!s.id) s.id = 'rd-s' + i; h.setAttribute('aria-controls', s.id); });
     const acts = art.querySelector('.acts');

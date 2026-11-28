@@ -1,19 +1,54 @@
-const CACHE = 'econ-app-v11';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './assets/ess-slides/manifest.js', './assets/econ-slides/manifest.js', './assets/biz-slides/manifest.js', './assets/archify/ess-viewer.css', './assets/archify/ess-viewer.js'];
+// Service worker. tools/build.js fills in __VERSION__ (a hash of the precached files) and __ASSETS__.
+// Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
+// Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
+// econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
+const CACHE = 'econ-app-98024484';
+const OFFLINE = 'econ-slides-offline';
+const ASSETS = [
+ "./",
+ "./index.html",
+ "./manifest.webmanifest",
+ "./assets/ess-slides/manifest.js?v=371ba9b0",
+ "./assets/econ-slides/manifest.js?v=873b549b",
+ "./assets/biz-slides/manifest.js?v=55c2a555",
+ "./assets/photos/manifest.js?v=2c5e751d",
+ "./assets/data/basic-econ.js?v=78dd5f92",
+ "./assets/data/basic-biz.js?v=cc9296a6",
+ "./assets/data/basic-ess.js?v=d358cb0a",
+ "./assets/data/calc.js?v=684daaa4",
+ "./assets/data/study.js?v=e74e3081",
+ "./assets/data/progress.js?v=ba3aa918",
+ "./assets/data/palette.js?v=34e84151",
+ "./assets/data/studio-plus.js?v=14075907",
+ "./assets/data/examples.js?v=c898d12a",
+ "./assets/data/reading.js?v=f303d0a4",
+ "./assets/data/offline.js?v=cea34a18",
+ "./assets/archify/ess-viewer.css",
+ "./assets/archify/ess-viewer.js",
+ "./assets/icons/icon-192.png",
+ "./assets/icons/icon-512.png"
+];
+const NETWORK_TIMEOUT_MS = 5000;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+  // cache: 'reload' skips the browser's HTTP cache, so a fresh deploy never precaches an old page.
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map((u) => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== OFFLINE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+
+const isSlide = (url) => /\/assets\/(econ|biz|ess)-slides\/.+\.webp$/.test(url.pathname);
+const keep = (req, res) => {
+  if (res && res.status === 200 && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
+  return res;
+};
+const fromCache = (req) => caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true }));
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -21,21 +56,23 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  if (isSlide(url)) {
+    const saving = req.headers.get('x-offline-save') === '1';
+    e.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => (saving ? res : keep(req, res))).catch(() => new Response('', { status: 503, statusText: 'Offline' })))
+    );
+    return;
+  }
+
+  const network = fetch(req).then((res) => keep(req, res));
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(null), NETWORK_TIMEOUT_MS));
   e.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(req).then((hit) => {
-          if (hit) return hit;
-          if (req.mode === 'navigate') return caches.match('./index.html');
-          return new Response('', { status: 503, statusText: 'Offline' });
-        })
-      )
+    Promise.race([network.catch(() => null), timeout])
+      .then((res) => res || fromCache(req).then((hit) => hit || network))
+      .catch(() => fromCache(req).then((hit) => {
+        if (hit) return hit;
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return new Response('', { status: 503, statusText: 'Offline' });
+      }))
   );
 });

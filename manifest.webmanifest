@@ -1,10 +1,22 @@
 {
-  "name": "Econ App",
+  "name": "IB Revision: Economics, Business, ESS",
   "short_name": "Econ App",
-  "description": "IB Economics HL and SL graphs, notes, formulas, and self-test.",
+  "description": "IB Economics, Business Management and ESS revision: notes, interactive graphs, class slides, formulas and self-test.",
+  "id": "./",
   "start_url": "./#welcome",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0a3324"
+  "background_color": "#f6f7f4",
+  "theme_color": "#0a3324",
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Economics", "url": "./#welcome", "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Business Management", "short_name": "Business", "url": "./#bwelcome", "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ESS", "url": "./#ewelcome", "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Self-test", "url": "./#quiz", "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
 }

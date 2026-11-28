@@ -102,7 +102,7 @@
   let planTopic = '', planConcept = 'Change';
   function bizPage() {
     const ts = topics(); if (!planTopic || !ts.some(t => t.id === planTopic)) planTopic = ts[0] ? ts[0].id : '';
-    const c = CONCEPTS[planConcept], key = planTopic + ':' + planConcept, p = loadPlans(), v = has(p, key) ? p[key] : {};
+    const c = CONCEPTS[planConcept], key = planTopic + ':' + planConcept, p = loadPlans(), v = has(p, key) && p[key] && typeof p[key] === 'object' ? p[key] : {};
     const opts = ts.map(t => '<option value="' + esc(t.id) + '"' + (t.id === planTopic ? ' selected' : '') + '>' + esc(num(t.id) + t.title) + '</option>').join('');
     const tabs = Object.keys(CONCEPTS).map(k => '<button type="button" data-cpt="' + k + '" class="' + (k === planConcept ? 'on' : '') + '" aria-pressed="' + (k === planConcept) + '">' + k + '</button>').join('');
     const field = (f, label, ph) => '<label class="cp-f">' + label + '<textarea data-cpf="' + f + '" rows="3" placeholder="' + esc(ph) + '">' + esc(v[f] || '') + '</textarea></label>';
@@ -134,7 +134,7 @@
   document.addEventListener('change', e => { if (e.target && e.target.id === 'cp-topic') { planTopic = e.target.value; if (typeof show === 'function') show('bizconcepts'); } });
   document.addEventListener('input', e => {
     const f = e.target && e.target.getAttribute && e.target.getAttribute('data-cpf'); if (!f) return;
-    const p = loadPlans(), key = planTopic + ':' + planConcept; if (!has(p, key)) p[key] = {};
+    const p = loadPlans(), key = planTopic + ':' + planConcept; if (!has(p, key) || !p[key] || typeof p[key] !== 'object') p[key] = {};
     if (e.target.value.trim()) p[key][f] = e.target.value; else delete p[key][f];
     if (!Object.keys(p[key]).length) delete p[key];
     try { localStorage.setItem(K_PLAN, JSON.stringify(p)); } catch (x) { if (window.toast) toast('Your plan could not be saved in this browser.'); }

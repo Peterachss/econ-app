@@ -81,7 +81,7 @@
   }
   function matchNorm(qn, hay, words, compact) { let s = 0; for (const t of qn.split(' ')) { const r = tokOK(t, hay, words, compact); if (!r) return 0; s += r; } return s; }
   // Used by the sidebar search: true when the text matches the query in either spelling or in Vietnamese.
-  function textMatch(text, query) { const h = norm(text); return variants(query).some(v => v.split(' ').every(t => h.includes(t))); }
+  function textMatch(text, query) { const h = norm(text); if (!variants(query).length) return true; return variants(query).some(v => v.split(' ').every(t => h.includes(t))); }
 
   // ---- Index (built on first search; rebuilt when your slide notes change) ----
   let INDEX = null, notesSig = '';
@@ -168,18 +168,19 @@
     box.innerHTML = '<div class="pal" role="dialog" aria-modal="true" aria-label="Search everything"><input type="search" class="pal-in" placeholder="Search everything" data-vipl="Tìm mọi thứ" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul><p class="pal-foot">Up and down to move, Enter to open, Esc to close</p></div>';
     document.body.appendChild(box);
     inp = box.querySelector('.pal-in'); list = box.querySelector('.pal-list');
-    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 60); });
-    inp.addEventListener('keydown', e => {
+    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { timer = 0; render(); }, 60); });
+    box.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); render(); choose(active); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (timer) { clearTimeout(timer); timer = 0; render(); } choose(active); }
       else if (e.key === 'Escape') { e.preventDefault(); close(true); }
       else if (e.key === 'Tab') e.preventDefault();
     });
-    box.addEventListener('mousedown', e => { if (e.target === box) close(true); });
+    box.addEventListener('mousedown', e => { if (e.target === box) { close(true); return; } if (e.target !== inp) e.preventDefault(); });
     list.addEventListener('click', e => { const li = e.target.closest('[data-pal]'); if (li) choose(+li.getAttribute('data-pal')); });
   }
   function open(q) {
+    if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (e) { /* not in full screen */ } }
     if (!box) make();
     lastFocus = document.activeElement;
     box.hidden = false; document.documentElement.classList.add('pal-open');

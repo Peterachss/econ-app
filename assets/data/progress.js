@@ -99,7 +99,7 @@
     const st = load(K_BU, {}) || {}, topics = (typeof T !== 'undefined' ? T : []).filter(t => t.unit && t.unit[0] === 'B' && has(BIZUND, t.id)).filter(levelOK);
     let total = 0, got = 0;
     const secs = topics.map(t => {
-      const rows = BIZUND[t.id].map((u, i) => { const k = t.id + ':' + i, s = has(st, k) ? st[k] : {}; total++; if (s.g) got++;
+      const rows = BIZUND[t.id].map((u, i) => { const k = t.id + ':' + i, s = has(st, k) && st[k] && typeof st[k] === 'object' ? st[k] : {}; total++; if (s.g) got++;
         return '<tr class="' + (s.g ? 'und-done' : '') + '"><td>' + esc(u) + '</td>' + ['c', 'h', 'g'].map(f => '<td class="und-c"><input type="checkbox" class="und-chk" data-bu="' + k + '" data-buf="' + f + '"' + (s[f] ? ' checked' : '') + ' aria-label="' + (f === 'c' ? 'Covered in class' : f === 'h' ? 'Revised at home' : 'Got it') + ': ' + esc(u) + '"></td>').join('') + '</tr>'; }).join('');
       return '<section><h3><a href="#' + t.id + '">' + esc((typeof NUM !== 'undefined' && NUM[t.id]) || '') + ' ' + esc(t.title) + '</a>' + (t.hl ? ' (HL)' : '') + '</h3><div class="tw"><table class="und-tbl"><tr><th>Understanding</th><th class="und-c">Class</th><th class="und-c">Home</th><th class="und-c">Got it</th></tr>' + rows + '</table></div></section>';
     }).join('');
@@ -118,7 +118,7 @@
   document.addEventListener('change', e => {
     const c = e.target; if (!c.matches || !c.matches('[data-bu]')) return;
     const st = load(K_BU, {}) || {}, k = c.getAttribute('data-bu'), f = c.getAttribute('data-buf');
-    if (!has(st, k)) st[k] = {}; if (c.checked) st[k][f] = 1; else delete st[k][f]; if (!Object.keys(st[k]).length) delete st[k]; save(K_BU, st);
+    if (!has(st, k) || !st[k] || typeof st[k] !== 'object') st[k] = {}; if (c.checked) st[k][f] = 1; else delete st[k][f]; if (!Object.keys(st[k]).length) delete st[k]; save(K_BU, st);
     if (f === 'g') { const row = c.closest('tr'); if (row) row.classList.toggle('und-done', c.checked); const total = document.querySelectorAll('[data-buf="g"]').length, got = document.querySelectorAll('[data-buf="g"]:checked').length, s = document.querySelector('.und-stat'); if (s) { s.textContent = got + ' of ' + total + ' understandings marked "Got it"'; if (window.applyLang) applyLang(s); } }
   });
 
