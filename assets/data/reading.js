@@ -153,76 +153,28 @@
     setTimeout(() => window.print(), 150);
   }
 
-  // ---- Dark theme, generated from the stylesheet ----
-  const hex = h => { const x = h.replace('#', ''), f = x.length === 3 ? x.split('').map(c => c + c).join('') : x; return 'rgb(' + parseInt(f.slice(0, 2), 16) + ', ' + parseInt(f.slice(2, 4), 16) + ', ' + parseInt(f.slice(4, 6), 16) + ')'; };
-  const mapOf = o => { const m = {}; Object.keys(o).forEach(k => { m[hex(k)] = o[k]; m[k] = o[k]; }); return m; };
-  const BG = mapOf({ '#fff': '#0f261d', '#ffffff': '#0f261d', '#f6f7f4': '#0a1a14', '#e9f1ec': '#14513a', '#cfe3d5': '#1f6b49', '#d4dcd6': '#14513a', '#e6eae7': '#14513a', '#e2e7e3': '#14513a', '#0a3324': '#cfe3d5', '#14513a': '#e9f1ec', '#1f6b49': '#cfe3d5', '#0a2010': '#e9f1ec' });
-  const FG = mapOf({ '#0a3324': '#e9f1ec', '#14513a': '#cfe3d5', '#1f6b49': '#cfe3d5', '#0a2010': '#e9f1ec', '#5d625f': '#cfe3d5', '#56615b': '#cfe3d5', '#fff': '#0a1a14', '#ffffff': '#0a1a14', '#e9f1ec': '#0a3324', '#cfe3d5': '#14513a' });
-  const BD = mapOf({ '#cfe3d5': '#1f6b49', '#d4dcd6': '#1f6b49', '#e6eae7': '#1f6b49', '#e2e7e3': '#1f6b49', '#e9f1ec': '#14513a', '#0a3324': '#cfe3d5', '#14513a': '#cfe3d5', '#1f6b49': '#2a8f60', '#fff': '#0f261d', '#ffffff': '#0f261d' });
-  // Colours not in the palette maps: decide by lightness. Strongly coloured text (errors, warnings) is kept.
-  function rgbOf(c) {
-    if (c[0] === '#') { const x = c.slice(1), f = x.length === 3 ? x.split('').map(ch => ch + ch).join('') : x; return [0, 2, 4].map(i => parseInt(f.slice(i, i + 2), 16)).concat(1); }
-    const n = c.replace(/rgba?\(|\)/g, '').split(',').map(Number); return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
-  }
-  function fallback(c, m) {
-    const [r, g, b, a] = rgbOf(c); if ([r, g, b].some(isNaN) || a < 0.6) return null;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), light = (max + min) / 510, sat = max === min ? 0 : (max - min) / (255 - Math.abs(max + min - 255));
-    if (max === 0) return null; // pure black stays (text on the light highlight)
-    if (m === FG) { if (sat > 0.45 && light > 0.2 && light < 0.8) return null; return light < 0.5 ? '#e9f1ec' : light < 0.75 ? '#cfe3d5' : '#0a1a14'; }
-    if (m === BG) { if (sat > 0.45 && light > 0.2 && light < 0.8) return null; return light > 0.9 ? '#0f261d' : light > 0.6 ? '#14513a' : '#cfe3d5'; }
-    if (m === BD) return light > 0.6 ? '#1f6b49' : '#cfe3d5';
-    return null;
-  }
-  function splitSel(sel) { const out = []; let d = 0, cur = ''; for (const ch of sel) { if (ch === '(') d++; else if (ch === ')') d--; if (ch === ',' && !d) { out.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out; }
-  function scope(sel) { return splitSel(sel).map(s => /^(:root|html)\b/.test(s) ? s.replace(/^(:root|html)/, 'html[data-theme="dark"]') : 'html[data-theme="dark"] ' + s).join(','); }
-  function varMap(name) { if (/bg|surface|warm|^--bg/.test(name)) return BG; if (/line|border/.test(name)) return BD; return FG; }
-  const LIGHT_VARS = [];
-  function darkRules(rules, out) {
-    for (const r of Array.from(rules)) {
-      if (r.cssRules && r.media) { const inner = []; darkRules(r.cssRules, inner); if (inner.length) out.push('@media ' + r.media.mediaText + '{' + inner.join('') + '}'); continue; }
-      // Diagrams stay on a light panel in dark mode, so their own colours are left alone.
-      if (!r.style || !r.selectorText || /print|svg|\.chart|\.idiag|\.key\b|\bkey-|\.nfig/.test(r.selectorText)) continue;
-      const decl = [];
-      for (let i = 0; i < r.style.length; i++) {
-        const p = r.style[i], v = r.style.getPropertyValue(p).trim(), imp = r.style.getPropertyPriority(p) ? ' !important' : '';
-        let m = null;
-        if (p.startsWith('--') && /^:root$/.test(r.selectorText.trim())) LIGHT_VARS.push(p + ':' + v);
-        if (p.startsWith('--')) m = varMap(p);
-        else if (/^background(-color)?$/.test(p)) m = BG;
-        else if (p === 'color' || p === 'caret-color' || p === 'text-decoration-color') m = FG;
-        else if (/border.*color|outline-color|column-rule-color/.test(p)) m = BD;
-        if (!m) continue;
-        let nv = v, hit = false;
-        nv = nv.replace(/rgba?\([^)]*\)|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, c => { const k = c.toLowerCase(); if (Object.prototype.hasOwnProperty.call(m, k)) { hit = true; return m[k]; } const f = fallback(k, m); if (f) { hit = true; return f; } return c; });
-        if (hit) decl.push(p + ':' + nv + imp);
-      }
-      if (decl.length) out.push(scope(r.selectorText) + '{' + decl.join(';') + '}');
-    }
-  }
-  function buildDark() {
-    if (document.getElementById('rd-dark')) return;
-    const out = [];
-    for (const sh of Array.from(document.styleSheets)) { if (sh.ownerNode && sh.ownerNode.id === 'rd-dark') continue; try { darkRules(sh.cssRules, out); } catch (e) { /* stylesheet from another origin */ } }
-    out.push('html[data-theme="dark"],html[data-theme="dark"] body{background:#0a1a14;color:#e9f1ec;color-scheme:dark}',
-      'html[data-theme="dark"] .chart,html[data-theme="dark"] .fig svg,html[data-theme="dark"] .idiag,html[data-theme="dark"] .nfig img{background:#f6f7f4;color-scheme:light;color:#0a3324;' + LIGHT_VARS.join(';') + '}',
-      'html[data-theme="dark"] a{color:#9cc98b}html[data-theme="dark"] mark{background:#9cc98b;color:#000}',
-      'html[data-theme="dark"] .frac .num{border-bottom-color:#e9f1ec}');
-    const st = document.createElement('style'); st.id = 'rd-dark'; st.textContent = '@media screen{' + out.join('\n') + '}'; document.head.appendChild(st);
-  }
+  // ---- Theme: both themes are token sets in src/css/01-tokens.css; this only flips data-theme ----
+  const SVG_OPEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+  const MOON = SVG_OPEN + '<path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>';
+  const SUN = SVG_OPEN + '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
   function theme() { try { return localStorage.getItem(K_THEME) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
   function applyTheme(t) {
-    if (t === 'dark') buildDark();
     document.documentElement.setAttribute('data-theme', t);
-    const b = document.getElementById('rd-theme'); if (b) { b.setAttribute('aria-pressed', t === 'dark'); b.textContent = t === 'dark' ? 'Light' : 'Dark'; lang(b); }
+    const b = document.getElementById('rd-theme'); if (!b) return;
+    const label = t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    b.setAttribute('aria-pressed', String(t === 'dark')); b.setAttribute('aria-label', label); b.title = label;
+    b.innerHTML = t === 'dark' ? SUN : MOON;
   }
   function themeButton() {
     if (document.getElementById('rd-theme')) return;
     const q = document.getElementById('q'); if (!q) return;
-    const b = document.createElement('button'); b.type = 'button'; b.id = 'rd-theme'; b.className = 'rd-theme'; b.setAttribute('aria-label', 'Dark theme'); b.title = 'Switch between light and dark';
+    // Formulas sits beside Self-test as a quiet text control; the theme switch is a small icon button before search.
+    const f = document.createElement('button'); f.type = 'button'; f.className = 'hd-link rd-fbtn'; f.setAttribute('data-rd', 'drawer'); f.textContent = 'Formulas'; f.title = 'Open the formula drawer';
+    const self = document.getElementById('tl1');
+    if (self) self.insertAdjacentElement('afterend', f); else q.insertAdjacentElement('beforebegin', f);
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'rd-theme'; b.className = 'hd-icon rd-theme';
     q.insertAdjacentElement('beforebegin', b);
-    // The formula drawer opens from the header, next to the theme switch, so nothing floats over the notes.
-    const f = document.createElement('button'); f.type = 'button'; f.className = 'rd-theme rd-fbtn'; f.setAttribute('data-rd', 'drawer'); f.textContent = 'Formulas'; f.title = 'Open the formula drawer';
-    b.insertAdjacentElement('beforebegin', f); lang(f);
+    lang(f); applyTheme(theme());
   }
 
   document.addEventListener('click', e => {
