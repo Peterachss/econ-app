@@ -220,8 +220,9 @@
     const q = document.getElementById('q'); if (!q) return;
     const b = document.createElement('button'); b.type = 'button'; b.id = 'rd-theme'; b.className = 'rd-theme'; b.setAttribute('aria-label', 'Dark theme'); b.title = 'Switch between light and dark';
     q.insertAdjacentElement('beforebegin', b);
-    const f = document.createElement('button'); f.type = 'button'; f.className = 'rd-fab'; f.setAttribute('data-rd', 'drawer'); f.textContent = 'Formulas'; f.title = 'Open the formula drawer';
-    document.body.appendChild(f);
+    // The formula drawer opens from the header, next to the theme switch, so nothing floats over the notes.
+    const f = document.createElement('button'); f.type = 'button'; f.className = 'rd-theme rd-fbtn'; f.setAttribute('data-rd', 'drawer'); f.textContent = 'Formulas'; f.title = 'Open the formula drawer';
+    b.insertAdjacentElement('beforebegin', f); lang(f);
   }
 
   document.addEventListener('click', e => {

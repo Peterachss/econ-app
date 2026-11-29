@@ -3,7 +3,7 @@
 (function () {
   const PREFIX = /^(econ-|ess-und$)/;
   const OFFLINE_CACHE = 'econ-slides-offline';
-  const MB_PER_SLIDE = { econ: 0.12, biz: 0.16, ess: 0.21 };
+  const MB_PER_SLIDE = { econ: 0.14, biz: 0.18, ess: 0.24 };
   const SUBJ = { econ: ['Economics', 'ECON_SLIDES', 'econslides'], biz: ['Business', 'BIZ_SLIDES', 'bizslides'], ess: ['ESS', 'ESS_SLIDES', 'essslides'] };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const say = m => { if (window.toast) toast(m); };
@@ -69,10 +69,11 @@
   const canCache = () => 'caches' in window && 'serviceWorker' in navigator && location.protocol !== 'file:';
   function slideUrls(sb) {
     const decks = window[SUBJ[sb][1]] || {}, out = [];
-    Object.keys(decks).forEach(tid => { const d = decks[tid]; if (!d || !Array.isArray(d.slides)) return; d.slides.forEach(s => { if (typeof slidePath === 'function') { const p = slidePath(tid, s[0], sb); out.push(p, p.replace(/\.webp$/, '.t.webp')); } }); });
+    Object.keys(decks).forEach(tid => { const d = decks[tid]; if (!d || !Array.isArray(d.slides)) return; d.slides.forEach(s => { if (typeof slidePath === 'function') { const p = slidePath(tid, s[0], sb); out.push(p, p.replace(/\.webp$/, '.m.webp'), p.replace(/\.webp$/, '.t.webp')); } }); });
     return out;
   }
-  const count = sb => slideUrls(sb).length / 2;
+  const FILES_PER_SLIDE = 3; // full, 640px grid copy, 320px thumbnail
+  const count = sb => slideUrls(sb).length / FILES_PER_SLIDE;
   function offlineSection() {
     if (!canCache()) return '<section><h3>Slides offline</h3><p>This browser cannot keep slides offline here.</p></section>';
     return '<section><h3>Slides offline</h3><p>Notes and pages already work offline after your first visit. Slide pictures are large, so you choose which subjects to keep.</p><div class="bk-off">'

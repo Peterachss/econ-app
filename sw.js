@@ -2,17 +2,17 @@
 // Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
 // Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
 // econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
-const CACHE = 'econ-app-98024484';
+const CACHE = 'econ-app-ad7a6cb8';
 const OFFLINE = 'econ-slides-offline';
 const ASSETS = [
  "./",
  "./index.html",
  "./manifest.webmanifest",
  "./assets/ess-slides/manifest.js?v=371ba9b0",
- "./assets/econ-slides/manifest.js?v=873b549b",
+ "./assets/econ-slides/manifest.js?v=21c4f6e2",
  "./assets/biz-slides/manifest.js?v=55c2a555",
  "./assets/photos/manifest.js?v=2c5e751d",
- "./assets/data/basic-econ.js?v=78dd5f92",
+ "./assets/data/basic-econ.js?v=ee44938e",
  "./assets/data/basic-biz.js?v=cc9296a6",
  "./assets/data/basic-ess.js?v=d358cb0a",
  "./assets/data/calc.js?v=684daaa4",
@@ -20,9 +20,9 @@ const ASSETS = [
  "./assets/data/progress.js?v=ba3aa918",
  "./assets/data/palette.js?v=34e84151",
  "./assets/data/studio-plus.js?v=14075907",
- "./assets/data/examples.js?v=c898d12a",
- "./assets/data/reading.js?v=f303d0a4",
- "./assets/data/offline.js?v=cea34a18",
+ "./assets/data/examples.js?v=479a2203",
+ "./assets/data/reading.js?v=eab93314",
+ "./assets/data/offline.js?v=0dd5c696",
  "./assets/archify/ess-viewer.css",
  "./assets/archify/ess-viewer.js",
  "./assets/icons/icon-192.png",

@@ -211,6 +211,21 @@ window.TOPIC_BASIC = Object.assign(window.TOPIC_BASIC || {}, {
   ["Lorenz curve", "The real share of income. The further it sags below the line, the more unequal the country."],
   ["Gini coefficient", "Area between the line and the curve, divided by the whole area under the line. 0 means equal, 1 means one person has everything."],
   ["Poverty", "Absolute poverty is not having enough for basic needs; relative poverty is being well below the typical income in your country."]]},
+ "fiscal": {tldr: "Fiscal policy is the government changing its spending and taxes to speed up or slow down the economy.", pts: [
+  ["Expansionary", "Spend more or tax less to lift demand in a recession. The budget deficit usually grows."],
+  ["Contractionary", "Spend less or tax more to cool demand when inflation is too high."],
+  ["Multiplier", "One person's spending is another's income, so GDP rises by more than the first boost."],
+  ["Automatic stabilisers", "Taxes fall and benefits rise by themselves in a slump, which softens it."]]},
+ "monetary": {tldr: "Monetary policy is the central bank moving interest rates and the money supply to keep inflation near its target.", pts: [
+  ["Lower rates", "Borrowing gets cheaper, so people and firms spend more and demand rises."],
+  ["Higher rates", "Borrowing costs more and saving pays more, so spending and inflation slow down."],
+  ["Tools", "The policy rate, buying or selling bonds, reserve rules and, in a crisis, quantitative easing."],
+  ["Limits", "It takes 12 to 18 months to work, and in a deep slump people may not borrow even at low rates."]]},
+ "supplyside": {tldr: "Supply-side policies make the economy able to produce more, so it can grow without prices rising.", pts: [
+  ["Goal", "Shift LRAS to the right by improving the amount or quality of land, labour, capital and enterprise."],
+  ["Market-based", "Tax cuts, fewer rules, privatisation, freer trade and more flexible labour markets."],
+  ["Interventionist", "Government spending on schools, training, health, roads and research."],
+  ["Catch", "Results take years, and some measures cost a lot or widen inequality."]]},
  "tariff": {tldr: "A tariff is a tax on imported goods, which makes imports dearer and helps local producers.", pts: [
   ["Effect on price", "The domestic price rises above the world price by the amount of the tariff."],
   ["Winners", "Domestic producers sell more and the government collects tariff revenue."],
