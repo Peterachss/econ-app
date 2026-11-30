@@ -1188,6 +1188,12 @@ html.fd-open{overflow:hidden}
 .pk .pk-ring{font:700 19px var(--serif);fill:var(--ink)}
 .pk .pk-head{font:700 19px var(--serif);fill:var(--green)}
 .pk .pk-formula{font:700 25px var(--serif);fill:var(--green)}
+.pk-real{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--sp-4)}
+.pk-real-i{display:flex;flex-direction:column;gap:var(--sp-2);color:var(--ink);text-decoration:none}
+.pk-real-i img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--stage);border:1px solid var(--rule)}
+.pk-real-i span{font:500 14.5px/1.4 var(--sans);color:var(--ink-2)}
+.pk-real-i:hover span,.pk-real-i:focus-visible span{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.pk-real-i:hover img{border-color:var(--control-border-strong)}
 .pk-info{padding:14px 2px 4px}
 .pk-info h4{margin:0 0 6px;font:700 22px/1.25 var(--serif);color:var(--green)}
 .pk-info p{margin:0;font:17px/1.6 var(--sans);color:var(--ink);max-width:70ch}
@@ -1217,7 +1223,7 @@ html.fd-open{overflow:hidden}
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./assets/ess-slides/manifest.js?v=371ba9b0"></script>
+<script src="./assets/ess-slides/manifest.js?v=c63aee3d"></script>
 <script src="./assets/econ-slides/manifest.js?v=21c4f6e2"></script>
 <script src="./assets/biz-slides/manifest.js?v=55c2a555"></script>
 <script src="./assets/photos/manifest.js?v=2c5e751d"></script>
@@ -3335,8 +3341,21 @@ function pkSvg(id,sel){const sp=PKS[id];let o='<svg viewBox="0 0 760 '+sp.h+'" r
   o+='<g class="pi'+(sel===it[0]?' sel':'')+'" data-pki="'+it[0]+'" tabindex="0" role="button" aria-label="'+escH(it[6])+'"><circle class="pi-bg" cx="'+x+'" cy="'+y+'" r="'+(sz*0.64)+'"/><g transform="translate('+(x-sz/2)+','+(y-sz/2)+') scale('+(sz/64)+')" fill="none" stroke="#0a3324" stroke-width="'+(2.6*64/sz)+'" stroke-linecap="round" stroke-linejoin="round">'+PKI[it[1]]+'</g>'+(it[8]==='r'?pkLines(it[5],x+sz*0.64+12,y-(String(it[5]).split('|').length-1)*9.5+6,'pi-t','start'):(it[8]==='l'?pkLines(it[5],x-sz*0.64-12,y-(String(it[5]).split('|').length-1)*9.5+6,'pi-t','end'):pkLines(it[5],x,y+sz*0.64+22,'pi-t')))+'</g>'});
  return o+'</svg>'}
 function pkInfo(id,sel){const it=PKS[id].items.find(x=>x[0]===sel)||PKS[id].items[0];return '<h4>'+escH(it[6])+'</h4><p>'+escH(it[7])+'</p>'}
-function pkBox(id,det){const sp=PKS[id],first=sp.items[0][0];
- return '<div class="pk" data-pk="'+id+'" data-sel="'+first+'"><div class="pk-tabs" role="tablist"><button type="button" class="on" data-pkt="pic">Picture</button><button type="button" data-pkt="det">Detailed diagram</button></div><div class="pk-view" data-pkv="pic"><p class="pk-cap">'+escH(sp.cap)+'</p><div class="pk-scroll">'+pkSvg(id,first)+'</div><div class="pk-info">'+pkInfo(id,first)+'</div><p class="pk-hint">Tap a symbol to read about it. Solid arrows are natural flows. Dashed arrows are human-caused or lost heat.</p></div><div class="pk-view" data-pkv="det" hidden>'+det+'</div></div>'}
+/* Real pictures from the class slides: [deck topic, slide number, caption]. Each opens that slide. */
+const PKREAL={
+ e11:[['e11',36,'The EVS model from your class slides'],['e11',38,'Technocentric: technology as the answer'],['e11',39,'Anthropocentric: humans at the centre'],['e11',40,'Ecocentric: nature at the centre'],['e11',41,'What shapes your environmental value system']],
+ e12:[['e12',25,'A systems diagram with stores, flows and a boundary'],['e12',29,'How energy flows through an ecosystem'],['e12',33,'Transfers and transformations: US energy flows'],['e12',38,'An open system: matter and energy cross the boundary'],['e12',49,'DaisyWorld: negative feedback keeps a system stable'],['e12',51,'Amazon dieback: positive feedback pushes towards a tipping point']],
+ e13:[['e13',67,'The Planetary Boundaries model'],['e13',70,'Where the boundaries stand now'],['e13',76,'Doughnut economics: a safe and just space'],['e13',85,'The circular economy: keep materials in use'],['e13',87,'The circular economy butterfly diagram']],
+ e21:[['e21',55,'Random, stratified and systematic sampling'],['e21',59,'Transects in the field'],['e21',62,'Quadrat sampling'],['e21',75,'Capture, mark, recapture and the Lincoln Index']],
+ e22:[['e22',19,'A food web'],['e22',20,'A real marine food web'],['e22',35,'The 10% rule between trophic levels'],['e22',52,'Ecological pyramids'],['e22',57,'Pyramid of biomass'],['e22',60,'Pyramid of energy']],
+ e23:[['e23',6,'The global carbon cycle'],['e23',15,'Carbon stores and flows in GtC'],['e23',23,'Fast and slow carbon cycles'],['e23',40,'Ocean carbon sink: the solubility pump'],['e23',41,'Ocean carbon sink: the biological pump']],
+ e24:[['e24',11,'The tricellular model with its biomes'],['e24',12,'Hadley, Ferrel and Polar cells in cross-section'],['e24',13,'How the Hadley cell shapes climate'],['e24',20,'Where the world biomes are']],
+ e25:[['e21',59,'Transects in the field (Topic 2.1 slide)'],['e21',61,'A belt transect with quadrats (Topic 2.1 slide)']]
+};
+function pkReal(id){const l=PKREAL[id]||[];if(!l.length)return '';
+ return '<p class="pk-cap">The same ideas as real pictures from your class slides. Tap one to open the slide.</p><div class="pk-real">'+l.map(r=>{const p=slidePath(r[0],r[1],'ess');return '<a class="pk-real-i" href="#essslides/'+r[0]+'/'+r[1]+'"><img src="'+slideMid(p)+'" srcset="'+slideMid(p)+' 640w, '+p+' 1920w" sizes="(max-width:640px) 90vw, 300px" width="640" height="360" loading="lazy" decoding="async" alt=""><span>'+escH(r[2])+'</span></a>'}).join('')+'</div>'}
+function pkBox(id,det){const sp=PKS[id],first=sp.items[0][0],real=pkReal(id);
+ return '<div class="pk" data-pk="'+id+'" data-sel="'+first+'"><div class="pk-tabs" role="tablist"><button type="button" class="on" data-pkt="pic">Picture</button><button type="button" data-pkt="det">Detailed diagram</button>'+(real?'<button type="button" data-pkt="real">Real images</button>':'')+'</div><div class="pk-view" data-pkv="pic"><p class="pk-cap">'+escH(sp.cap)+'</p><div class="pk-scroll">'+pkSvg(id,first)+'</div><div class="pk-info">'+pkInfo(id,first)+'</div><p class="pk-hint">Tap a symbol to read about it. Solid arrows are natural flows. Dashed arrows are human-caused or lost heat.</p></div><div class="pk-view" data-pkv="det" hidden>'+det+'</div>'+(real?'<div class="pk-view" data-pkv="real" hidden>'+real+'</div>':'')+'</div>'}
 function pkSelect(box,id,sel){box.setAttribute('data-sel',sel);box.querySelectorAll('.pi').forEach(g=>g.classList.toggle('sel',g.getAttribute('data-pki')===sel));box.querySelector('.pk-info').innerHTML=pkInfo(id,sel)}
 function picWrap(tid,fn,embed){const det=fn(embed);if(!embed||!PKS[tid])return det;return pkBox(tid,det)}
 if(document.addEventListener){

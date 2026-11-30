@@ -2,13 +2,13 @@
 // Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
 // Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
 // econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
-const CACHE = 'econ-app-8499d65c';
+const CACHE = 'econ-app-b730c2f9';
 const OFFLINE = 'econ-slides-offline';
 const ASSETS = [
  "./",
  "./index.html",
  "./manifest.webmanifest",
- "./assets/ess-slides/manifest.js?v=371ba9b0",
+ "./assets/ess-slides/manifest.js?v=c63aee3d",
  "./assets/econ-slides/manifest.js?v=21c4f6e2",
  "./assets/biz-slides/manifest.js?v=55c2a555",
  "./assets/photos/manifest.js?v=2c5e751d",
