@@ -25,7 +25,7 @@
   /* ESS diagram data categories */
   --data-amber:#b45309;--data-amber-bg:#fef3c7;--data-blue:#1d4ed8;--data-blue-bg:#dbeafe;
   /* overlays: shadows are for floating layers only */
-  --scrim:rgba(14,24,18,.34);--scrim-strong:rgba(14,24,18,.86);--shadow-float:0 12px 32px rgba(14,24,18,.14);
+  --scrim:rgba(14,24,18,.34);--scrim-strong:rgba(14,24,18,.86);--shadow-float:0 12px 32px rgba(14,24,18,.14);--on-scrim:#ffffff;
   /* type */
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -58,7 +58,7 @@
   --ok-bg:#1b241f;--ok-border:#58b885;--ok-ink:#cde9d8;
   --bad-bg:#2a1615;--bad-border:#e57373;--bad-ink:#f4bcb8;
   --data-amber:#f0a44b;--data-amber-bg:#33260f;--data-blue:#8ab4f8;--data-blue-bg:#16213a;
-  --scrim:rgba(0,0,0,.55);--scrim-strong:rgba(0,0,0,.86);--shadow-float:0 12px 32px rgba(0,0,0,.45)
+  --scrim:rgba(0,0,0,.55);--scrim-strong:rgba(0,0,0,.86);--shadow-float:0 12px 32px rgba(0,0,0,.45);--on-scrim:#edf2ef
 }
 /* Figure plates: hand-drawn ESS figures and calculator graphs keep their printed light palette at night,
    set on a soft paper plate, so no line or label turns dark-on-dark. */
@@ -404,6 +404,9 @@ td.num{text-align:right}
 .tile .utrack i{display:block;height:100%;background:var(--mid)}
 .tile .pill{grid-area:go;align-self:center;font:500 var(--fs-ui) var(--sans);color:var(--link);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pill{color:var(--link);font:500 var(--fs-ui) var(--sans);text-underline-offset:3px;white-space:nowrap}
+button.pill{background:var(--bg);border:1px solid var(--control-border);border-radius:var(--r-control);padding:0 var(--sp-4);min-height:40px;cursor:pointer;transition:border-color var(--t-press) var(--ease-out)}
+button.pill:hover{border-color:var(--control-border-strong)}
+button.pill:disabled{color:var(--ink-3);cursor:default}
 .desk-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-12);margin-top:var(--sp-4)}
 .desk-cols>section>h3,.desk-cols>div>h3{margin-top:0}
 @media (max-width:899px){.desk-cols{grid-template-columns:minmax(0,1fr);gap:var(--sp-8)}}
@@ -805,7 +808,7 @@ html.sst-lock .mstudy-btn{display:none}
 .calc-ax{stroke:var(--link);stroke-width:1.2}
 .calc-ln{fill:none;stroke:var(--green);stroke-width:2.2}
 .calc-ln2{fill:none;stroke:var(--curve2);stroke-width:2}
-.calc-ln3{stroke:var(--highlight);stroke-width:2}
+.calc-ln3{stroke:var(--ink-2);stroke-width:2}
 .calc-dash{stroke:var(--mid);stroke-width:1.2;stroke-dasharray:4 3}
 .calc-pt{fill:var(--green)}
 .calc-area{fill:var(--surface-tint)}
@@ -997,7 +1000,7 @@ html.fd-open{overflow:hidden}
 .arch-wrap iframe{width:100%;height:600px;border:0;display:block}
 .idiag-tabs button:active{transform:scale(.97)}
 .idiag-cap{font:500 13.5px/1.4 var(--sans);color:var(--muted);margin:0 0 8px}
-.idiag-zoom{position:absolute;right:10px;top:10px;background:var(--scrim-strong);color:var(--on-green);border:0;border-radius:var(--r-surface);padding:4px 11px;font:600 12px var(--sans);cursor:pointer;transition:background-color var(--t-press) ease,transform var(--t-press) ease}
+.idiag-zoom{position:absolute;right:10px;top:10px;background:var(--scrim-strong);color:var(--on-scrim);border:0;border-radius:var(--r-surface);padding:4px 11px;font:600 12px var(--sans);cursor:pointer;transition:background-color var(--t-press) ease,transform var(--t-press) ease}
 .idiag-zoom:active{transform:scale(.96)}
 @media (hover:hover) and (pointer:fine){
 .idiag-zoom:hover{background:var(--green);color:var(--on-green)}
@@ -1189,7 +1192,7 @@ html.fd-open{overflow:hidden}
 .pk-scroll{background:var(--surface-subtle);overflow-x:auto;padding:8px 6px}
 .pk svg{display:block;width:100%;min-width:620px;height:auto;max-width:none;font-family:var(--sans)}
 .pk .pi{cursor:pointer}
-.pk .pi-bg{fill:var(--bg);stroke:var(--rule);stroke-width:2;transition:stroke var(--t-press) ease,stroke-width var(--t-press) ease}
+.pk .pi-bg{fill:var(--bg);stroke:var(--ink-3);stroke-width:2;transition:stroke var(--t-press) ease,stroke-width var(--t-press) ease}
 .pk .pi.sel .pi-bg{stroke:var(--green);stroke-width:4}
 @media (hover:hover) and (pointer:fine){
 .pk .pi:hover .pi-bg{stroke:var(--mid);stroke-width:3}
@@ -1333,13 +1336,14 @@ function render(s,uid){
   (s.curves||[]).forEach(c=>{if(c.pts.length<2)return;
     o+=`<path class="${c.cls}" d="M${c.pts.map(t=>X(t[0]).toFixed(1)+' '+Y(t[1]).toFixed(1)).join(' L')}"/>`;
     if(c.label){let p;if(c.lbl)p=c.lbl;else{const q=c.at==null?c.pts[c.pts.length-1][0]:c.at;let best=c.pts[0];c.pts.forEach(t=>{if(Math.abs(t[0]-q)<Math.abs(best[0]-q))best=t});p=best}
-      o+=`<text x="${X(p[0])+6}" y="${Y(p[1])-5}">${c.label}</text>`}});
+      const lw=String(c.label).length*7.4,flip=X(p[0])+6+lw>452,ly=Y(p[1])-5;
+      o+=`<text x="${flip?X(p[0])-6:X(p[0])+6}" y="${ly<14?Y(p[1])+15:ly}"${flip?' text-anchor="end"':''}>${c.label}</text>`}});
   (s.pts||[]).forEach(p=>{
     if(!p.nodrop)o+=`<line class="drop" x1="${X(p.x)}" x2="${X(p.x)}" y1="${Y(p.y)}" y2="300"/><line class="drop" x1="50" x2="${X(p.x)}" y1="${Y(p.y)}" y2="${Y(p.y)}"/>`;
-    if(p.xl)o+=`<text x="${X(p.x)}" y="318" text-anchor="middle">${p.xl}</text>`;
+    if(p.xl)o+=`<text x="${Math.min(Math.max(X(p.x),62),436)}" y="318" text-anchor="middle">${p.xl}</text>`;
     if(p.yl)o+=`<text x="44" y="${Y(p.y)+4}" text-anchor="end">${p.yl}</text>`;
     o+=`<circle class="dot" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5"/>`;
-    if(p.t)o+=`<text x="${X(p.x)+8}" y="${Y(p.y)-8}">${p.t}</text>`});
+    if(p.t){const fl=X(p.x)+8+String(p.t).length*7.4>452;o+=`<text x="${fl?X(p.x)-8:X(p.x)+8}" y="${Y(p.y)-8<14?Y(p.y)+20:Y(p.y)-8}"${fl?' text-anchor="end"':''}>${p.t}</text>`}});
   (s.texts||[]).forEach(t=>o+=`<text class="${t.c||''}" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="${t.a||'start'}">${t.t}</text>`);
   {const ak=AKEY[uid];if(ak)(s.areas||[]).forEach(a=>{const k=ak[a.cls];if(!k||!k[0])return;const xs=a.pts.map(t=>X(t[0])),ys=a.pts.map(t=>Y(t[1]));const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);const cx=xs.reduce((m,v)=>m+v,0)/xs.length,cy=ys.reduce((m,v)=>m+v,0)/ys.length;if(w>=k[0].length*7+8&&h>=18)o+='<text class="alab" x="'+cx.toFixed(1)+'" y="'+(cy+4).toFixed(1)+'" text-anchor="middle">'+k[0]+'</text>'})}
   o+=`<text class="lbl" x="${s.xt?s.xt[0]:445}" y="${s.xt?s.xt[1]:334}" text-anchor="end">${s.xlabel||'Quantity'}</text>`;
@@ -3507,7 +3511,7 @@ function show(id){
     const safe=String(id).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     main.innerHTML=`<div class="card notes">${refCrumb}<h1>Page not found</h1><p class="what">No topic or page matches <code>#${safe}</code>.</p><p><a class="pill" href="#welcome">Back to Welcome</a></p></div>`;
     buildNav();buildOnPage();setTab('contents');syncSideQuiz('',0);applyLang(document.body);window.scrollTo({top:0});return}
-  try{localStorage.setItem('econ-last',id)}catch(e){}
+  if(ALLE.some(e=>e.id===id&&e.unit!=='Home'&&e.unit!=='Reference')){try{localStorage.setItem('econ-last',id)}catch(e){}}
   addTopicPictures(id);addModelSlides(id);if(window.PROG&&t)PROG.decorateConfidence(id);if(window.EXAMPLES&&t)EXAMPLES.decorate(id);if(window.READING&&t)READING.decorate();if(window.OFFLINE)OFFLINE.decorate(id);if(window.addTopicCalcs)addTopicCalcs(id);if(window.STUDY)STUDY.decorate();buildNav();const mm=$('#main');const nsec=buildOnPage();setTab(nsec&&!filter?'sections':'contents');if(id==='essslides')syncSideQuiz(window._essSlideUnit||'e11',1);else if(t&&t.unit[0]==='E')syncSideQuiz(id,1);else if(t)syncSideQuiz(id,0);else syncSideQuiz('',0);if(mm.focus&&document.activeElement!==$('#q'))mm.focus({preventScroll:true});applyLang(document.body);window.scrollTo({top:0});hilite(true)}
 function go(id){if(location.hash==='#'+id)show(id);else location.hash=id}
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);mstudyToggle(false);closeMyNotes();if(STU.open){STU.ret=null;closeSlideStudio()}if(!id){show(MODE==='biz'?'bwelcome':'welcome');return}if(/^sec\d+$/.test(id))return;if(slideDeepLink(id))return;const e=ALLE.find(x=>x.id===id);if(e&&e.m!=='both'&&e.m!==MODE){MODE=e.m;try{localStorage.setItem('econ-mode',MODE)}catch(x){}applyMode()}show(id)});
