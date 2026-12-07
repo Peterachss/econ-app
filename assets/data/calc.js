@@ -261,7 +261,7 @@
         if (r <= 0) return bad('R must be at least 1, or the population cannot be estimated.');
         if (r > c || r > m) return bad('R cannot be more than M or C.');
         const n = m * c / r;
-        return { steps: [['Population estimate', '(' + f(m) + ' x ' + f(c) + ') / ' + f(r), f(n, 1)]], answer: 'Estimated population about ' + f(Math.round(n), 0), note: 'The estimate is only valid if the assumptions below hold.' };
+        return { steps: [['Population estimate', '(' + f(m) + ' x ' + f(c) + ') / ' + f(r), f(n, 1)]], answer: 'Estimated population about ' + f(Math.round(n), 0), note: 'The estimate is only valid if the assumptions above hold.' };
       }
     },
     simpson: {
