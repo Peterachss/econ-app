@@ -1,5 +1,5 @@
 // Self-test upgrades: spaced repetition (SM-2) on key terms, a mistake notebook, fill-the-blank definitions,
-// timed exam mode, and command-term hints on exam practice questions. All progress stays in this browser.
+// an untimed exam question bank, and command-term hints on exam practice questions. All progress stays in this browser.
 (function () {
   const KEY_SRS = 'econ-srs-v1', KEY_MIS = 'econ-mistakes-v1', KEY_CLZ = 'econ-cloze-v1', NEW_PER_DAY = 10;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -14,7 +14,7 @@
   const terms = () => { let base = []; try { base = subj() === 'biz' ? BIZTERMS : (subj() === 'ess' ? ESSTERMS : GLOSS); } catch (e) { base = []; } return myCards().concat(base); };
   const tid = t => subj() + ':term:' + t[0];
   const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  let srsCur = null, srsShow = false, clzCur = null, clzRes = null, timer = { left: 0, run: false, h: null, paper: null };
+  let srsCur = null, srsShow = false, clzCur = null, clzRes = null, bankQ = null;
 
   // SM-2: grade 0-5. Below 3 restarts the interval; otherwise the interval grows by the ease factor.
   function sm2(c, g) {
@@ -35,7 +35,7 @@
 
   function modesExtra(qmode) {
     const b = (m, label) => '<button type="button" class="' + (qmode === m ? 'on' : '') + '" data-qm="' + m + '">' + label + '</button>';
-    return b('due', 'Due today (' + dueCount() + ')') + b('mistakes', 'Mistakes (' + misCount() + ')') + b('cloze', 'Fill the blank') + b('timed', 'Timed exam');
+    return b('due', 'Due today (' + dueCount() + ')') + b('mistakes', 'Mistakes (' + misCount() + ')') + b('cloze', 'Fill the blank') + b('bank', 'Exam questions');
   }
 
   function duePage(head) {
@@ -85,12 +85,6 @@
       (clzRes ? '<p class="clz-res">' + (clzRes.ok ? 'Correct.' : 'Not quite. The word is <b>' + esc(clzCur.ans) + '</b>.') + '</p><p class="sr-def">' + esc(clzCur.full) + '</p><button type="button" class="sr-show" data-clz-next="1">Next definition</button>' : '') + '</div>';
   }
 
-  // Paper lengths: Economics (first exams 2022), Business Management (2024), ESS (2026). Check your own exam timetable.
-  const PAPERS = {
-    econ: [['Paper 1 (SL and HL)', 75], ['Paper 2 (SL and HL)', 105], ['Paper 3 (HL)', 105]],
-    biz: [['Paper 1 (SL and HL)', 90], ['Paper 2 (SL and HL)', 90], ['Paper 3 (HL)', 75]],
-    ess: [['Paper 1 (SL)', 60], ['Paper 2 (SL)', 120]]
-  };
   const COMMAND = [
     ['Define', 'Give the precise meaning. Learn the IB wording word for word; no examples needed.'],
     ['Outline', 'Give a brief account or summary, without full explanation.'],
@@ -110,27 +104,19 @@
     ['State', 'Give a specific name, value or brief answer, without explanation.']
   ];
   const cmdOf = q => { const w = (plain(q).match(/^[A-Za-z]+/) || [''])[0].toLowerCase(); return COMMAND.find(c => c[0].toLowerCase() === w) || null; };
-  const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
-  function timedPage(head) {
-    const ps = PAPERS[subj()] || PAPERS.econ;
-    const qs = (typeof T !== 'undefined' ? T : []).filter(t => t.q && (subj() === 'biz' ? t.unit[0] === 'B' : subj() === 'ess' ? t.unit[0] === 'E' : (t.unit[0] !== 'B' && t.unit[0] !== 'E')));
-    const pick = timer.q && qs.find(t => t.id === timer.q) || null, cmd = pick && cmdOf(pick.q);
-    return head + '<p class="obj">Pick a paper to start a countdown, then answer a real exam-style question under time pressure.</p>' +
-      '<div class="tm-papers">' + ps.map((p, i) => '<button type="button" data-tm-paper="' + i + '" class="' + (timer.paper === i ? 'on' : '') + '">' + esc(p[0]) + ', ' + p[1] + ' min</button>').join('') + '</div>' +
-      (timer.paper !== null ? '<div class="tm-box"><p class="tm-clock" id="tm-clock" aria-live="off">' + fmtT(timer.left) + '</p><div class="tm-ctl"><button type="button" data-tm="toggle">' + (timer.run ? 'Pause' : 'Start') + '</button><button type="button" data-tm="reset">Reset</button></div></div>' : '') +
-      '<div class="tm-q"><button type="button" data-tm="q">' + (pick ? 'Another question' : 'Give me a question') + '</button>' + (pick ? '<p class="tm-qt"><b>' + esc((typeof NUM !== 'undefined' && NUM[pick.id]) || '') + ' ' + esc(pick.title) + '</b></p><p>' + plain(pick.q) + '</p>' + (cmd ? '<p class="cmd-hint"><b>' + cmd[0] + ':</b> ' + esc(cmd[1]) + '</p>' : '') + '<details><summary>Show model answer</summary><p>' + plain(pick.a) + '</p></details>' : '') + '</div>' +
-      '<h3>Command terms</h3><dl class="cmd-list">' + COMMAND.map(c => '<div><dt>' + c[0] + '</dt><dd>' + esc(c[1]) + '</dd></div>').join('') + '</dl>' +
-      '<p class="tm-note">Paper lengths follow the current IB guides (Economics 2022, Business Management 2024, ESS 2026). Check your school timetable for your exact sessions.</p>';
-  }
-  function tick() {
-    if (!timer.run) return; timer.left -= 1;
-    const el = document.getElementById('tm-clock'); if (el) el.textContent = fmtT(timer.left);
-    if (timer.left <= 0) { timer.run = false; clearInterval(timer.h); timer.h = null; if (window.toast) toast('Time is up.'); const b = document.querySelector('[data-tm="toggle"]'); if (b) b.textContent = 'Start'; }
+  const bankPool = () => (typeof T !== 'undefined' ? T : []).filter(t => t.q && (subj() === 'biz' ? t.unit[0] === 'B' : subj() === 'ess' ? t.unit[0] === 'E' : (t.unit[0] !== 'B' && t.unit[0] !== 'E')));
+  // Untimed practice: one real exam-style question at a time, the command term explained, the model answer hidden until asked for.
+  function bankPage(head) {
+    const qs = bankPool();
+    const pick = bankQ && qs.find(t => t.id === bankQ) || null, cmd = pick && cmdOf(pick.q);
+    return head + '<p class="obj">Practise exam-style questions at your own pace. There is no clock. Plan your answer, write it, then compare it with the model answer.</p>' +
+      '<div class="tm-q"><button type="button" data-bank="q">' + (pick ? 'Another question' : 'Give me a question') + '</button>' + (pick ? '<p class="tm-qt"><b>' + esc((typeof NUM !== 'undefined' && NUM[pick.id]) || '') + ' ' + esc(pick.title) + '</b></p><p>' + plain(pick.q) + '</p>' + (cmd ? '<p class="cmd-hint"><b>' + cmd[0] + ':</b> ' + esc(cmd[1]) + '</p>' : '') + '<details><summary>Show model answer</summary><p>' + plain(pick.a) + '</p></details>' : '') + '</div>' +
+      '<h3>Command terms</h3><dl class="cmd-list">' + COMMAND.map(c => '<div><dt>' + c[0] + '</dt><dd>' + esc(c[1]) + '</dd></div>').join('') + '</dl>';
   }
 
   function page(qmode, modes, crumb) {
     const head = '<div class="card notes">' + crumb + '<h1>Self-test</h1>' + modes;
-    const body = qmode === 'due' ? duePage(head) : qmode === 'mistakes' ? misPage(head) : qmode === 'cloze' ? clozePage(head) : timedPage(head);
+    const body = qmode === 'due' ? duePage(head) : qmode === 'mistakes' ? misPage(head) : qmode === 'cloze' ? clozePage(head) : bankPage(head);
     return body + '</div>';
   }
   const rerender = () => { if (typeof show === 'function') show('quiz'); };
@@ -146,13 +132,7 @@
       else ok = mi.getAttribute('data-mis-ok') === '1';
       m[k].s = ok ? (m[k].s || 0) + 1 : 0; if (m[k].s >= 2) { delete m[k]; if (window.toast) toast('Fixed: removed from your mistakes.'); } save(KEY_MIS, m); rerender(); return; }
     if (t.closest('[data-clz-next]')) { clzCur = null; clzRes = null; rerender(); return; }
-    const tp = t.closest('[data-tm-paper]');
-    if (tp) { const i = +tp.getAttribute('data-tm-paper'), p = (PAPERS[subj()] || PAPERS.econ)[i]; clearInterval(timer.h); timer = Object.assign(timer, { paper: i, left: p[1] * 60, run: false, h: null }); rerender(); return; }
-    const tm = t.closest('[data-tm]');
-    if (tm) { const a = tm.getAttribute('data-tm');
-      if (a === 'toggle') { timer.run = !timer.run; if (timer.run) { clearInterval(timer.h); timer.h = setInterval(tick, 1000); } else { clearInterval(timer.h); timer.h = null; } tm.textContent = timer.run ? 'Pause' : 'Start'; return; }
-      if (a === 'reset') { clearInterval(timer.h); const p = (PAPERS[subj()] || PAPERS.econ)[timer.paper]; timer.run = false; timer.h = null; timer.left = p ? p[1] * 60 : 0; rerender(); return; }
-      if (a === 'q') { const qs = (typeof T !== 'undefined' ? T : []).filter(x => x.q && (subj() === 'biz' ? x.unit[0] === 'B' : subj() === 'ess' ? x.unit[0] === 'E' : (x.unit[0] !== 'B' && x.unit[0] !== 'E'))); if (qs.length) timer.q = qs[Math.floor(Math.random() * qs.length)].id; rerender(); return; } }
+    if (t.closest('[data-bank]')) { const qs = bankPool(); if (qs.length) bankQ = qs[Math.floor(Math.random() * qs.length)].id; rerender(); return; }
   });
   document.addEventListener('submit', e => {
     const f = e.target; if (!f.matches || !f.matches('[data-clz]')) return; e.preventDefault();
@@ -162,13 +142,13 @@
   });
 
   window.STUDY = {
-    handles: m => ['due', 'mistakes', 'cloze', 'timed'].includes(m),
+    handles: m => ['due', 'mistakes', 'cloze', 'bank'].includes(m),
     modesExtra, page,
     // Called by the existing quiz handlers so missed answers land in the mistake notebook.
     recordMcq(gi, ok) { const m = load(KEY_MIS), k = subj() + ':mcq:' + gi; if (!ok) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } },
     recordRecall(id, got) { const m = load(KEY_MIS), k = subj() + ':recall:' + id; if (!got) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } else if (has(m, k)) { m[k].s = (m[k].s || 0) + 1; if (m[k].s >= 2) delete m[k]; save(KEY_MIS, m); } },
     // Adds a command-term hint under exam practice questions on topic pages.
     decorate() { document.querySelectorAll('#main .practice').forEach(sec => { if (sec.querySelector('.cmd-hint')) return; const q = sec.querySelector('p'); const c = q && cmdOf(q.textContent); if (c) q.insertAdjacentHTML('afterend', '<p class="cmd-hint"><b>' + c[0] + ':</b> ' + esc(c[1]) + '</p>'); }); },
-    COMMAND, PAPERS
+    COMMAND
   };
 })();

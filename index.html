@@ -110,7 +110,6 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
 .frac .den{padding:3px 5px 0;line-height:1.15}
 [hidden]{display:none!important}
 @media (max-width:900px){
-  body{padding-bottom:64px}
   /* Phones and small tablets: every control is at least a 44px tap target. The html:not(.no-tap-floor) prefix
      lifts specificity above component rules (which may set smaller desktop heights) with no important flag. */
   html:not(.no-tap-floor) :is(button:not(.gl-t),select,summary,[role=tab],input[type=search],input[type=text],input[type=number]){min-height:44px}
@@ -120,7 +119,7 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
   button:active:not(:disabled){transform:none}
 }
 @media print{
-  header,.mobsel,.side,.mini,.skip,.toast,.mstudy,.mstudy-btn,.acts,.pager,.no-print,.pp-acts,#s-studio,.pal-wrap,.fd-wrap,.gl-pop,.ctrls,#rs,.resources,.cmd-hint{display:none!important}
+  header,.rail,.rail-scrim,.skip,.toast,.acts,.pager,.no-print,.pp-acts,#s-studio,.pal-wrap,.fd-wrap,.gl-pop,.ctrls,#rs,.resources,.cmd-hint{display:none!important}
   @page{size:A4;margin:16mm 16mm 18mm}
   .layout{display:block!important}
   main,#main{max-width:none!important;width:auto!important;padding:0!important}
@@ -134,70 +133,70 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
 }
 @keyframes sheetin{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes essflow{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
-/* Shell: header, unit tabs, layout grid, quiet right rail, sticky mini bar, toast, pager. */
+/* Shell: one quiet top bar, a left syllabus rail, the reading canvas, toast, pager. */
+:root{--bar-h:56px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--green);padding:8px 12px;z-index:var(--z-toast)}
 .skip:focus{left:8px}
-header{border-bottom:1px solid var(--rule);background:var(--bg)}
+header{position:sticky;top:0;z-index:var(--z-sticky);border-bottom:1px solid var(--rule);background:var(--bg)}
 
-/* Top bar: wordmark and subject switch on the left, four quiet tools on the right */
-.top1{display:flex;align-items:center;gap:var(--sp-6);max-width:1180px;min-height:56px;margin:0 auto;padding:var(--sp-2) max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px))}
+/* Top bar: wordmark and subject tabs on the left, search and four quiet tools on the right */
+.top1{display:flex;align-items:center;gap:var(--sp-6);max-width:1280px;min-height:var(--bar-h);margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px))}
 .brand{font:700 22px/1 var(--serif);letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.modesw{display:flex;gap:18px;margin-right:auto;flex:none}
+.modesw{display:flex;gap:var(--sp-5);margin-right:auto;flex:none}
 .modesw button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0 5px;font:500 var(--fs-ui)/1.2 var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color var(--t-press) var(--ease-out),border-color var(--t-press) var(--ease-out)}
+.modesw button small{font:500 12px var(--sans);color:var(--ink-3);margin-left:2px}
 .modesw button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
 .tr{position:relative;display:flex;align-items:center;gap:var(--sp-4);font:500 var(--fs-ui) var(--sans)}
 .tr a,.hd-link{color:var(--ink-2);text-decoration:none;white-space:nowrap;background:none;border:0;padding:6px 0;font:500 var(--fs-ui) var(--sans);cursor:pointer}
 .langbtn{background:none;border:0;color:var(--ink-2);font:600 13px/1 var(--sans);letter-spacing:.02em;min-width:32px;min-height:32px;padding:0 4px;cursor:pointer;border-radius:var(--r-control)}
 .hd-icon{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;background:none;border:0;color:var(--ink-2);cursor:pointer;border-radius:var(--r-control)}
+.hd-icon svg{width:16px;height:16px;max-width:none}
 .tr input{width:200px;height:34px;border:1px solid var(--control-border);border-radius:var(--r-control);padding:0 10px;font:var(--fs-ui) var(--sans);color:var(--ink);background:var(--bg);caret-color:var(--mid)}
 .tr input::placeholder{color:var(--ink-3)}
 .tr input:focus{border-color:var(--control-border-strong);outline:none;box-shadow:0 0 0 1px var(--control-border-strong)}
+.railbtn{display:none;background:none;border:0;color:var(--ink);font:500 var(--fs-ui) var(--sans);padding:0;cursor:pointer;min-height:32px}
+.tools{position:relative}
+.tools summary{text-decoration:none;list-style:none;cursor:pointer;color:var(--ink-2);font:500 var(--fs-ui) var(--sans);padding:6px 0;display:flex;align-items:center;gap:var(--sp-1);white-space:nowrap}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.tools[open] summary{color:var(--ink)}
+.tools summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.tools-menu{position:absolute;right:0;top:calc(100% + var(--sp-2));min-width:230px;background:var(--surface-elevated);border:1px solid var(--rule);box-shadow:var(--shadow-float);padding:var(--sp-2) 0;z-index:var(--z-drawer)}
+.tools-menu a,.tools-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:10px var(--sp-4);color:var(--ink);font:400 var(--fs-ui) var(--sans);text-decoration:none;cursor:pointer;min-height:40px}
 @media (hover:hover) and (pointer:fine){
-  .modesw button:hover,.tr a:hover,.hd-link:hover,.langbtn:hover,.hd-icon:hover{color:var(--ink)}
+  .modesw button:hover,.tr a:hover,.hd-link:hover,.langbtn:hover,.hd-icon:hover,.tools summary:hover{color:var(--ink)}
   .langbtn:hover,.hd-icon:hover{background:var(--surface-subtle)}
+  .tools-menu a:hover,.tools-menu button:hover{background:var(--surface-subtle)}
 }
 
-/* Unit tabs, flush on the header hairline */
-.top2{max-width:1180px;margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px));display:flex;gap:var(--sp-6);overflow-x:auto;scrollbar-width:none}
-.top2::-webkit-scrollbar{display:none}
-.top2 a{font:500 var(--fs-ui)/1.2 var(--sans);color:var(--ink-2);text-decoration:none;padding:10px 0 11px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;flex:none}
-.top2 a.on{border-bottom-color:var(--green);color:var(--ink);font-weight:600}
-@media (hover:hover) and (pointer:fine){.top2 a:hover{color:var(--ink)}}
-.mobsel{display:none}
-
-/* Layout: reading column plus a quiet rail */
-.layout{display:grid;grid-template-columns:minmax(0,760px) 260px;gap:var(--sp-12);max-width:1180px;margin:0 auto;padding:var(--sp-8) max(var(--gutter),env(safe-area-inset-right,0px)) 96px max(var(--gutter),env(safe-area-inset-left,0px))}
-.layout.nolist{grid-template-columns:minmax(0,960px);justify-content:center}
-.layout.nolist .side{display:none}
-main{min-width:0}
+/* Layout: syllabus rail on the left, reading canvas on the right */
+.layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:var(--sp-10);max-width:1280px;margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right,0px)) 96px max(var(--gutter),env(safe-area-inset-left,0px))}
+main{min-width:0;padding-top:var(--sp-8)}
 main:focus{outline:none}
 
-/* Right rail: no box, no billboard */
-.side{position:sticky;top:var(--sp-6);align-self:start;max-height:calc(100dvh - 48px);overflow-y:auto;padding:0 0 var(--sp-4) var(--sp-6);border-left:1px solid var(--rule-faint);scrollbar-width:thin}
-.side.has-sq .panel{max-height:min(34dvh,280px)}
-/* When the fixed topic bar (.mini, 44px) is showing, stick the sidebar below it so its tabs stay visible. */
-:root:has(.mini.show) .side{top:calc(44px + var(--sp-6));max-height:calc(100dvh - 92px)}
-.tabs{display:flex;gap:var(--sp-5);border-bottom:1px solid var(--rule-faint)}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 0 9px;font:500 14px var(--sans);color:var(--ink-2);cursor:pointer}
-.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
-.panel{max-height:calc(100dvh - 220px);overflow:auto;padding:var(--sp-3) 0 0;scrollbar-width:thin}
-.panel a{display:block;font:14px/1.4 var(--sans);padding:5px 0 5px 10px;margin-left:-10px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none}
-.panel a.on{color:var(--ink);font-weight:600;border-left-color:var(--green)}
-@media (hover:hover) and (pointer:fine){.panel a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
-.panel .bandl{font:500 var(--fs-meta) var(--sans);color:var(--ink-3);margin:var(--sp-4) 0 var(--sp-1)}
-.panel .prog{font:var(--fs-meta) var(--sans);color:var(--ink-2);margin:0 0 var(--sp-1)}
-.panel .n{display:inline-block;min-width:36px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.panel small{font:600 11.5px var(--sans);color:var(--ink-3);margin-left:6px}
-.side-next{display:block;margin-top:var(--sp-6);font:400 14px/1.4 var(--sans);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
-.side-next:hover{color:var(--link);text-decoration-color:var(--link)}
-.sq[hidden]+.side-next{margin-top:var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--rule-faint)}
-.side-next[hidden]{display:none}
-
-/* Sticky title bar after scrolling past the h1 */
-.mini{position:fixed;top:0;left:0;right:0;z-index:var(--z-sticky);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-4);min-height:44px;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px));transform:translateY(-101%);transition:transform var(--t-pop) var(--ease-out)}
-.mini.show{transform:none}
-.mini b{font:600 15px var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini a{color:var(--link);font:500 14px var(--sans);white-space:nowrap;text-underline-offset:3px}
+/* Syllabus rail: only the current subject, units in IB order, one unit open at a time */
+.rail{position:sticky;top:var(--bar-h);align-self:start;height:calc(100dvh - var(--bar-h));overflow-y:auto;padding:var(--sp-6) var(--sp-4) var(--sp-8) 0;border-right:1px solid var(--rule-faint);scrollbar-width:thin}
+.rail a{display:flex;align-items:baseline;gap:var(--sp-2);padding:6px var(--sp-2);margin:0 calc(var(--sp-2) * -1);font:400 14px/1.4 var(--sans);color:var(--ink-2);text-decoration:none}
+.rail a.on{background:var(--surface-tint);color:var(--ink);font-weight:600}
+.rail a.rhome{font-weight:500;color:var(--ink);margin-bottom:var(--sp-2)}
+.rail .n{flex:none;min-width:34px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rail .rt{flex:1;min-width:0}
+.rail small{font:500 11.5px var(--sans);color:var(--ink-3)}
+.rail .dn{flex:none;width:12px;height:12px;align-self:center;background:var(--mid);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.rail .ru{border-top:1px solid var(--rule-faint);padding:var(--sp-1) 0 var(--sp-2)}
+.rail .ru summary{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);list-style:none;cursor:pointer;padding:10px 0;font:600 14px var(--sans);color:var(--ink)}
+.rail .ru summary::-webkit-details-marker{display:none}
+.rail .ru summary::after{content:"";flex:none;width:12px;height:12px;background:var(--ink-3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--t-press) var(--ease-out)}
+.rail .ru[open] summary::after{transform:rotate(180deg)}
+.rail .ru summary>span:first-child{flex:1}
+.rail .rp{font:400 12.5px var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums;margin-right:var(--sp-1)}
+.rail .ru summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.rail .bandl{font:500 var(--fs-meta) var(--sans);color:var(--ink-3);margin:var(--sp-3) 0 var(--sp-1)}
+.rail .prog{font:var(--fs-meta) var(--sans);color:var(--ink-2);margin:0 0 var(--sp-2)}
+.rail .sync{margin:var(--sp-6) 0 0;font:var(--fs-meta)/1.45 var(--sans);color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.rail a:hover{color:var(--ink);background:var(--surface-subtle)}.rail a.on:hover{background:var(--surface-tint)}}
+.rail-scrim{position:fixed;inset:0;background:var(--scrim);z-index:calc(var(--z-drawer) - 1)}
+.rail-scrim[hidden]{display:none}
 
 /* Toast */
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--surface-elevated);color:var(--ink);border:1px solid var(--rule);box-shadow:var(--shadow-float);padding:10px 14px;display:flex;gap:var(--sp-4);align-items:center;font:500 var(--fs-ui) var(--sans);z-index:var(--z-toast);max-width:calc(100vw - 32px);transition:opacity var(--t-drawer) var(--ease-out),transform var(--t-drawer) var(--ease-out)}
@@ -210,30 +209,34 @@ main:focus{outline:none}
 .pager button:disabled{opacity:.4;cursor:default}
 @media (hover:hover) and (pointer:fine){.pager button:hover:not(:disabled){border-color:var(--control-border-strong);background:var(--surface-subtle)}}
 
-/* Shell breakpoints */
-@media (max-width:1120px){.tr a,.hd-link{display:none}}
+/* Shell breakpoints: under 1024px the rail becomes a drawer opened by the Syllabus button */
 @media (max-width:1023px){
   .layout{grid-template-columns:minmax(0,1fr);gap:0}
-  .side{display:none}
-  .mobsel{display:block;max-width:1180px;margin:0 auto;padding:var(--sp-3) max(var(--gutter),env(safe-area-inset-left,0px)) 0}
+  .railbtn{display:inline-flex;align-items:center}
+  .rail{position:fixed;top:0;left:0;bottom:0;z-index:var(--z-drawer);width:min(320px,86vw);height:100dvh;padding:var(--sp-6) var(--sp-5) var(--sp-8) max(var(--sp-5),env(safe-area-inset-left,0px));background:var(--bg);border-right:1px solid var(--rule);transform:translateX(-102%);visibility:hidden;transition:transform var(--t-drawer) var(--ease-drawer),visibility 0s linear var(--t-drawer)}
+  html.rail-open .rail{transform:none;visibility:visible;box-shadow:var(--shadow-float);transition:transform var(--t-drawer) var(--ease-drawer),visibility 0s}
   .tr input{width:160px}
 }
-@media (max-width:900px){.toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
-@media (max-width:640px){
-  .top1{flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);padding-top:var(--sp-3)}
+/* Below 980px the header would not fit on one line: the brand and subjects take the first row, search and tools the second. */
+@media (max-width:980px){
+  :root{--bar-h:0px}
+  header{position:static}
+  .top1{flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);padding-top:var(--sp-3);padding-bottom:var(--sp-2)}
   .modesw{margin-right:0}
-  .tr{order:3;flex:1 1 100%;min-width:0;gap:var(--sp-2)}
-  .tr input{flex:1 1 120px;width:auto;min-width:0;height:44px}
+  .tr{order:3;flex:1 1 100%;min-width:0;gap:var(--sp-3)}
+  .tr input{flex:1 1 160px;width:auto;min-width:0}
+}
+@media (max-width:640px){
+  .railbtn{min-height:44px}
+  .modesw{gap:var(--sp-4)}
+  .modesw small{display:none}
+  .tr input{height:44px}
   .langbtn,.hd-icon{min-width:44px;min-height:44px}
   .modesw button{min-height:44px}
-  .top2 a{padding:13px 0 12px}
-  .top2{-webkit-mask-image:linear-gradient(to right,black 88%,transparent);mask-image:linear-gradient(to right,black 88%,transparent);padding-right:40px}
-  .top2.end{-webkit-mask-image:none;mask-image:none}
-  .top2.mid{-webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 88%,transparent);mask-image:linear-gradient(to right,transparent,black 10%,black 88%,transparent)}
-  .top2.mid.end{-webkit-mask-image:linear-gradient(to right,transparent,black 10%);mask-image:linear-gradient(to right,transparent,black 10%)}
+  .tools summary{min-height:44px}
+  .tools-menu{right:auto;left:0;min-width:min(280px,86vw)}
 }
-@media (prefers-reduced-motion:reduce){.mini,.toast{transition:none}}
-.hd-icon svg{width:16px;height:16px;max-width:none}
+@media (prefers-reduced-motion:reduce){.toast,.rail,.rail .ru summary::after{transition:none}}
 /* Editorial: course desks, topic header, plain-English abstract, prose, figures, photos, slide figures,
    glossary, exam practice, resources, pager companions. */
 
@@ -407,6 +410,59 @@ td.num{text-align:right}
 button.pill{background:var(--bg);border:1px solid var(--control-border);border-radius:var(--r-control);padding:0 var(--sp-4);min-height:40px;cursor:pointer;transition:border-color var(--t-press) var(--ease-out)}
 button.pill:hover{border-color:var(--control-border-strong)}
 button.pill:disabled{color:var(--ink-3);cursor:default}
+
+/* Study workbench: four stages, one visible at a time. Prose stays at a comfortable measure; diagrams get room. */
+.art{max-width:960px}
+.art>*{max-width:76ch}
+.art>[data-stage="1"]{max-width:none}
+.stages{position:sticky;top:var(--bar-h);z-index:calc(var(--z-sticky) - 1);display:flex;gap:var(--sp-6);margin:var(--sp-5) 0 var(--sp-6);background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.stages::-webkit-scrollbar{display:none}
+.stages button{display:flex;align-items:baseline;gap:var(--sp-2);flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:var(--sp-3) 0;font:500 var(--fs-ui) var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color var(--t-press) var(--ease-out),border-color var(--t-press) var(--ease-out)}
+.stages .sn{font:500 12.5px var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.stages button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
+.stages button.on .sn{color:var(--link)}
+.stages button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.stages button:hover{color:var(--ink)}}
+.art[data-stage-now="0"]>[data-stage]:not([data-stage="0"]),
+.art[data-stage-now="1"]>[data-stage]:not([data-stage="1"]),
+.art[data-stage-now="2"]>[data-stage]:not([data-stage="2"]),
+.art[data-stage-now="3"]>[data-stage]:not([data-stage="3"]){display:none}
+.stage-foot{margin-top:var(--sp-8)}
+.stage-foot[hidden]{display:none}
+.stage-empty p{color:var(--ink-2)}
+.sq-sec .sq{margin:0;padding:0;border:0}
+@media (max-width:640px){.stages{gap:var(--sp-5);margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1);padding:0 var(--gutter)}.stages button{min-height:44px}}
+@media print{.art>[data-stage]{display:block!important}.stages,.stage-foot,.stage-empty,.sq-sec{display:none!important}}
+
+/* Subject home: resume row, syllabus by unit, a short list of study tools */
+.resume{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-4);margin:var(--sp-6) 0 var(--sp-8)}
+.resume>span{color:var(--ink-2);font:var(--fs-ui) var(--sans)}
+.units{border-top:1.5px solid var(--ink)}
+details.unit{border-bottom:1px solid var(--rule-faint)}
+details.unit>summary{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto 12px;align-items:baseline;gap:var(--sp-3);list-style:none;cursor:pointer;padding:var(--sp-4) 0;text-decoration:none}
+details.unit>summary::-webkit-details-marker{display:none}
+details.unit>summary::after,details.fold>summary::after{content:"";align-self:center;width:12px;height:12px;background:var(--ink-3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--t-press) var(--ease-out)}
+details.unit[open]>summary::after,details.fold[open]>summary::after{transform:rotate(180deg)}
+details.unit .unum{font:var(--fs-meta) var(--sans);color:var(--ink-3)}
+details.unit>summary b{font:600 19px/1.25 var(--serif);color:var(--ink)}
+details.unit .uprog{font:var(--fs-meta) var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
+details.unit>summary:focus-visible,details.fold>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ulist{list-style:none;margin:0;padding:0 0 var(--sp-4) 6.5rem}
+.ulist li{display:flex;align-items:baseline;gap:var(--sp-2);padding:3px 0}
+.ulist a{display:flex;gap:var(--sp-3);color:var(--ink);text-decoration:none;font:400 var(--fs-ui)/1.45 var(--sans)}
+.ulist .n{min-width:2.6rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ulist small{font:500 11.5px var(--sans);color:var(--ink-3)}
+.ulist .dn{width:12px;height:12px;align-self:center;background:var(--mid);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.4' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (hover:hover) and (pointer:fine){.ulist a:hover{text-decoration:underline;text-underline-offset:3px}}
+.toolrow{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.toolrow li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--sp-4);align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px solid var(--rule-faint)}
+.toolrow a{font:500 var(--fs-ui) var(--sans);color:var(--link);text-underline-offset:3px}
+.toolrow span{color:var(--ink-2);font:var(--fs-ui)/1.45 var(--sans)}
+details.fold{border-top:1px solid var(--rule-faint)}
+details.fold>summary{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);list-style:none;cursor:pointer;padding:var(--sp-4) 0;font:600 19px/1.25 var(--serif);color:var(--ink);text-decoration:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold[open]{padding-bottom:var(--sp-5)}
+@media (max-width:640px){details.unit>summary{grid-template-columns:minmax(0,1fr) 12px;gap:var(--sp-1) var(--sp-3)}details.unit .unum{grid-column:1;grid-row:1}details.unit>summary b{grid-column:1;grid-row:2}details.unit .uprog{grid-column:1;grid-row:3}details.unit>summary::after{grid-column:2;grid-row:1 / span 3}.ulist{padding-left:0}.toolrow li{grid-template-columns:minmax(0,1fr)}}
 .desk-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-12);margin-top:var(--sp-4)}
 .desk-cols>section>h3,.desk-cols>div>h3{margin-top:0}
 @media (max-width:899px){.desk-cols{grid-template-columns:minmax(0,1fr);gap:var(--sp-8)}}
@@ -628,7 +684,7 @@ html.sst-lock .toast{z-index:120;bottom:calc(150px + env(safe-area-inset-bottom,
 .sdeck-tools button,.sdeck-utabs button{background:var(--bg);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--r-control);padding:6px 13px;font:500 13.5px/1.2 var(--sans);cursor:pointer}
 .sdeck-tools button:active,.sdeck-utabs button:active{transform:scale(.97)}
 .sdeck-grp.hid{display:none}
-.sdeck-tools button:focus-visible,.sdeck-utabs button:focus-visible,.mn button:focus-visible,.mn-restore:focus-within,.mstudy button:focus-visible,.mstudy a:focus-visible,.mstudy-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sdeck-tools button:focus-visible,.sdeck-utabs button:focus-visible,.mn button:focus-visible,.mn-restore:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .sst-find{flex:0 1 150px;min-width:0;height:34px;padding:0 10px;border:1px solid var(--control-border);border-radius:var(--r-control);background:var(--bg);color:var(--ink);font:400 13.5px/1.3 var(--sans)}
 .sst-find:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 .sst-filt{display:inline-flex;gap:4px;flex:none}
@@ -710,10 +766,9 @@ html.sst-lock .toast{z-index:120;bottom:calc(150px + env(safe-area-inset-bottom,
 .sst-help{top:auto;bottom:16px;right:16px}
 .mn-in{padding:16px}
 }
-html.sst-lock .mstudy-btn{display:none}
 @media (prefers-reduced-motion:reduce){
 .sdeck-tools button,.sdeck-utabs button,.mn button{transition:none}
-.sdeck-tools button:active,.sdeck-utabs button:active,.mstudy-btn:active{transform:none}
+.sdeck-tools button:active,.sdeck-utabs button:active{transform:none}
 .sdeck-navrow,.sdeck-view button,.sdeck-nav button,.sdeck-card{transition:none;transform:none}
 }
 .stp-tabs{display:flex;flex:none;gap:18px;border-bottom:1px solid var(--rule-faint);padding:0 14px}
@@ -777,10 +832,9 @@ html.sst-lock .mstudy-btn{display:none}
 .qb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .qb button{background:var(--bg);border:1px solid var(--control-border);color:var(--ink);min-height:36px;padding:0 14px;font:500 var(--fs-ui) var(--sans);cursor:pointer;border-radius:var(--r-control)}
 .qb button:active{transform:scale(.97)}
-.qmode{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px 20px;margin:12px 0 20px;border-bottom:1px solid var(--rule-faint)}
+.qmode{display:flex;flex-wrap:wrap;overflow-x:auto;scrollbar-width:none;gap:4px 20px;margin:12px 0 20px;border-bottom:1px solid var(--rule-faint)}
 .qmode button{flex:none;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ink-2);padding:8px 0 7px;font:500 var(--fs-ui) var(--sans);cursor:pointer}
 .qmode button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
-.mstudy-btn,.mstudy{display:none}
 .calc-intro{margin:0 0 12px;font:400 15px/1.5 var(--sans);color:var(--muted)}
 /* Calculators read like a worksheet: no card, underlined number fields, a ruled working table, the answer in the serif. */
 .calc{margin:0;padding:var(--sp-6) 0 var(--sp-8);border-top:1px solid var(--rule)}
@@ -818,45 +872,27 @@ html.sst-lock .mstudy-btn{display:none}
 .sr-term{margin:0 0 10px;font:600 24px/1.25 var(--serif);color:var(--ink)}
 .sr-def{margin:0 0 12px;font:400 16px/1.55 var(--sans);color:var(--ink)}
 .sr-ask{margin:12px 0 8px;font:600 14px var(--sans);color:var(--ink-2)}
-.sr-grades,.mis-opts,.tm-papers,.tm-ctl{display:flex;flex-wrap:wrap;gap:8px}
-.sr-grades button,.mis-opts button,.tm-papers button,.tm-ctl button,.sr-show,.clz-form button,.tm-q>button{background:var(--bg);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--r-control);padding:0 16px;font:500 var(--fs-ui) var(--sans);cursor:pointer;min-height:40px}
+.sr-grades,.mis-opts{display:flex;flex-wrap:wrap;gap:8px}
+.sr-grades button,.mis-opts button,.sr-show,.clz-form button,.tm-q>button{background:var(--bg);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--r-control);padding:0 16px;font:500 var(--fs-ui) var(--sans);cursor:pointer;min-height:40px}
 .sr-show{background:var(--green);border-color:var(--green);color:var(--on-green)}
 @media (hover:hover) and (pointer:fine){
-.sr-grades button:hover,.mis-opts button:hover,.tm-papers button:not(.on):hover,.tm-ctl button:hover,.clz-form button:hover,.tm-q>button:hover{border-color:var(--control-border-strong);background:var(--surface-tint)}
+.sr-grades button:hover,.mis-opts button:hover,.clz-form button:hover,.tm-q>button:hover{border-color:var(--control-border-strong);background:var(--surface-tint)}
 }
 .mis-item{margin:0 0 14px;padding:14px 16px;background:var(--surface-subtle);border-radius:var(--r-surface)}
 .mis-q{margin:0 0 10px;font:500 15.5px/1.5 var(--sans)}
 .mis-st{margin:8px 0 0;font:500 13px var(--sans);color:var(--link)}
 .mis-opts{flex-direction:column}
 .mis-opts button{text-align:left}
-.tm-box{display:flex;align-items:center;gap:18px;margin:16px 0;padding:14px 18px;background:var(--surface-tint);border-radius:var(--r-surface)}
-.tm-clock{margin:0;font:600 40px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
 .tm-q{margin:12px 0 20px}
 .tm-qt{margin:14px 0 4px}
 .tm-note{font:400 13px/1.5 var(--sans);color:var(--muted)}
 .cmd-hint{margin:6px 0 10px;padding:8px 12px;background:var(--surface-tint);border-radius:var(--r-surface);font:400 14px/1.5 var(--sans);color:var(--ink)}
-.sr-grades button:focus-visible,.mis-opts button:focus-visible,.tm-papers button:focus-visible,.tm-ctl button:focus-visible,.sr-show:focus-visible,.clz-form button:focus-visible,.clz-l input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr-grades button:focus-visible,.mis-opts button:focus-visible,.sr-show:focus-visible,.clz-form button:focus-visible,.clz-l input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (max-width:640px){
 .calc{padding:var(--sp-5) 0 var(--sp-6)}
 .calc-tbl{font-size:14px}
 .calc-ans{font-size:20px}
 .calc-tbl td:last-child{white-space:normal}
-}
-@media (max-width:900px){
-.mstudy-btn{display:flex;align-items:center;justify-content:center;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:var(--z-fab);min-height:calc(52px + env(safe-area-inset-bottom,0px));padding:0 16px env(safe-area-inset-bottom,0px);border:0;border-top:1px solid var(--rule);background:var(--surface-elevated);color:var(--ink);font:600 var(--fs-ui) var(--sans);cursor:pointer}
-.mstudy-btn:active{transform:scale(.97)}
-.mstudy:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface-elevated);border-top:1px solid var(--rule);border-radius:var(--r-surface);box-shadow:var(--shadow-float);padding:14px max(16px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px));animation:sheetin var(--t-drawer) var(--ease-out)}
-.mstudy-hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
-.mstudy-hd b{font:600 17px/1.2 var(--sans);color:var(--ink)}
-.mstudy-hd button{min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:var(--r-control);background:var(--surface-elevated);color:var(--ink);font:600 14px var(--sans)}
-.mstudy-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mstudy-links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px;text-align:center;border:1px solid var(--rule);border-radius:var(--r-surface);background:var(--surface-tint);color:var(--green);font:600 14px/1.2 var(--sans);text-decoration:none}
-.mstudy-h{margin:16px 0 6px;font:600 13px/1.2 var(--sans);color:var(--ink-2)}
-.mstudy-secs a{display:flex;align-items:center;min-height:44px;padding:0 4px;border-bottom:1px solid var(--rule-faint);color:var(--ink);font:500 15px/1.3 var(--sans);text-decoration:none}
-.mstudy .sq{margin-top:0;padding-top:0;border-top:0}
-}
-@media (prefers-reduced-motion:reduce){
-.mstudy:not([hidden]){animation:none}
 }
 .sq{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule-faint)}
 .sq-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -1221,23 +1257,14 @@ html.fd-open{overflow:hidden}
 </style>
 
 </head><body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
-<div class="mini" id="mini" aria-hidden="true" inert><b id="minit"></b><a id="minin" href="#welcome" tabindex="-1">Next topic</a></div>
 <header>
-  <div class="top1"><a class="brand" id="brand" href="#welcome">econ app</a><div class="modesw" id="modesw" role="group" aria-label="Subject"><button type="button" data-mode="econ" aria-pressed="true">Economics</button><button type="button" data-mode="biz" aria-pressed="false">Business</button><button type="button" data-mode="ess" aria-pressed="false">ESS</button></div><div class="tr"><a id="tl1" href="#quiz">Self-test</a><button type="button" class="langbtn" id="lang" aria-label="Đổi sang tiếng Việt" data-nolang="1">VI</button><div id="sugg" role="listbox" hidden></div><input type="search" id="q" autocomplete="off" placeholder="Search (Ctrl+K)" data-vipl="Tìm (Ctrl+K)" aria-label="Search topics and terms. Press Enter or Ctrl+K to search all subjects, slides and notes" title="Press Enter or Ctrl+K to search all subjects, slides and notes"></div></div>
-  <nav class="top2" id="units" aria-label="Sections"></nav>
+  <div class="top1"><button type="button" class="railbtn" id="railbtn" aria-controls="rail" aria-expanded="false">Syllabus</button><a class="brand" id="brand" href="#welcome">econ app</a><div class="modesw" id="modesw" role="group" aria-label="Subject"><button type="button" data-mode="econ" aria-pressed="true">Economics <small>HL</small></button><button type="button" data-mode="biz" aria-pressed="false">Business <small>HL</small></button><button type="button" data-mode="ess" aria-pressed="false">ESS <small>SL</small></button></div><div class="tr"><div id="sugg" role="listbox" hidden></div><input type="search" id="q" autocomplete="off" placeholder="Search (Ctrl+K)" data-vipl="Tìm (Ctrl+K)" aria-label="Search topics and terms. Press Enter or Ctrl+K to search all subjects, slides and notes" title="Press Enter or Ctrl+K to search all subjects, slides and notes"><details class="tools" id="tools"><summary>Study tools</summary><div class="tools-menu"><button type="button" data-rd="drawer">Formulas</button><a id="tl-formulas" href="#formulas">Formula sheet</a><a id="tl-terms" href="#glossary">Key terms</a><a id="tl-slides" href="#econslides">All class slides</a><a href="#quiz">Practice and review deck</a><a href="#printpack">Print pack</a><a href="#backup">Backup and offline</a></div></details><button type="button" class="langbtn" id="lang" aria-label="Đổi sang tiếng Việt" data-nolang="1">VI</button></div></div>
 </header>
-<div class="mobsel"><select id="sel" aria-label="Choose a topic"></select></div>
 <div class="layout" id="layout">
+  <aside class="rail" id="rail" aria-label="Syllabus"><div id="nav"></div><p class="sync" id="sync"></p></aside>
   <main id="main" tabindex="-1"></main>
-  <aside class="side" id="side" aria-label="Topic navigation">
-    <div class="tabs" role="tablist"><button type="button" role="tab" id="tab-sections" data-tab="sections" class="on" aria-selected="true" aria-controls="p-sections">Sections</button><button type="button" role="tab" id="tab-contents" data-tab="contents" aria-selected="false" aria-controls="p-contents">Contents</button></div>
-    <div class="panel" id="p-sections" role="tabpanel" aria-labelledby="tab-sections"><div id="onpage"></div></div>
-    <div class="panel" id="p-contents" role="tabpanel" aria-labelledby="tab-contents" hidden><div id="nav"></div></div>
-    <p class="sync" id="sync"></p>
-    <div id="sidequiz" class="sq" hidden></div>
-    <a class="side-next" id="nextbtn" href="#welcome">Next topic</a>
-  </aside>
 </div>
+<div class="rail-scrim" id="railscrim" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="./assets/ess-slides/manifest.js?v=c63aee3d"></script>
@@ -1248,12 +1275,12 @@ html.fd-open{overflow:hidden}
 <script src="./assets/data/basic-biz.js?v=cc9296a6"></script>
 <script src="./assets/data/basic-ess.js?v=d358cb0a"></script>
 <script src="./assets/data/calc.js?v=3748a9c4"></script>
-<script src="./assets/data/study.js?v=e74e3081"></script>
+<script src="./assets/data/study.js?v=b983e7ca"></script>
 <script src="./assets/data/progress.js?v=ba3aa918"></script>
 <script src="./assets/data/palette.js?v=34e84151"></script>
 <script src="./assets/data/studio-plus.js?v=bdf4de65"></script>
 <script src="./assets/data/examples.js?v=479a2203"></script>
-<script src="./assets/data/reading.js?v=38739d01"></script>
+<script src="./assets/data/reading.js?v=7044e3c9"></script>
 <script src="./assets/data/offline.js?v=0dd5c696"></script>
 <script>
 
@@ -2637,7 +2664,7 @@ const units=[...new Set(T.map(t=>t.unit))];const NUM=Object.create(null);{const 
 const ALLT=T.slice();
 const isBiz=t=>t.unit[0]==='B',isEss=t=>t.unit[0]==='E';
 const ESS_TOTAL=Object.values(window.ESS_SLIDES||{}).reduce((a,d)=>a+((d&&d.count)||0),0);
-const ALLE=[{id:'welcome',title:'Welcome',unit:'Home',m:'econ'},{id:'bwelcome',title:'Welcome',unit:'Home',m:'biz'},{id:'ewelcome',title:'Welcome',unit:'Home',m:'ess'},...ALLT.map(t=>({id:t.id,title:t.title,unit:t.unit,m:isBiz(t)?'biz':(isEss(t)?'ess':'econ')})),{id:'bizterms',title:'Business key terms',unit:'Reference',m:'biz'},{id:'bizformulas',title:'Business formula sheet',unit:'Reference',m:'biz'},{id:'bizslides',title:'Business class slides',unit:'Reference',m:'biz'},{id:'essterms',title:'ESS key terms',unit:'Reference',m:'ess'},{id:'essformulas',title:'ESS formula sheet',unit:'Reference',m:'ess'},{id:'essdiagrams',title:'ESS slide diagrams',unit:'Reference',m:'ess'},{id:'essslides',title:'ESS class slides (all '+ESS_TOTAL+')',unit:'Reference',m:'ess'},{id:'esschecklist',title:'SL understandings (120)',unit:'Reference',m:'ess'},{id:'bizchecklist',title:'Understandings checklist',unit:'Reference',m:'biz'},{id:'bizconcepts',title:'Key concept planner',unit:'Reference',m:'biz'},{id:'econexamples',title:'Real-world examples',unit:'Reference',m:'econ'},{id:'esscases',title:'Case studies vault',unit:'Reference',m:'ess'},{id:'quiz',title:'Self-test',unit:'Reference',m:'both'},{id:'printpack',title:'Print pack',unit:'Reference',m:'both'},{id:'backup',title:'Backup and offline',unit:'Reference',m:'both'},{id:'practice',title:'Practice bank',unit:'Reference',m:'econ'},{id:'formulas',title:'Formula sheet',unit:'Reference',m:'econ'},{id:'glossary',title:'Key terms',unit:'Reference',m:'econ'},{id:'econslides',title:'Economics class slides',unit:'Reference',m:'econ'},{id:'sync',title:'Sync log',unit:'Reference',m:'both'}];
+const ALLE=[{id:'welcome',title:'Welcome',unit:'Home',m:'econ'},{id:'bwelcome',title:'Welcome',unit:'Home',m:'biz'},{id:'ewelcome',title:'Welcome',unit:'Home',m:'ess'},...ALLT.map(t=>({id:t.id,title:t.title,unit:t.unit,m:isBiz(t)?'biz':(isEss(t)?'ess':'econ')})),{id:'bizterms',title:'Business key terms',unit:'Reference',m:'biz'},{id:'bizformulas',title:'Business formula sheet',unit:'Reference',m:'biz'},{id:'bizslides',title:'Business class slides',unit:'Reference',m:'biz'},{id:'essterms',title:'ESS key terms',unit:'Reference',m:'ess'},{id:'essformulas',title:'ESS formula sheet',unit:'Reference',m:'ess'},{id:'essdiagrams',title:'ESS slide diagrams',unit:'Reference',m:'ess'},{id:'essslides',title:'ESS class slides (all '+ESS_TOTAL+')',unit:'Reference',m:'ess'},{id:'esschecklist',title:'SL understandings (120)',unit:'Reference',m:'ess'},{id:'bizchecklist',title:'Understandings checklist',unit:'Reference',m:'biz'},{id:'bizconcepts',title:'Key concept planner',unit:'Reference',m:'biz'},{id:'econexamples',title:'Real-world examples',unit:'Reference',m:'econ'},{id:'esscases',title:'Case studies vault',unit:'Reference',m:'ess'},{id:'esscourse',title:'Course files and links',unit:'Reference',m:'ess'},{id:'quiz',title:'Self-test',unit:'Reference',m:'both'},{id:'printpack',title:'Print pack',unit:'Reference',m:'both'},{id:'backup',title:'Backup and offline',unit:'Reference',m:'both'},{id:'practice',title:'Practice bank',unit:'Reference',m:'econ'},{id:'formulas',title:'Formula sheet',unit:'Reference',m:'econ'},{id:'glossary',title:'Key terms',unit:'Reference',m:'econ'},{id:'econslides',title:'Economics class slides',unit:'Reference',m:'econ'},{id:'sync',title:'Sync log',unit:'Reference',m:'both'}];
 const ENTRIES=[];
 let MODE='econ';try{const sm=localStorage.getItem('econ-mode');MODE=(sm==='biz'||sm==='ess')?sm:'econ'}catch(e){}
 let current='demand',filter='';
@@ -2647,35 +2674,30 @@ const sectOf=id=>{const e=ENTRIES.find(x=>x.id===id);if(!e)return 'Home';if(e.un
 const UNE=[['Home','Welcome'],['Unit 1','Introduction'],['Unit 2','Microeconomics'],['Unit 3','Macroeconomics'],['Unit 4','Global economy'],['Ref','Reference']];
 const UNB=[['Home','Welcome'],['B1','Introduction'],['B2','Human resources'],['B3','Finance'],['B4','Marketing'],['B5','Operations'],['Ref','Reference']];
 const UNESS=[['Home','Welcome'],['E1','Foundations'],['E2','Ecology'],['Ref','Reference']];
+function railLink(e){const t=T.find(x=>x.id===e.id);
+  return '<a href="#'+e.id+'" class="'+(e.id===current?'on':'')+'"'+(e.id===current?' aria-current="page"':'')+'><span class="n">'+(NUM[e.id]||'')+'</span><span class="rt">'+e.title+'</span>'+(t&&t.hl?'<small>HL</small>':'')+(studied[e.id]?'<i class="dn" role="img" aria-label="Studied"></i>':'')+'</a>'}
 function buildNav(){
   const cur=sectOf(current);
-  $('#units').innerHTML=(MODE==='biz'?UNB:(MODE==='ess'?UNESS:UNE)).map(x=>{const first=ENTRIES.find(e=>sectOf(e.id)===x[0]);return '<a href="#'+first.id+'" class="'+(x[0]===cur?'on':'')+'"'+(x[0]===cur?' aria-current="true"':'')+'>'+x[1]+'</a>'}).join('');const un=$('#units'),on=un.querySelector('a.on');if(on&&un.scrollTo){const r=on.offsetLeft+on.offsetWidth;un.scrollTo({left:r>un.clientWidth-48?r-un.clientWidth+64:0,behavior:'instant'})}
   const slideHas=(decks,q)=>decks&&Object.values(decks).some(d=>d&&d.slides&&d.slides.some(s=>(s[1]+' '+(s[2]||'')).toLowerCase().includes(q)));
-  const hit=e=>{if(!filter)return sectOf(e.id)===cur;const t=T.find(x=>x.id===e.id);if(e.id==='glossary'&&GLOSS.some(g=>(g[0]+' '+g[1]).toLowerCase().includes(filter)))return true;if(e.id==='bizterms'&&BIZTERMS.some(g=>(g[0]+' '+g[1]).toLowerCase().includes(filter)))return true;if(e.id==='essslides'&&slideHas(window.ESS_SLIDES,filter))return true;if(e.id==='econslides'&&slideHas(window.ECON_SLIDES,filter))return true;if(e.id==='bizslides'&&slideHas(window.BIZ_SLIDES,filter))return true;const sd=t&&SLIDE_CFG[isBiz(t)?'biz':(isEss(t)?'ess':'econ')].get()[t.id];const sTxt=sd?sd.slides.map(s=>s[1]+' '+(s[2]||'')).join(' '):'';const hay=((NUM[e.id]||'')+' '+e.title+' '+tv(e.title)+' '+(t?t.what+' '+(t.meaning||'')+' '+noteTxt(t)+' '+sTxt:''));return window.PALETTE?PALETTE.textMatch(hay,filter):hay.toLowerCase().includes(filter)};
-  const items=ENTRIES.filter(hit).filter(e=>lvOK(T.find(x=>x.id===e.id)));let h='',so='',lastBand=null;
-  const ts=T.filter(t=>unitNum(t)===cur&&lvOK(t));
-  if(!filter&&ts.length)h+='<p class="prog">'+ts.filter(t=>studied[t.id]).length+' of '+ts.length+' studied'+(window.PROG&&PROG.level()!=='all'&&MODE!=='ess'?(PROG.level()==='sl'?', SL only':', HL only'):'')+'</p>';
-  if(filter&&items.length)h+='<p class="prog">Search results</p>';
-  items.forEach(e=>{const t=T.find(x=>x.id===e.id);const band=t?(BAND[e.id]||e.unit):(e.unit==='Home'?'Start here':'Reference');
-    if(band!==lastBand){if(!(items.length<2&&!filter))h+='<div class="bandl">'+band+'</div>';so+=(lastBand?'</optgroup>':'')+'<optgroup label="'+band+'">';lastBand=band}
-    h+='<a href="#'+e.id+'" class="'+(e.id===current?'on':'')+'"'+(e.id===current?' aria-current="page"':'')+'><span class="n">'+(NUM[e.id]||'')+'</span>'+e.title+(t&&t.hl?'<small>HL</small>':'')+(studied[e.id]?'<small>done</small>':'')+'</a>';
-    so+='<option value="'+e.id+'" '+(e.id===current?'selected':'')+'>'+(studied[e.id]?'(done) ':'')+e.title+'</option>'});
-  if(lastBand)so+='</optgroup>';
-  $('#nav').innerHTML=h||'<p class="prog">No match.</p>';$('#sel').innerHTML=so;$('#sync').textContent='Last synced with class materials: '+SYNC_DATE;
-  const lay=document.querySelector('#layout');if(lay&&lay.classList)lay.classList.toggle('nolist',cur==='Home'&&!filter);
-  const i=T.findIndex(t=>t.id===current),nx=i>=0&&i<T.length-1?T[i+1]:null;
-  [['#nextbtn','Next: '],['#minin','Next: ']].forEach(p=>{const el=$(p[0]);if(!el)return;el.hidden=!nx;if(nx){el.setAttribute('href','#'+nx.id);el.textContent=p[1]+nx.title}})}
-function setTab(n){['sections','contents'].forEach(k=>{const p=$('#p-'+k);if(p)p.hidden=k!==n;const b=document.querySelector('[data-tab="'+k+'"]');if(b){if(b.classList)b.classList.toggle('on',k===n);b.setAttribute('aria-selected',k===n?'true':'false')}})}
-let spy,h1o;
-function buildOnPage(){const op=$('#onpage'),mm=$('#main');if(!op||!mm.querySelectorAll)return 0;if(spy)spy.disconnect();if(h1o)h1o.disconnect();
-  const hs=[].slice.call(mm.querySelectorAll('h3'));
-  const h1=mm.querySelector('h1'),mb=$('#mini');
-  if(h1&&mb){const mt=$('#minit');if(mt)mt.textContent=h1.textContent;mb.classList.remove('show');mb.setAttribute('aria-hidden','true');mb.inert=true;const mn0=$('#minin');if(mn0)mn0.tabIndex=-1;if(window.IntersectionObserver){h1o=new IntersectionObserver(es=>{const shown=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;mb.classList.toggle('show',shown);mb.setAttribute('aria-hidden',shown?'false':'true');mb.inert=!shown;const mn=$('#minin');if(mn)mn.tabIndex=shown?0:-1});h1o.observe(h1)}}
-  if(hs.length<2){op.innerHTML='<p class="prog">No sections on this page.</p>';return 0}
-  op.innerHTML=hs.map((h,i)=>{h.id='sec'+i;return '<a href="#sec'+i+'">'+h.textContent+'</a>'}).join('');
-  if(window.IntersectionObserver){spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;op.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'0px 0px -70% 0px'});hs.forEach(h=>spy.observe(h))}
-  return hs.length}
-
+  const hit=e=>{const t=T.find(x=>x.id===e.id);if(e.id==='glossary'&&GLOSS.some(g=>(g[0]+' '+g[1]).toLowerCase().includes(filter)))return true;if(e.id==='bizterms'&&BIZTERMS.some(g=>(g[0]+' '+g[1]).toLowerCase().includes(filter)))return true;if(e.id==='essslides'&&slideHas(window.ESS_SLIDES,filter))return true;if(e.id==='econslides'&&slideHas(window.ECON_SLIDES,filter))return true;if(e.id==='bizslides'&&slideHas(window.BIZ_SLIDES,filter))return true;const sd=t&&SLIDE_CFG[isBiz(t)?'biz':(isEss(t)?'ess':'econ')].get()[t.id];const sTxt=sd?sd.slides.map(s=>s[1]+' '+(s[2]||'')).join(' '):'';const hay=((NUM[e.id]||'')+' '+e.title+' '+tv(e.title)+' '+(t?t.what+' '+(t.meaning||'')+' '+noteTxt(t)+' '+sTxt:''));return window.PALETTE?PALETTE.textMatch(hay,filter):hay.toLowerCase().includes(filter)};
+  let h='';
+  if(filter){const items=ENTRIES.filter(hit).filter(e=>lvOK(T.find(x=>x.id===e.id)));h=items.length?'<p class="prog">Search results</p>'+items.map(railLink).join(''):'<p class="prog">No match.</p>'}
+  else{
+    const home=ENTRIES.find(e=>e.unit==='Home');
+    h+=home?'<a href="#'+home.id+'" class="rhome'+(current===home.id?' on':'')+'"'+(current===home.id?' aria-current="page"':'')+'>Syllabus overview</a>':'';
+    (MODE==='biz'?UNB:(MODE==='ess'?UNESS:UNE)).forEach(u=>{if(u[0]==='Home')return;
+      const items=ENTRIES.filter(e=>sectOf(e.id)===u[0]).filter(e=>lvOK(T.find(x=>x.id===e.id)));if(!items.length)return;
+      const ts=items.filter(e=>T.some(t=>t.id===e.id)),done=ts.filter(e=>studied[e.id]).length;let lastBand=null,body='';
+      items.forEach(e=>{const t=T.find(x=>x.id===e.id);const band=t?(BAND[e.id]||e.unit):'';if(band&&band!==lastBand&&u[0]!=='Ref'){body+='<div class="bandl">'+band+'</div>';lastBand=band}body+=railLink(e)});
+      h+='<details class="ru"'+(u[0]===cur?' open':'')+'><summary><span>'+u[1]+'</span>'+(ts.length?'<span class="rp">'+done+' of '+ts.length+'</span>':'')+'</summary>'+body+'</details>'})}
+  $('#nav').innerHTML=h;$('#sync').textContent='Last synced with class materials: '+SYNC_DATE}
+function setRail(open){const b=$('#railbtn'),sc=$('#railscrim');document.documentElement.classList.toggle('rail-open',!!open);if(b)b.setAttribute('aria-expanded',open?'true':'false');if(sc)sc.hidden=!open}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#railbtn')){setRail(!document.documentElement.classList.contains('rail-open'));return}
+  if(t.closest('#railscrim')||t.closest('#rail a')){setRail(false)}
+  const tools=$('#tools');if(tools&&tools.open&&(!t.closest('#tools')||t.closest('.tools-menu a,.tools-menu button')))tools.open=false});
+window.addEventListener('resize',()=>{if(innerWidth>1023&&document.documentElement.classList.contains('rail-open'))setRail(false)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.documentElement.classList.contains('rail-open')){setRail(false);const b=$('#railbtn');if(b)b.focus()}const tools=$('#tools');if(tools&&tools.open){tools.open=false;const s=tools.querySelector('summary');if(s)s.focus()}});
 
 const SYNC_DATE='30 November 2026';
 const pc=(a,b)=>(b-a)/a*100, sg1=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%', n2=v=>(Math.round(v*100)/100).toString();
@@ -2966,7 +2988,7 @@ function openSlideStudio(subj,tid,pno,box){const sb=slideSubjOf(tid,subj),deck=d
  document.getElementById('sst-find').value='';stuSyncFilt();stuHelp(false);
  stuBuildList();let i=STU.list.findIndex(s=>s[0]===pno);if(i<0){STU.chap=-1;STU.sq='';stuBuildList();i=Math.max(0,STU.list.findIndex(s=>s[0]===pno))}STU.i=i;
  stuTx('sst-dt',deck.title);const sel=document.getElementById('sst-chap');sel.innerHTML='<option value="-1">All slides ('+deck.count+')</option>'+deck.chapters.map((c,k)=>'<option data-nolang="1" value="'+k+'">'+(k+1)+'. '+escH(c[0])+' ('+c[1]+'-'+c[2]+')</option>').join('');sel.value=String(STU.chap);
- stuBuildFilm();STU.ret=document.activeElement;STU.open=true;document.documentElement.classList.add('sst-lock');mstudyToggle(false);
+ stuBuildFilm();STU.ret=document.activeElement;STU.open=true;document.documentElement.classList.add('sst-lock');
  el.classList.add('sst-in');el.hidden=false;applyLang(el);stuShow(true);stuCount();void el.offsetWidth;el.classList.remove('sst-in');
  const nb=el.querySelector('[data-sst="next"]');if(nb)nb.focus({preventScroll:true})}
 function closeSlideStudio(){const el=document.getElementById('s-studio');if(!el||!STU.open)return;STU.open=false;el.hidden=true;stuHelp(false);if(!mnOpen())document.documentElement.classList.remove('sst-lock');
@@ -3053,24 +3075,13 @@ function addModelSlides(id){const art=document.querySelector('#main article.art'
  const sb=slideSubjOf(id),hits=list.filter(r=>deckOf(sb,r[0]));if(!hits.length)return;
  const one=hits.length===1?' nfig-1':'';
  fig.insertAdjacentHTML('afterend','<section class="nfig-model"><h3>Real diagrams from your class slides</h3><div class="nfig'+one+'" role="group" aria-label="Class slides that show this diagram">'+hits.map(r=>topicFigureHTML(sb,r[0],[r[1],r[2]])).join('')+'</div></section>')}
-// Phone study menu: the side panel is hidden under 900px, so its tools move into a bottom sheet.
-function mstudyInit(){if(document.getElementById('mstudy-btn'))return;const b=document.createElement('button');b.type='button';b.id='mstudy-btn';b.className='mstudy-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mstudy');b.textContent='Study';const sh=document.createElement('div');sh.id='mstudy';sh.className='mstudy';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Study tools');document.body.append(b,sh);b.addEventListener('click',()=>mstudyToggle());sh.addEventListener('click',mstudyClick);applyLang(b)}
-function mstudyReturnQuiz(){const q=document.getElementById('sidequiz'),side=document.getElementById('side');if(q&&side&&q.parentNode!==side)side.appendChild(q)}
-function mstudyToggle(force){const sh=document.getElementById('mstudy'),b=document.getElementById('mstudy-btn');if(!sh||!b)return;const open=force==null?sh.hidden:force;
- if(!open){mstudyReturnQuiz();sh.hidden=true;b.setAttribute('aria-expanded','false');return}
- const f=MODE==='biz'?'bizformulas':(MODE==='ess'?'essformulas':'formulas'),k=MODE==='biz'?'bizterms':(MODE==='ess'?'essterms':'glossary'),secs=document.getElementById('onpage');
- sh.innerHTML='<div class="mstudy-in"><div class="mstudy-hd"><b>Study tools</b><button type="button" data-ms="close">Close</button></div><div class="mstudy-links"><a href="#quiz">Self-test</a><a href="#'+f+'">Formula sheet</a><a href="#'+k+'">Key terms</a></div>'+(secs&&secs.querySelector('a')?'<p class="mstudy-h">Sections on this page</p><div class="mstudy-secs">'+secs.innerHTML+'</div>':'')+'<p class="mstudy-h">Quick slide quiz</p><div id="mstudy-q"></div></div>';
- const q=document.getElementById('sidequiz'),slot=document.getElementById('mstudy-q');if(q&&!q.hidden&&q.innerHTML.trim())slot.appendChild(q);else slot.innerHTML='<p class="what">No quiz for this page.</p>';
- sh.hidden=false;b.setAttribute('aria-expanded','true');applyLang(sh);const c=sh.querySelector('[data-ms="close"]');if(c)c.focus({preventScroll:true})}
-function mstudyClick(e){const t=e.target;if(!t.closest)return;if(t===e.currentTarget||t.closest('[data-ms="close"]')){mstudyToggle(false);return}const a=t.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
- if(!ALLE.find(x=>x.id===id)&&document.getElementById(id)){e.preventDefault();mstudyToggle(false);document.getElementById(id).scrollIntoView({behavior:stuReduced()?'auto':'smooth',block:'start'});return}mstudyToggle(false)}
 // Swipe left or right on a slide (player, or the studio at 100%) to change slides on touch screens.
 (function(){let sx=0,sy=0,tgt=null;
  document.addEventListener('touchstart',e=>{if(e.touches.length!==1){tgt=null;return}tgt=e.target.closest?e.target.closest('.sst-stage,.sdeck-stage'):null;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  document.addEventListener('touchend',e=>{if(!tgt)return;const t=tgt,c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;tgt=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*0.6)return;const d=dx<0?1:-1;
   if(t.classList.contains('sst-stage')){if(STU.open&&STU.zoom===1)stuStep(d);return}const box=t.closest('.sdeck');if(box){box.setAttribute('data-pos',(+box.getAttribute('data-pos')||0)+d);updateSlideDeck(box)}},{passive:true})})();
 function renderAllSlidesSearch(q,subj){const sb=subj||'ess',cfg=SLIDE_CFG[sb],decks=cfg.get(),host=document.getElementById(sb+'-slides-host');if(!host)return;const query=(q||'').trim().toLowerCase(),order=slidesGrps(sb).flatMap(g=>g[1]).filter(k=>decks[k]);if(!query){const u=window[cfg.stateU]||order[0]||'';host.innerHTML=u?slideDeckHTML(u,{subj:sb,view:slideViewPref()||'grid',noSec:true,hideInSearch:true}):'<p class="what">No slides available.</p>';applyLang(host);return}const hits=[];order.forEach(tid=>{const d=decks[tid];if(!d)return;d.slides.forEach(s=>{if(s[1].toLowerCase().includes(query)||(s[2]||'').includes(query)||('slide '+s[0]).includes(query))hits.push({tid,d,s})})});if(!hits.length){host.innerHTML='<p class="what">No slides matched "'+escH(q)+'".</p>';applyLang(host);return}host.innerHTML='<p class="obj">Found <b>'+hits.length+'</b> matching slides across all decks.</p><div class="sdeck-grid">'+hits.slice(0,120).map(h=>slideCardHTML(h.tid,h.d.title,h.s,0,true,sb)).join('')+'</div>';applyLang(host)}
-function renderSideQuiz(){const el=document.getElementById('sidequiz'),sd=document.getElementById('side');if(!el||!sd)return;const st=window._sq;if(!st||!st.mode){el.hidden=true;el.innerHTML='';sd.classList.remove('has-sq');return}sd.classList.add('has-sq');el.hidden=false;if(st.mode==='recall'){const n=st.terms.length,i=((st.idx%n)+n)%n,tm=st.terms[i];el.innerHTML='<div class="sq-hd"><b>Quick recall</b><span class="sq-badge" data-nolang="1">'+escH(NUM[st.tid]||'')+', '+(i+1)+'/'+n+'</span></div><div class="sq-recall"><p>'+tm[0]+'</p><details><summary>Show answer</summary><p>'+tm[1]+'</p></details></div><div class="sq-ft"><span>'+(n>1?'<button type="button" data-sqnext="1">Next term</button>':'')+'</span><a href="#quiz">Full quiz</a></div>';applyLang(el);return}const list=st.list||[];if(!list.length){el.hidden=true;sd.classList.remove('has-sq');return}const i=((st.idx%list.length)+list.length)%list.length;const item=list[i];const done=st.ans!==null&&st.ans!==undefined;const opts=item.opts.map((o,oi)=>{let c='sq-opt';if(done){if(oi===item.a)c+=' ok';else if(oi===st.ans)c+=' bad'}return '<button type="button" class="'+c+'" data-sqopt="'+oi+'" '+(done?'disabled':'')+'>'+escH(o)+'</button>'}).join('');const badge=(st.pno?'Slide '+st.pno+', ':'')+(i+1)+'/'+list.length;el.innerHTML='<div class="sq-hd"><b>Quick slide quiz</b><span class="sq-badge">'+badge+'</span></div>'+'<p class="sq-q">'+escH(item.q)+'</p><div class="sq-opts">'+opts+'</div>'+(done?'<p class="sq-exp"><b>'+(st.ans===item.a?'Correct: ':'Answer: ')+'</b>'+escH(item.exp)+'</p>':'')+'<div class="sq-ft"><span>'+(done?'<button type="button" data-sqretry="1">Retry</button> ':'')+(list.length>1?'<button type="button" data-sqnext="1">Next Q →</button>':'')+'</span><a href="#quiz">Full quiz</a></div>';applyLang(el)}
+function renderSideQuiz(){const el=document.getElementById('sidequiz');if(!el)return;const st=window._sq;if(!st||!st.mode){el.hidden=true;el.innerHTML='';return}el.hidden=false;if(st.mode==='recall'){const n=st.terms.length,i=((st.idx%n)+n)%n,tm=st.terms[i];el.innerHTML='<div class="sq-hd"><b>Quick recall</b><span class="sq-badge" data-nolang="1">'+escH(NUM[st.tid]||'')+', '+(i+1)+'/'+n+'</span></div><div class="sq-recall"><p>'+tm[0]+'</p><details><summary>Show answer</summary><p>'+tm[1]+'</p></details></div><div class="sq-ft"><span>'+(n>1?'<button type="button" data-sqnext="1">Next term</button>':'')+'</span><a href="#quiz">Full quiz</a></div>';applyLang(el);return}const list=st.list||[];if(!list.length){el.hidden=true;return}const i=((st.idx%list.length)+list.length)%list.length;const item=list[i];const done=st.ans!==null&&st.ans!==undefined;const opts=item.opts.map((o,oi)=>{let c='sq-opt';if(done){if(oi===item.a)c+=' ok';else if(oi===st.ans)c+=' bad'}return '<button type="button" class="'+c+'" data-sqopt="'+oi+'" '+(done?'disabled':'')+'>'+escH(o)+'</button>'}).join('');const badge=(st.pno?'Slide '+st.pno+', ':'')+(i+1)+'/'+list.length;el.innerHTML='<div class="sq-hd"><b>Quick slide quiz</b><span class="sq-badge">'+badge+'</span></div>'+'<p class="sq-q">'+escH(item.q)+'</p><div class="sq-opts">'+opts+'</div>'+(done?'<p class="sq-exp"><b>'+(st.ans===item.a?'Correct: ':'Answer: ')+'</b>'+escH(item.exp)+'</p>':'')+'<div class="sq-ft"><span>'+(done?'<button type="button" data-sqretry="1">Retry</button> ':'')+(list.length>1?'<button type="button" data-sqnext="1">Next Q →</button>':'')+'</span><a href="#quiz">Full quiz</a></div>';applyLang(el)}
 function syncSideQuiz(tid,pno){const qbank=window.ESS_SLIDE_QUIZ&&window.ESS_SLIDE_QUIZ[tid];if(qbank&&qbank.length){let list=pno?qbank.filter(x=>pno>=x.s&&pno<=x.e):qbank;if(!list.length)list=qbank;const key=tid+'|'+list.map(x=>x.q).join('||');const prev=window._sq;if(prev&&prev.mode==='ess'&&prev.key===key){window._sq={mode:'ess',tid,pno,list,key,idx:prev.idx,ans:prev.ans}}else{window._sq={mode:'ess',tid,pno,list,key,idx:0,ans:null}}renderSideQuiz();return}const tt=T.find(x=>x.id===tid);if(tt&&tt.unit[0]!=='E'){const terms=topicRecallTerms(tt);if(terms.length){const prev=window._sq,same=prev&&prev.mode==='recall'&&prev.tid===tid;window._sq={mode:'recall',tid,terms,idx:same?prev.idx:0};renderSideQuiz();return}}window._sq=null;renderSideQuiz()}
 // Key-term recall for the side card, taken from the topic's own key terms so it never repeats the Exam practice question.
 function topicRecallTerms(tt){const out=[],seen=new Set(),add=(a,b)=>{const k=(a||'').trim();if(!k||!b||seen.has(k.toLowerCase()))return;seen.add(k.toLowerCase());out.push([k,b])};
@@ -3403,66 +3414,100 @@ if(document.addEventListener){
   const it=t.closest('[data-pki]');if(it&&box.contains(it)){const sel=it.getAttribute('data-pki');pkSelect(box,id,sel)}});
  document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const it=e.target.closest&&e.target.closest('.pk [data-pki]');if(!it)return;e.preventDefault();const box=it.closest('.pk'),id=box.getAttribute('data-pk'),sel=it.getAttribute('data-pki');pkSelect(box,id,sel)})}
 /*PIC-END*/
-// One row of the syllabus index on a course desk: unit label, name, studied count with a thin track, Study link.
-function unitRowHTML(label,name,ts){const d=ts.filter(t=>studied[t.id]).length,pct=ts.length?Math.round(d/ts.length*100):0;
- return '<div class="tile"><span class="unum">'+label+'</span><div><b>'+name+'</b></div><span class="uprog"><span>'+d+' of '+ts.length+' studied</span><span class="utrack" aria-hidden="true"><i style="width:'+pct+'%"></i></span></span><a class="pill" href="#'+ts[0].id+'" aria-label="Study '+escH(name)+'">Study</a></div>'}
-function welcomeEcon(){
-  const units=['Unit 1','Unit 2','Unit 3','Unit 4'].map(u=>{const ts=T.filter(t=>unitNum(t)===u&&lvOK(t));if(!ts.length)return '';return unitRowHTML(u,unitName(ts[0]),ts)}).join('');
+/* Four-stage study workbench. Every topic page opens on Plain English, then Visuals, IB notes, Practice.
+   Sections keep their place in the article; each one is tagged with a stage and the stylesheet shows one stage at a time,
+   so the decorators that look for "article > section" keep working. Printing shows every stage. */
+const STAGES=['Plain English','Visuals and diagrams','IB notes and slides','Practice'];
+const STAGE_NEXT=['Visuals and diagrams','IB notes and slides','Practice'];
+const STAGE_EMPTY=[
+ 'There is no plain-English summary for this topic yet.',
+ 'This topic has no interactive diagram yet. Its diagrams are in the class slides, under IB notes and slides.',
+ 'There are no notes for this topic yet.',
+ 'Practice for this topic is in Self-paced practice, which covers every topic.'];
+function stageOf(el){
+  const h=el.querySelector(':scope > h3, :scope > h2'),head=h?h.textContent.trim():'';
+  if(el.matches('.basic-sec')||/^summary$/i.test(head))return 0;
+  if(el.matches('figure.fig,.nfig-model,.diag-sec')||/^(constructing the diagram|tables and diagrams)/i.test(head))return 1;
+  if(el.matches('.practice,.calc-sec,.sq-sec')||/^questions from the class slides/i.test(head))return 3;
+  return 2}
+function setStage(art,n,scroll){
+  const bar=art.querySelector('.stages'),foot=art.querySelector('.stage-foot');if(!bar)return;
+  art.setAttribute('data-stage-now',String(n));
+  bar.querySelectorAll('[data-stage-tab]').forEach(b=>{const on=+b.getAttribute('data-stage-tab')===n;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  if(foot){foot.hidden=n>=STAGES.length-1;const nb=foot.querySelector('[data-stage-next]');if(nb&&n<STAGES.length-1){nb.setAttribute('data-stage-next',String(n+1));nb.firstChild.textContent='Next: '+STAGE_NEXT[n]}}
+  if(scroll){const hd=art.querySelector(':scope > header'),barH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h'))||0;
+    const y=hd.getBoundingClientRect().bottom+window.scrollY-barH;if(window.scrollY>y)window.scrollTo(0,y)}}
+function focusStage(art){const b=art.querySelector('.stages .on');if(b)b.focus({preventScroll:true})}
+function buildWorkbench(id,t){
+  const art=document.querySelector('#main article.art');if(!art||!t||art.querySelector('.stages'))return;
+  const head=art.querySelector(':scope > header');if(!head)return;
+  const used=[0,0,0,0];
+  [...art.children].forEach(el=>{if(el===head||el.matches('.pager,.stages,.stage-foot'))return;const n=stageOf(el);el.setAttribute('data-stage',String(n));used[n]++});
+  const recall=document.createElement('section');recall.className='sq-sec';recall.setAttribute('data-stage','3');
+  recall.innerHTML='<h3>Active recall</h3><div id="sidequiz" class="sq" hidden></div>';
+  const pager=art.querySelector(':scope > .pager');pager?pager.insertAdjacentElement('beforebegin',recall):art.appendChild(recall);used[3]++;
+  used.forEach((c,i)=>{if(c)return;const e=document.createElement('section');e.className='stage-empty';e.setAttribute('data-stage',String(i));
+    e.innerHTML='<p>'+STAGE_EMPTY[i]+'</p>'+(i===1?'<p><button type="button" class="pill" data-stage-go="2">Open IB notes and slides</button></p>':(i===3?'<p><a class="pill" href="#quiz">Open Self-paced practice</a></p>':''));
+    (pager||recall).insertAdjacentElement('beforebegin',e)});
+  const bar=document.createElement('nav');bar.className='stages';bar.setAttribute('aria-label','Study stages');
+  bar.innerHTML=STAGES.map((s,i)=>'<button type="button" data-stage-tab="'+i+'"><span class="sn">'+(i+1)+'</span>'+s+'</button>').join('');
+  head.insertAdjacentElement('afterend',bar);
+  const foot=document.createElement('div');foot.className='stage-foot';
+  foot.innerHTML='<button type="button" class="pill stage-nextbtn" data-stage-next="1"><span></span></button>';
+  (pager||recall).insertAdjacentElement('beforebegin',foot);
+  setStage(art,0,false)}
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest)return;const art=t.closest('#main article.art');if(!art)return;
+  const tab=t.closest('[data-stage-tab]');if(tab){setStage(art,+tab.getAttribute('data-stage-tab'),true);return}
+  const nx=t.closest('[data-stage-next]');if(nx){setStage(art,+nx.getAttribute('data-stage-next'),true);focusStage(art);return}
+  const go=t.closest('[data-stage-go]');if(go){setStage(art,+go.getAttribute('data-stage-go'),true);focusStage(art)}});
+document.addEventListener('keydown',e=>{
+  const b=e.target.closest&&e.target.closest('[data-stage-tab]');if(!b||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='Home'&&e.key!=='End'))return;
+  const art=b.closest('article.art'),i=+b.getAttribute('data-stage-tab');let n=e.key==='Home'?0:(e.key==='End'?STAGES.length-1:i+(e.key==='ArrowRight'?1:-1));n=Math.max(0,Math.min(STAGES.length-1,n));
+  e.preventDefault();setStage(art,n,false);const nb=art.querySelector('[data-stage-tab="'+n+'"]');if(nb)nb.focus()});
+// Subject home: where you left off, the syllabus unit by unit, and a short list of study tools. Nothing else.
+function unitDetailsHTML(label,name,ts){const d=ts.filter(t=>studied[t.id]).length;
+ return '<details class="unit"><summary><span class="unum">'+label+'</span><b>'+name+'</b><span class="uprog">'+d+' of '+ts.length+' studied</span></summary><ul class="ulist">'+ts.map(t=>'<li><a href="#'+t.id+'"><span class="n">'+NUM[t.id]+'</span><span class="rt">'+t.title+'</span></a>'+(t.hl?'<small>HL</small>':'')+(studied[t.id]?'<i class="dn" role="img" aria-label="Studied"></i>':'')+'</li>').join('')+'</ul></details>'}
+function homeHTML(){
+  const ess=MODE==='ess',biz=MODE==='biz';
+  const cfg=biz?{crumb:'DP Business Management',title:'DP Business Management',units:['B1','B2','B3','B4','B5'].map(u=>['Unit '+u.slice(1),BIZN[u],u]),lv:true,words:T.length+' topics in 5 units, HL and SL.',tools:[['#bizslides','Class slides','BZ'],['#bizformulas','Formula sheet','Every calculation in one place'],['#bizterms','Key terms','Every definition from your slides'],['#quiz','Practice and review deck','Self-paced, no timer'],['#bizchecklist','Understandings checklist','Class, home, got it for 1.1 to 5.9'],['#bizconcepts','Key concept planner','Change, creativity, ethics, sustainability']]}
+    :(ess?{crumb:'DP ESS (2024 Syllabus)',title:'DP Environmental Systems & Societies',units:['E1','E2'].map(u=>['Topic '+u.slice(1),ESSN[u],u]),lv:false,words:T.length+' topics in 2 units, SL only.',tools:[['#essslides','Class slides','SL'],['#essformulas','Formula sheet','Lincoln Index, Simpson&#39;s D, NPP and NSP'],['#essterms','Key terms','Definitions from your class sheets'],['#quiz','Practice and review deck','Self-paced, no timer'],['#esschecklist','SL understandings checklist','All 120, class, home, got it'],['#esscases','Case studies','Named and dated, for every topic'],['#essdiagrams','Slide diagrams','All 27 diagrams from the class slides'],['#esscourse','Course files and links','Guide, schedule, quizzes']]}
+    :{crumb:'DP Economics',title:'DP Economics',units:['Unit 1','Unit 2','Unit 3','Unit 4'].map(u=>[u,null,u]),lv:true,words:T.filter(t=>t.unit[0]!=='B').length+' topics in 4 units, HL and SL.',tools:[['#econslides','Class slides','EC'],['#formulas','Formula sheet','Every calculation in one place'],['#glossary','Key terms','Definitions to learn word for word'],['#quiz','Practice and review deck','Self-paced, no timer'],['#econexamples','Real-world examples','A dated example for every topic'],['#practice','Practice bank','Worked calculations from your class sheets']]});
+  const units=cfg.units.map(u=>{const ts=T.filter(t=>unitNum(t)===u[2]&&(!cfg.lv||lvOK(t)));return ts.length?unitDetailsHTML(u[0],u[1]||unitName(ts[0]),ts):''}).join('');
   let last='';try{last=localStorage.getItem('econ-last')||''}catch(e){}
-  const lt=T.find(t=>t.id===last);
-  const review=T.filter(t=>quiz[t.id]==='review');
-  const li=(t,why)=>'<li><a href="#'+t.id+'">'+NUM[t.id]+' '+t.title+'</a><span>'+why+'</span></li>';
-  const att=window.PROG?PROG.attentionHTML(T):review.map(t=>li(t,'marked to review in the self-test')).concat(T.filter(t=>!studied[t.id]&&!review.includes(t)).slice(0,5).map(t=>li(t,'not studied yet'))).slice(0,6).join('');
-  const done=T.filter(t=>studied[t.id]).length;
-  const ecTot=Object.values(window.ECON_SLIDES||{}).reduce((a,d)=>a+(d.count||0),0);
-  return '<div class="art notes"><div class="band"><p class="crumb">All courses › DP Economics</p><h1>DP Economics</h1><p class="stats">'+T.filter(t=>t.unit[0]!=='B').length+' topics in 4 units, HL and SL. '+done+' studied, last synced '+SYNC_DATE+'.</p><div class="aboutc"><h3>About this course</h3><p>Every graph in IB Economics for Grades 11 and 12: what it shows, how to draw it, and how to use it in an exam answer. Built from your class materials.</p></div><p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px">'+(lt?'<a class="pill" href="#'+lt.id+'">Continue with '+NUM[lt.id]+' '+lt.title+'</a>':'')+(ecTot?'<a class="pill" href="#econslides">Browse all '+ecTot+' Economics slides</a>':'')+'</p></div>'
-  +'<section><h3>Units</h3>'+(window.PROG?PROG.levelHTML():'')+'<div class="tiles">'+units+'</div></section>'
-  +'<section><h3>Needs attention</h3><ul class="att">'+(att||'<li>Everything is studied. Try the <a href="#quiz">self-test</a>.</li>')+'</ul></section>'
-  +'<section class="gray"><h3>Resources</h3><p><a href="#econslides">Economics class slides</a> - all '+ecTot+' slides organized by topic and chapter</p><p><a href="#quiz">Self-test</a> - every exam question, with model answers</p><p><a href="#econexamples">Real-world examples</a> - a dated example for every topic, for Paper 1</p><p><a href="#practice">Practice bank</a> - worked calculations from your class sheets</p><p><a href="#formulas">Formula sheet</a> - every calculation you need in one place</p><p><a href="#glossary">Key terms</a> - definitions to learn word for word</p><p><a href="#sync">Sync log</a> - which class files are in the app</p></section></div>'}
-
-function welcomeBiz(){
-  const units=['B1','B2','B3','B4','B5'].map(u=>{const ts=T.filter(t=>unitNum(t)===u&&lvOK(t));if(!ts.length)return '';return unitRowHTML('Unit '+u.slice(1),BIZN[u],ts)}).join('');
-  let last='';try{last=localStorage.getItem('econ-last')||''}catch(e){}
-  const lt=T.find(t=>t.id===last);
-  const review=T.filter(t=>quiz[t.id]==='review');
-  const li=(t,why)=>'<li><a href="#'+t.id+'">'+NUM[t.id]+' '+t.title+'</a><span>'+why+'</span></li>';
-  const att=window.PROG?PROG.attentionHTML(T):review.map(t=>li(t,'marked to review in the self-test')).concat(T.filter(t=>!studied[t.id]&&!review.includes(t)).slice(0,5).map(t=>li(t,'not studied yet'))).slice(0,6).join('');
-  const done=T.filter(t=>studied[t.id]).length;
-  const bzTot=Object.values(window.BIZ_SLIDES||{}).reduce((a,d)=>a+(d.count||0),0);
-  return '<div class="art notes"><div class="band"><p class="crumb">All courses › DP Business Management</p><h1>DP Business Management</h1><p class="stats">'+T.length+' topics in 5 units, HL and SL. '+done+' studied, last synced '+SYNC_DATE+'.</p><div class="aboutc"><h3>About this course</h3><p>Every topic in IB Business Management for Grades 11 and 12: key terms, models, formulas and worked examples, imported from your class slides. Notes are in English only for now.</p></div><p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px">'+(lt?'<a class="pill" href="#'+lt.id+'">Continue with '+NUM[lt.id]+' '+lt.title+'</a>':'')+(bzTot?'<a class="pill" href="#bizslides">Browse all '+bzTot+' Business slides</a>':'')+'<a class="pill" href="#bizchecklist">Understandings checklist</a></p></div>'
-  +'<section><h3>Units</h3>'+(window.PROG?PROG.levelHTML():'')+'<div class="tiles">'+units+'</div></section>'
-  +'<section><h3>Needs attention</h3><ul class="att">'+(att||'<li>Everything is studied. Try the <a href="#quiz">self-test</a>.</li>')+'</ul></section>'
-  +'<section class="gray"><h3>Resources</h3><p><a href="#bizslides">Business class slides</a> - all '+bzTot+' slides organized by topic and chapter</p><p><a href="#quiz">Self-test</a> - a recall question for every topic</p><p><a href="#bizconcepts">Key concept planner</a> - plan a topic through change, creativity, ethics or sustainability</p><p><a href="#bizchecklist">Understandings checklist</a> - Class / Home / Got it for every understanding, 1.1 to 5.9</p><p><a href="#bizterms">Business key terms</a> - every definition from your slides</p><p><a href="#bizformulas">Business formula sheet</a> - every calculation in one place</p><p><a href="#sync">Sync log</a> - which class files are in the app</p></section></div>'}
+  const lt=T.find(t=>t.id===last)||T[0],done=T.filter(t=>studied[t.id]).length;
+  const tot=Object.values((biz?window.BIZ_SLIDES:(ess?window.ESS_SLIDES:window.ECON_SLIDES))||{}).reduce((a,d)=>a+((d&&d.count)||0),0);
+  const tools=cfg.tools.map(x=>'<li><a href="'+x[0]+'">'+x[1]+'</a><span>'+(x[2]==='BZ'||x[2]==='EC'||x[2]==='SL'?'All '+tot+' slides, by topic and chapter':x[2])+'</span></li>').join('');
+  return '<div class="art notes home"><p class="crumb">All courses › '+cfg.crumb+'</p><h1>'+cfg.title+'</h1><p class="stats">'+cfg.words+' '+done+' studied, last synced '+SYNC_DATE+'.</p>'
+  +(lt?'<p class="resume"><span>Continue where you left off</span><a class="pill" href="#'+lt.id+'">'+NUM[lt.id]+' '+lt.title+'</a></p>':'')
+  +'<section><h3>Syllabus</h3>'+(cfg.lv&&window.PROG?PROG.levelHTML():'')+'<div class="units">'+units+'</div></section>'
+  +'<section><h3>Study tools</h3><ul class="toolrow">'+tools+'</ul></section></div>'}
+// ESS course files, schedule and exam weighting. Kept off the home page so it stays calm.
+function essCourseHTML(){
+  const L=(h,t,d)=>'<li><a href="'+h+'" target="_blank" rel="noopener noreferrer">'+t+'</a><span>'+d+'</span></li>';
+  return '<div class="card notes">'+essCrumb+'<h1>Course files and links</h1><p class="what">School files, the teaching schedule and the exam weighting for ESS. Open a block to read it.</p>'
+  +'<details class="fold" open><summary>Course files and links</summary><ul class="toolrow">'
+  +L('https://docs.google.com/presentation/d/1MN2hTwy8Ysz0hKo1qaI9WX2Xuam_VTOPaezueiFC9VY/edit','ESS Introduction (slides)','Course overview')
+  +L('https://drive.google.com/file/d/14p8lk3uphoEqkh-OC-zMbXb32Jq291y_/view','ESS Guide 2024 (PDF)','The official IB syllabus guide')
+  +L('https://drive.google.com/file/d/1rED_SvCYduMWbocPvPEDUo6B4LsmQhk3/view','ESS Key Information (PDF)','Assessment and command terms')
+  +L('https://drive.google.com/file/d/1HbE7YK5Eghm8lVh7ZNJxw11HMocXPUcN/view','ESS Case Studies Example Journal (PDF)','Worked case studies')
+  +L('https://docs.google.com/document/d/1Jj2q14id4V3DJujA0IkkTYdxxejm7LkuoLx0elHYb_4/edit','Class Case Studies Journal (Google Doc)','Live shared case studies')
+  +L('https://docs.google.com/spreadsheets/d/1Q_-Ho9otT83tsQI5sk7uI23XVYyw54IAIa5fT3zJRYU/edit','ESS Sequence of Teaching (Google Sheet)','Unit and assessment schedule')
+  +L('https://quizlet.com/join/6V7TJrWkG','Classroom Quizlet (key terms)','Class flashcards')
+  +L('https://sites.google.com/site/environmentalsystemssocieties/quizzes/','IB ESS self-grading quizzes','Extra quizzes for each topic')
+  +L('https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/library/esq/?subjectNodes=46670','Kognity exam-style questions, Topic 1','22 questions')
+  +L('https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/library/esq/?subjectNodes=46671','Kognity exam-style questions, Topic 2','26 questions')
+  +'</ul></details>'
+  +'<details class="fold"><summary>What is on the test</summary><div class="tw"><table><tr><th>Material / Topic</th><th>Test weighting / Paper</th><th>Must-know for the test</th></tr><tr><td><b>1.1 Perspectives</b><br><small>Slides, Understandings, Stakeholder Analysis</small></td><td>Unit 1 Test · Paper 1 &amp; 2</td><td>EVS inputs/outputs, Ecocentric vs Anthropocentric vs Technocentric, Intrinsic vs Instrumental values, Stakeholder power/interest analysis.</td></tr><tr><td><b>1.2 Systems</b><br><small>Slides, Understandings, Workbook</small></td><td>Unit 1 Test · Paper 1 &amp; 2</td><td>Transfers vs Transformations, Open vs Closed systems, Negative vs Positive feedback loops, Tipping points, Resilience &amp; storages.</td></tr><tr><td><b>1.3 Sustainability</b><br><small>Slides, Paper 2 GDP Questions, Workbook</small></td><td>Unit 1 Test · Paper 2 Essay</td><td>Weak vs Strong sustainability, why GDP fails, Ecological Footprint vs Biocapacity (overshoot), Doughnut Economics, Environmental Justice.</td></tr><tr><td><b>2.1 Ecosystems</b><br><small>Slides, Lincoln Index Qs, Belt Transect</small></td><td>Unit 2 Test · Paper 1 · Lab/IA</td><td><b>Lincoln Index calculation + 3 assumptions + limitations</b>, Belt Transect &amp; Quadrats (% frequency/density), Fundamental vs Realized niche, S-curve &amp; <i>K</i>, Simpson&#39;s <i>D</i>.</td></tr><tr><td><b>2.2 Energy &amp; Biomass</b><br><small>Slides, Human Impact Activity, Workbook</small></td><td>Unit 2 Test · Paper 1 &amp; 2</td><td><b>NPP = GPP &minus; R</b>, <b>GSP = eaten &minus; faeces</b>, <b>NSP = GSP &minus; R</b>, 10% rule &amp; 2nd Law, why Energy Pyramids never invert, Biomagnification.</td></tr><tr><td><b>2.3 Biogeochemical Cycles</b><br><small>Slides, Understandings SL, Workbook</small></td><td>Unit 2 Test · Paper 1 &amp; 2</td><td>Carbon Stores vs Sinks vs Sources (mature vs young vs burning forest), Carbon flows (photosynthesis, respiration, combustion, sequestration), and Ocean acidification.</td></tr><tr><td><b>2.4 Climate &amp; Biomes (SL)</b><br><small>ESS Guide 2024 p.57-58 · SL Deck</small></td><td>Unit 2 Test · Paper 1 &amp; 2</td><td>Weather vs 30-yr climate, Whittaker biome plot, Tricellular model (Hadley/Ferrel/Polar cells), ocean heat redistribution, poleward/upslope shifts.</td></tr><tr><td><b>2.5 Zonation &amp; Succession (SL)</b><br><small>ESS Guide 2024 p.59-60 · SL Deck</small></td><td>Unit 2 Test · Paper 1 &amp; IA</td><td>Zonation (spatial gradient + kite diagrams) vs Succession (temporal seres), Primary (Surtsey) vs Secondary (Broadbalk), rising soil depth, diversity &amp; resilience.</td></tr><tr><td><b>Course &amp; Exam Guides</b><br><small>ESS Key Info (9 slides), Guide 2024, Case Studies</small></td><td>Gr11 Grading &amp; IB Exams</td><td>Gr11: 10% Quizzes, 20% Lab/IA, 30% Unit Tests, 40% Semester Exam (85% = 7). IB SL: Paper 1 (1h, 25%), Paper 2 (2h, 50%), IA (25%).</td></tr></table></div></details>'
+  +'<details class="fold"><summary>Full IB ESS syllabus roadmap</summary><div class="tw"><table><tr><th>Topic</th><th>Status in your class</th></tr><tr><td><b>Topic 1: Foundations</b> (1.1 Perspectives, 1.2 Systems, 1.3 Sustainability)</td><td><b>Covered &amp; in this app (49 SL understandings)</b></td></tr><tr><td><b>Topic 2: Ecology</b> (2.1 Ecosystems, 2.2 Energy, 2.3 Carbon, 2.4 Climate &amp; Biomes, 2.5 Succession)</td><td><b>Covered &amp; in this app (71 SL understandings · 2.1-2.5 SL complete)</b></td></tr><tr><td><b>Topic 3: Biodiversity and conservation</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 4: Water and aquatic food production</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 5: Soil systems and terrestrial food production</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 6: Atmospheric systems and societies</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 7: Climate change and energy production</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 8: Human systems and resource use</b></td><td>Upcoming (Grade 11/12)</td></tr></table></div></details></div>'}
 function syncBiz(){return '<div class="card notes">'+refCrumb+'<h1>Sync log</h1><p class="what">Business slides imported from your BUSINESS folder. Text was read from the slide images, so check anything important against the slides.</p><section><h3>Imported into the app</h3>'+tbl(['Class file','Used in'],BIZSYNC)+'</section><p class="what">Units 1.3 and 1.4 were rebuilt from the full recovered decks (30 and 23 slides).</p><section><h3>Not fully imported</h3>'+tbl(['Class file','Why'],[['Copies of 2.4 and 4.5','Identical duplicates, imported once'],['Slide pictures and graphs','Text and tables only; diagrams are described in words']])+'</section></div>'}
 
 function essDiagramsHTML(){const total=Object.values(ESSDIAGS).reduce((a,b)=>a+b.length,0);const decks=ESSDATA.map(t=>'<section><h3><a href="#'+t.id+'" style="color:inherit;text-decoration:none">'+NUM[t.id]+' · '+t.title+'</a></h3>'+diagDeckHTML(t.id,false).replace(/<h3>[^<]*<\/h3>/,'')+'</section>').join('');return '<div class="card notes">'+essCrumb+'<h1>ESS slide diagrams</h1><p class="what">All '+total+' slide diagrams plus 8 interactive ESS symbol diagrams (EVS, feedback loops, doughnut, 10% pyramid, carbon cycle, tricellular model, and succession), organized by unit with hotspot pins and full-screen zoom.</p>'+decks+'</div>'}
-function welcomeEss(){
-  const units=['E1','E2'].map(u=>{const ts=T.filter(t=>unitNum(t)===u&&lvOK(t));if(!ts.length)return '';return unitRowHTML('Topic '+u.slice(1),ESSN[u],ts)}).join('');
-  let last='';try{last=localStorage.getItem('econ-last')||''}catch(e){}
-  const lt=T.find(t=>t.id===last);
-  const review=T.filter(t=>quiz[t.id]==='review');
-  const li=(t,why)=>'<li><a href="#'+t.id+'">'+NUM[t.id]+' '+t.title+'</a><span>'+why+'</span></li>';
-  const att=window.PROG?PROG.attentionHTML(T):review.map(t=>li(t,'marked to review in the self-test')).concat(T.filter(t=>!studied[t.id]&&!review.includes(t)).slice(0,5).map(t=>li(t,'not studied yet'))).slice(0,6).join('');
-  const done=T.filter(t=>studied[t.id]).length;
-  return '<div class="art notes"><div class="band"><p class="crumb">All courses › DP ESS (2024 Syllabus)</p><h1>DP Environmental Systems & Societies</h1><p class="stats">'+T.length+' topics in 2 units, SL only. '+done+' studied, last synced '+SYNC_DATE+'.</p><div class="aboutc"><h3>About this course</h3><p>IB Environmental Systems and Societies (2024 syllabus, SL only): perspectives, systems, sustainability, ecology, energy &amp; biomass, carbon cycles, climate &amp; biomes, and zonation &amp; succession.</p></div>'+'<p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px">'+(lt?'<a class="pill" href="#'+lt.id+'">Continue with '+NUM[lt.id]+' '+lt.title+'</a>':'')+'<a class="pill" href="#esschecklist">SL understandings checklist (120)</a><a class="pill" href="#essslides">Browse all '+ESS_TOTAL+' SL slides</a><a class="pill" href="#essdiagrams">View all 27 slide diagrams</a><a class="pill" href="#quiz">Practice quiz &amp; flashcards</a></p></div>'
-  +'<section><h3>Units</h3><div class="tiles">'+units+'</div></section>'
-  +'<section><h3>Kognity SL homework &amp; practice</h3><p class="what">Extracted from ESS Class 2028 on Kognity (SL assignments only; HL-only assignments hidden).</p><div class="tw"><table><tr><th>Assignment</th><th>Topic</th><th>Deadline</th><th>Status</th></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/4122771/take/?source=assignment_list" target="_blank" rel="noopener noreferrer"><b>2.3 Questions SL/HL</b></a></td><td>2.3</td><td>13 Nov 2026</td><td>Not submitted (Late)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/4103553/take/?source=assignment_list" target="_blank" rel="noopener noreferrer"><b>2.2 Questions SL/HL</b></a></td><td>2.2</td><td>2 Nov 2026</td><td>Not submitted (Late)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/4062337/take/?source=assignment_list" target="_blank" rel="noopener noreferrer"><b>2.1 Questions (Part 1)</b></a></td><td>2.1</td><td>2 Oct 2026</td><td>Not submitted (Late)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/4025505/take/?source=assignment_list" target="_blank" rel="noopener noreferrer"><b>1.3 Sustainability Questions (Part 2)</b></a></td><td>1.3</td><td>12 Sep 2026</td><td>Not submitted (Late)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/4023281/take/?source=assignment_list" target="_blank" rel="noopener noreferrer"><b>1.3 Sustainability Questions (Part 1)</b></a></td><td>1.3</td><td>11 Sep 2026</td><td>Not submitted (Late · 20 Qs)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/reading/4051974/take/?source=assignment_list" target="_blank" rel="noopener noreferrer">2.1 Reading Assignment</a></td><td>2.1</td><td>30 Sep 2026</td><td>0 / 12 sections</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/reading/4021007/take/?source=assignment_list" target="_blank" rel="noopener noreferrer">1.3 Sustainability Reading (Part 2)</a></td><td>1.3</td><td>14 Sep 2026</td><td>0 / 8 sections</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/reading/4011219/take/?source=assignment_list" target="_blank" rel="noopener noreferrer">1.3 Sustainability Reading (Part 1)</a></td><td>1.3</td><td>9 Sep 2026</td><td>2 / 4 sections (50%)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/4000832/take/?source=assignment_list" target="_blank" rel="noopener noreferrer">1.2 Systems Questions</a></td><td>1.2</td><td>28 Aug 2026</td><td>Done (21/23)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/3998881/take/?source=assignment_list" target="_blank" rel="noopener noreferrer">1.2 Feedback &amp; Tipping Points</a></td><td>1.2</td><td>27 Aug 2026</td><td>Done (15/15)</td></tr><tr><td><a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/assignments/3987834/take/?source=assignment_list" target="_blank" rel="noopener noreferrer">1.1 Assignment</a></td><td>1.1</td><td>17 Aug 2026</td><td>Done (8/10)</td></tr></table></div><p style="margin-top:10px">Kognity Exam-Style Questions: <a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/library/esq/?subjectNodes=46670" target="_blank" rel="noopener noreferrer">Topic 1 (22 Qs)</a> · <a href="https://app.kognity.com/study/app/ess-class-2028/sid-435-cid-876189/library/esq/?subjectNodes=46671" target="_blank" rel="noopener noreferrer">Topic 2 (26 Qs)</a></p></section>'+'<section><h3>What is on the test (your ESS materials)</h3><div class="tw"><table><tr><th>Material / Topic</th><th>Test weighting / Paper</th><th>Must-know for the test</th></tr><tr><td><b>1.1 Perspectives</b><br><small>Slides, Understandings, Stakeholder Analysis</small></td><td>Unit 1 Test · Paper 1 &amp; 2</td><td>EVS inputs/outputs, Ecocentric vs Anthropocentric vs Technocentric, Intrinsic vs Instrumental values, Stakeholder power/interest analysis.</td></tr><tr><td><b>1.2 Systems</b><br><small>Slides, Understandings, Workbook</small></td><td>Unit 1 Test · Paper 1 &amp; 2</td><td>Transfers vs Transformations, Open vs Closed systems, Negative vs Positive feedback loops, Tipping points, Resilience &amp; storages.</td></tr><tr><td><b>1.3 Sustainability</b><br><small>Slides, Paper 2 GDP Questions, Workbook</small></td><td>Unit 1 Test · Paper 2 Essay</td><td>Weak vs Strong sustainability, why GDP fails, Ecological Footprint vs Biocapacity (overshoot), Doughnut Economics, Environmental Justice.</td></tr><tr><td><b>2.1 Ecosystems</b><br><small>Slides, Lincoln Index Qs, Belt Transect</small></td><td>Unit 2 Test · Paper 1 · Lab/IA</td><td><b>Lincoln Index calculation + 3 assumptions + limitations</b>, Belt Transect &amp; Quadrats (% frequency/density), Fundamental vs Realized niche, S-curve &amp; <i>K</i>, Simpson&#39;s <i>D</i>.</td></tr><tr><td><b>2.2 Energy &amp; Biomass</b><br><small>Slides, Human Impact Activity, Workbook</small></td><td>Unit 2 Test · Paper 1 &amp; 2</td><td><b>NPP = GPP &minus; R</b>, <b>GSP = eaten &minus; faeces</b>, <b>NSP = GSP &minus; R</b>, 10% rule &amp; 2nd Law, why Energy Pyramids never invert, Biomagnification.</td></tr><tr><td><b>2.3 Biogeochemical Cycles</b><br><small>Slides, Understandings SL, Workbook</small></td><td>Unit 2 Test · Paper 1 &amp; 2</td><td>Carbon Stores vs Sinks vs Sources (mature vs young vs burning forest), Carbon flows (photosynthesis, respiration, combustion, sequestration), and Ocean acidification.</td></tr><tr><td><b>2.4 Climate &amp; Biomes (SL)</b><br><small>ESS Guide 2024 p.57-58 · SL Deck</small></td><td>Unit 2 Test · Paper 1 &amp; 2</td><td>Weather vs 30-yr climate, Whittaker biome plot, Tricellular model (Hadley/Ferrel/Polar cells), ocean heat redistribution, poleward/upslope shifts.</td></tr><tr><td><b>2.5 Zonation &amp; Succession (SL)</b><br><small>ESS Guide 2024 p.59-60 · SL Deck</small></td><td>Unit 2 Test · Paper 1 &amp; IA</td><td>Zonation (spatial gradient + kite diagrams) vs Succession (temporal seres), Primary (Surtsey) vs Secondary (Broadbalk), rising soil depth, diversity &amp; resilience.</td></tr><tr><td><b>Course &amp; Exam Guides</b><br><small>ESS Key Info (9 slides), Guide 2024, Case Studies</small></td><td>Gr11 Grading &amp; IB Exams</td><td>Gr11: 10% Quizzes, 20% Lab/IA, 30% Unit Tests, 40% Semester Exam (85% = 7). IB SL: Paper 1 (1h, 25%), Paper 2 (2h, 50%), IA (25%).</td></tr></table></div></section>'+'<section><h3>Full IB ESS syllabus roadmap (8 Topics)</h3><div class="tw"><table><tr><th>Topic</th><th>Status in your class</th></tr><tr><td><b>Topic 1: Foundations</b> (1.1 Perspectives, 1.2 Systems, 1.3 Sustainability)</td><td><b>Covered &amp; in this app (49 SL understandings)</b></td></tr><tr><td><b>Topic 2: Ecology</b> (2.1 Ecosystems, 2.2 Energy, 2.3 Carbon, 2.4 Climate &amp; Biomes, 2.5 Succession)</td><td><b>Covered &amp; in this app (71 SL understandings · 2.1-2.5 SL complete)</b></td></tr><tr><td><b>Topic 3: Biodiversity and conservation</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 4: Water and aquatic food production</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 5: Soil systems and terrestrial food production</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 6: Atmospheric systems and societies</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 7: Climate change and energy production</b></td><td>Upcoming (Grade 11/12)</td></tr><tr><td><b>Topic 8: Human systems and resource use</b></td><td>Upcoming (Grade 11/12)</td></tr></table></div></section>'+'<section><h3>Needs attention</h3><ul class="att">'+(att||'<li>Everything is studied. Try the <a href="#quiz">self-test</a>.</li>')+'</ul></section>'
-  +'<section class="gray"><h3>Course files &amp; references</h3>'
-  +'<p><a href="https://docs.google.com/presentation/d/1MN2hTwy8Ysz0hKo1qaI9WX2Xuam_VTOPaezueiFC9VY/edit" target="_blank" rel="noopener noreferrer">ESS Introduction (Slides)</a> - course overview</p>'
-  +'<p><a href="https://drive.google.com/file/d/14p8lk3uphoEqkh-OC-zMbXb32Jq291y_/view" target="_blank" rel="noopener noreferrer">ESS Guide 2024 (PDF)</a> - official IB syllabus guide</p>'
-  +'<p><a href="https://drive.google.com/file/d/1rED_SvCYduMWbocPvPEDUo6B4LsmQhk3/view" target="_blank" rel="noopener noreferrer">ESS Key Information (PDF)</a> - assessment &amp; command terms</p>'
-  +'<p><a href="https://drive.google.com/file/d/1HbE7YK5Eghm8lVh7ZNJxw11HMocXPUcN/view" target="_blank" rel="noopener noreferrer">ESS Case Studies Example Journal (PDF)</a> - case studies</p><p><a href="https://docs.google.com/document/d/1Jj2q14id4V3DJujA0IkkTYdxxejm7LkuoLx0elHYb_4/edit" target="_blank" rel="noopener noreferrer">Class Case Studies Journal (Google Doc)</a> - live shared case studies</p><p><a href="https://docs.google.com/spreadsheets/d/1Q_-Ho9otT83tsQI5sk7uI23XVYyw54IAIa5fT3zJRYU/edit" target="_blank" rel="noopener noreferrer">ESS Sequence of Teaching (Google Sheet)</a> - full unit &amp; assessment schedule</p><p><a href="https://quizlet.com/join/6V7TJrWkG" target="_blank" rel="noopener noreferrer">Classroom Quizlet (Key Terms)</a> - join class flashcards</p><p><a href="https://sites.google.com/site/environmentalsystemssocieties/quizzes/" target="_blank" rel="noopener noreferrer">IB ESS Self-Grading Quizzes</a> - extra topic quizzes</p>'
-  +'<p><a href="#esschecklist"><b>SL understandings tracker (all 120)</b></a> - Class / Home / Got it checklist for Topics 1.1 to 2.5 (SL only)</p>'
-  +'<p><a href="#esscases"><b>Case studies vault</b></a> - named, dated case studies for every topic</p><p><a href="#quiz">Self-test</a> - exam questions for every topic</p>'
-  +'<p><a href="#essterms">ESS key terms</a> - definitions from your class sheets</p>'
-  +'<p><a href="#essslides"><b>ESS class slides (all '+ESS_TOTAL+')</b></a> - Intro, Key Info, Topics 1.1 to 2.5 (SL) organized by chapter</p><p><a href="#essdiagrams"><b>ESS slide diagrams (all 27)</b></a> - EVS, systems, doughnut, 10% pyramid, carbon cycle</p><p><a href="#essformulas">ESS formula sheet</a> - Lincoln Index, Simpson&#39;s D, NPP/NSP</p></section></div>'}
 function syncEss(){return '<div class="card notes">'+refCrumb+'<h1>Sync log</h1><p class="what">ESS Topics 1.1-1.3 and 2.1-2.5 (SL only) imported from your ESS folder and IB ESS Guide 2024.</p></div>'}
-// "Needs attention" and the resources list sit side by side on wide screens instead of leaving a half-empty page.
-function deskCols(html){return html.replace(/(<section><h3>Needs attention<\/h3>[\s\S]*?<\/section>)(<section class="gray">[\s\S]*?<\/section>)/,'<div class="desk-cols">$1$2</div>')}
-function welcomeHTML(){return deskCols(MODE==='biz'?welcomeBiz():(MODE==='ess'?welcomeEss():welcomeEcon()))}
+function welcomeHTML(){return homeHTML()}
 function syncHTML(){return MODE==='biz'?syncBiz():(MODE==='ess'?syncEss():syncEcon())}
 Object.assign(VIDICT,{'Backup and restore':'Sao lưu và khôi phục','Backup and offline':'Sao lưu và ngoại tuyến','Back up':'Sao lưu','Restore':'Khôi phục','Download backup (.json)':'Tải bản sao lưu (.json)','Slides offline':'Slide ngoại tuyến','Remove saved slides':'Xóa slide đã lưu','Backup file':'Tệp sao lưu','Collapse all':'Thu gọn tất cả','Expand all':'Mở rộng tất cả','Print':'In','Print pack':'Gói in','Print selected':'In mục đã chọn','Select all':'Chọn tất cả','Formulas':'Công thức','Dark':'Tối','Light':'Sáng','Open the full formula sheet':'Mở bảng công thức đầy đủ','Revision pack':'Gói ôn tập','Back to topic choice':'Quay lại chọn chủ đề','Real-world examples':'Ví dụ thực tế','Case studies':'Nghiên cứu điển hình','Case studies vault':'Kho nghiên cứu điển hình','Key concept planner':'Lập kế hoạch theo khái niệm chính','Key concept lens':'Góc nhìn khái niệm chính','Your plan':'Kế hoạch của bạn','All examples':'Tất cả ví dụ','Use it for:':'Dùng cho:','Topic notes':'Ghi chú chủ đề','Compare':'So sánh','End compare':'Thôi so sánh','Swap':'Đổi chỗ','Full screen':'Toàn màn hình','Exit full screen':'Thoát toàn màn hình','Make flashcard':'Tạo thẻ ghi nhớ','Save flashcard':'Lưu thẻ','Cancel':'Hủy','Question':'Câu hỏi','Answer':'Trả lời','Open the topic page':'Mở trang chủ đề','Flashcard saved. It will come up in Self-test, Due today.':'Đã lưu thẻ. Thẻ sẽ xuất hiện trong Tự kiểm tra, mục Đến hạn hôm nay.','Search everything':'Tìm mọi thứ','Up and down to move, Enter to open, Esc to close':'Lên/xuống để chọn, Enter để mở, Esc để đóng','Results':'Kết quả','All topics':'Tất cả chủ đề','SL only':'Chỉ SL','HL extension':'Phần mở rộng HL','Not started':'Chưa bắt đầu','Reviewing':'Đang ôn','Confident':'Tự tin','Understandings checklist':'Bảng kiểm kiến thức','Business understandings checklist':'Bảng kiểm kiến thức Kinh doanh','Understanding':'Kiến thức'});
-Object.assign(VIDICT,{'Quick slide quiz':'Kiểm tra nhanh slide này','Full quiz':'Làm đầy đủ','All class slides':'Toàn bộ slide bài giảng','ESS class slides':'Toàn bộ slide ESS','Economics class slides':'Toàn bộ slide Kinh tế','Business class slides':'Toàn bộ slide Kinh doanh','Chapters · Player & Grid':'Chương · Trình xem & Lưới','In-app viewer':'Trình xem trong ứng dụng','Chapter':'Chương','Expand':'Mở rộng','Close':'Đóng','Prev':'Trước','Next':'Tiếp','Slide notes':'Ghi chú slide','Hide notes':'Ẩn ghi chú','Show notes':'Hiện ghi chú','Copy notes':'Sao chép ghi chú','Export .md':'Xuất .md','Clear':'Xóa','Notes copied.':'Đã sao chép ghi chú.','Note cleared.':'Đã xóa ghi chú.','No notes for this deck yet.':'Chưa có ghi chú cho bộ slide này.','Could not copy. Use Export .md instead.':'Không sao chép được. Hãy dùng Xuất .md.','Could not export notes.':'Không xuất được ghi chú.','Notes could not be saved in this browser.':'Trình duyệt này không lưu được ghi chú.','Quick recall':'Ôn nhanh','Fill the blank':'Điền vào chỗ trống','Timed exam':'Thi có giờ','Show definition':'Hiện định nghĩa','How well did you know it?':'Bạn nhớ tốt đến đâu?','Again':'Lại','Hard':'Khó','Good':'Tốt','Easy':'Dễ','Check':'Kiểm tra','Next definition':'Định nghĩa tiếp','Missing word':'Từ còn thiếu','Start':'Bắt đầu','Pause':'Tạm dừng','Reset':'Đặt lại','Give me a question':'Cho tôi một câu hỏi','Another question':'Câu hỏi khác','Command terms':'Thuật ngữ lệnh','Time is up.':'Hết giờ.','I got it right':'Tôi trả lời đúng','Still unsure':'Vẫn chưa chắc','New card':'Thẻ mới','Review':'Ôn lại','Calculator':'Máy tính','Calculators':'Máy tính','Change any number and the working updates straight away.':'Đổi bất kỳ số nào, phần lời giải sẽ cập nhật ngay.','Step':'Bước','Working':'Cách tính','Result':'Kết quả','Continue where you left off':'Tiếp tục nơi bạn dừng','Flag':'Gắn cờ','Flagged':'Đã gắn cờ','Noted':'Có ghi chú','My notes':'Ghi chú của tôi','Copy link':'Sao chép liên kết','Copy':'Sao chép','Insert heading':'Chèn tiêu đề','Slide text':'Chữ trên slide','Keyboard shortcuts':'Phím tắt','Link copied.':'Đã sao chép liên kết.','Could not copy the link.':'Không sao chép được liên kết.','No slides match':'Không có slide phù hợp','No slides match.':'Không có slide phù hợp.','Study':'Học','Study tools':'Công cụ học','Sections on this page':'Các phần trong trang','No quiz for this page.':'Trang này chưa có câu hỏi.','Export all notes (.md)':'Xuất toàn bộ ghi chú (.md)','Backup (.json)':'Sao lưu (.json)','Restore (.json)':'Khôi phục (.json)','Backup saved.':'Đã lưu bản sao lưu.','No notes for this subject yet.':'Môn này chưa có ghi chú.','That file is not a valid backup.':'Tệp này không phải bản sao lưu hợp lệ.','Could not read that file.':'Không đọc được tệp này.','That slide link is out of date.':'Liên kết slide này đã cũ.','Could not save the restored notes in this browser.':'Trình duyệt này không lưu được ghi chú đã khôi phục.','Previous or next slide':'Slide trước hoặc sau','First or last slide':'Slide đầu hoặc cuối','Write a note':'Viết ghi chú','Hide or show notes':'Ẩn hoặc hiện ghi chú','Flag the slide for review':'Gắn cờ slide để ôn lại','Jump to a slide or search':'Đến slide hoặc tìm kiếm','Show this list':'Hiện danh sách này','Leave the notes box, then close':'Rời ô ghi chú, rồi đóng','No text was found on this slide.':'Không tìm thấy chữ trên slide này.','Define:':'Định nghĩa:','Next term →':'Câu tiếp →','In one sentence, what is':'Trong một câu, đây là gì:','How do you draw the':'Cách vẽ đồ thị','diagram?':'?','← Prev':'← Trước','Next →':'Tiếp →','No slides match that filter.':'Không có slide nào khớp bộ lọc.','SL understandings checklist (120)':'Bảng kiểm 120 kiến thức SL','Basic understanding (plain English)':'Hiểu cơ bản (dễ hiểu)','Understandings checklist (SL)':'Bảng kiểm kiến thức (SL)','SL understandings checklist':'Bảng kiểm kiến thức SL','Still need to cover':'Chưa nắm vững','Need to cover':'Cần ôn thêm','Class':'Trên lớp','Home':'Ở nhà','Got it':'Đã hiểu','Slide player':'Trình xem từng slide','Grid view':'Xem dạng lưới','Economics':'Kinh tế học','business app':'business app','Human resources':'Nguồn nhân lực','Finance':'Tài chính','Operations':'Vận hành','All courses › DP Business Management':'Tất cả khóa học › DP Quản trị kinh doanh','Every topic in IB Business Management for Grades 11 and 12: key terms, models, formulas and worked examples, imported from your class slides. Notes are in English only for now.':'Mọi chủ đề trong IB Quản trị kinh doanh cho lớp 11 và 12: thuật ngữ chính, mô hình, công thức và ví dụ có lời giải, nhập từ bài giảng trên lớp của bạn. Ghi chú hiện chỉ có tiếng Anh.','- a recall question for every topic':'- một câu hỏi ôn lại cho mỗi chủ đề','- every definition from your slides':'- mọi định nghĩa trong bài giảng của bạn','- every calculation in one place':'- mọi phép tính ở một nơi','Business slides imported from your BUSINESS folder. Text was read from the slide images, so check anything important against the slides.':'Bài giảng Kinh doanh được nhập từ thư mục BUSINESS của bạn. Văn bản được đọc từ ảnh slide, nên hãy đối chiếu với slide những điều quan trọng.','Imported into the app':'Đã nhập vào ứng dụng','Not fully imported':'Chưa nhập đầy đủ','Formula sheet':'Bảng công thức','Subject':'Môn học'});
+Object.assign(VIDICT,{'Quick slide quiz':'Kiểm tra nhanh slide này','Full quiz':'Làm đầy đủ','All class slides':'Toàn bộ slide bài giảng','ESS class slides':'Toàn bộ slide ESS','Economics class slides':'Toàn bộ slide Kinh tế','Business class slides':'Toàn bộ slide Kinh doanh','Chapters · Player & Grid':'Chương · Trình xem & Lưới','In-app viewer':'Trình xem trong ứng dụng','Chapter':'Chương','Expand':'Mở rộng','Close':'Đóng','Prev':'Trước','Next':'Tiếp','Slide notes':'Ghi chú slide','Hide notes':'Ẩn ghi chú','Show notes':'Hiện ghi chú','Copy notes':'Sao chép ghi chú','Export .md':'Xuất .md','Clear':'Xóa','Notes copied.':'Đã sao chép ghi chú.','Note cleared.':'Đã xóa ghi chú.','No notes for this deck yet.':'Chưa có ghi chú cho bộ slide này.','Could not copy. Use Export .md instead.':'Không sao chép được. Hãy dùng Xuất .md.','Could not export notes.':'Không xuất được ghi chú.','Notes could not be saved in this browser.':'Trình duyệt này không lưu được ghi chú.','Quick recall':'Ôn nhanh','Fill the blank':'Điền vào chỗ trống','Exam questions':'Câu hỏi thi','Show definition':'Hiện định nghĩa','How well did you know it?':'Bạn nhớ tốt đến đâu?','Again':'Lại','Hard':'Khó','Good':'Tốt','Easy':'Dễ','Check':'Kiểm tra','Next definition':'Định nghĩa tiếp','Missing word':'Từ còn thiếu','Start':'Bắt đầu','Pause':'Tạm dừng','Reset':'Đặt lại','Give me a question':'Cho tôi một câu hỏi','Another question':'Câu hỏi khác','Command terms':'Thuật ngữ lệnh','I got it right':'Tôi trả lời đúng','Still unsure':'Vẫn chưa chắc','New card':'Thẻ mới','Review':'Ôn lại','Calculator':'Máy tính','Calculators':'Máy tính','Change any number and the working updates straight away.':'Đổi bất kỳ số nào, phần lời giải sẽ cập nhật ngay.','Step':'Bước','Working':'Cách tính','Result':'Kết quả','Continue where you left off':'Tiếp tục nơi bạn dừng','Flag':'Gắn cờ','Flagged':'Đã gắn cờ','Noted':'Có ghi chú','My notes':'Ghi chú của tôi','Copy link':'Sao chép liên kết','Copy':'Sao chép','Insert heading':'Chèn tiêu đề','Slide text':'Chữ trên slide','Keyboard shortcuts':'Phím tắt','Link copied.':'Đã sao chép liên kết.','Could not copy the link.':'Không sao chép được liên kết.','No slides match':'Không có slide phù hợp','No slides match.':'Không có slide phù hợp.','Study':'Học','Study tools':'Công cụ học','Sections on this page':'Các phần trong trang','No quiz for this page.':'Trang này chưa có câu hỏi.','Export all notes (.md)':'Xuất toàn bộ ghi chú (.md)','Backup (.json)':'Sao lưu (.json)','Restore (.json)':'Khôi phục (.json)','Backup saved.':'Đã lưu bản sao lưu.','No notes for this subject yet.':'Môn này chưa có ghi chú.','That file is not a valid backup.':'Tệp này không phải bản sao lưu hợp lệ.','Could not read that file.':'Không đọc được tệp này.','That slide link is out of date.':'Liên kết slide này đã cũ.','Could not save the restored notes in this browser.':'Trình duyệt này không lưu được ghi chú đã khôi phục.','Previous or next slide':'Slide trước hoặc sau','First or last slide':'Slide đầu hoặc cuối','Write a note':'Viết ghi chú','Hide or show notes':'Ẩn hoặc hiện ghi chú','Flag the slide for review':'Gắn cờ slide để ôn lại','Jump to a slide or search':'Đến slide hoặc tìm kiếm','Show this list':'Hiện danh sách này','Leave the notes box, then close':'Rời ô ghi chú, rồi đóng','No text was found on this slide.':'Không tìm thấy chữ trên slide này.','Define:':'Định nghĩa:','Next term →':'Câu tiếp →','In one sentence, what is':'Trong một câu, đây là gì:','How do you draw the':'Cách vẽ đồ thị','diagram?':'?','← Prev':'← Trước','Next →':'Tiếp →','No slides match that filter.':'Không có slide nào khớp bộ lọc.','SL understandings checklist (120)':'Bảng kiểm 120 kiến thức SL','Basic understanding (plain English)':'Hiểu cơ bản (dễ hiểu)','Understandings checklist (SL)':'Bảng kiểm kiến thức (SL)','SL understandings checklist':'Bảng kiểm kiến thức SL','Still need to cover':'Chưa nắm vững','Need to cover':'Cần ôn thêm','Class':'Trên lớp','Home':'Ở nhà','Got it':'Đã hiểu','Slide player':'Trình xem từng slide','Grid view':'Xem dạng lưới','Economics':'Kinh tế học','business app':'business app','Human resources':'Nguồn nhân lực','Finance':'Tài chính','Operations':'Vận hành','All courses › DP Business Management':'Tất cả khóa học › DP Quản trị kinh doanh','Every topic in IB Business Management for Grades 11 and 12: key terms, models, formulas and worked examples, imported from your class slides. Notes are in English only for now.':'Mọi chủ đề trong IB Quản trị kinh doanh cho lớp 11 và 12: thuật ngữ chính, mô hình, công thức và ví dụ có lời giải, nhập từ bài giảng trên lớp của bạn. Ghi chú hiện chỉ có tiếng Anh.','- a recall question for every topic':'- một câu hỏi ôn lại cho mỗi chủ đề','- every definition from your slides':'- mọi định nghĩa trong bài giảng của bạn','- every calculation in one place':'- mọi phép tính ở một nơi','Business slides imported from your BUSINESS folder. Text was read from the slide images, so check anything important against the slides.':'Bài giảng Kinh doanh được nhập từ thư mục BUSINESS của bạn. Văn bản được đọc từ ảnh slide, nên hãy đối chiếu với slide những điều quan trọng.','Imported into the app':'Đã nhập vào ứng dụng','Not fully imported':'Chưa nhập đầy đủ','Formula sheet':'Bảng công thức','Subject':'Môn học'});
 const econCrumbF=()=>econCrumb;
 function applyMode(){
   T.length=0;ALLT.filter(t=>MODE==='biz'?isBiz(t):(MODE==='ess'?isEss(t):(!isBiz(t)&&!isEss(t)))).forEach(t=>T.push(t));
@@ -3470,9 +3515,7 @@ function applyMode(){
   refCrumb=MODE==='biz'?bizCrumb:(MODE==='ess'?essCrumb:econCrumb);
   const br=$('#brand');if(br){br.textContent=MODE==='biz'?'business app':(MODE==='ess'?'ess app':'econ app');br.setAttribute('href',MODE==='biz'?'#bwelcome':(MODE==='ess'?'#ewelcome':'#welcome'))}
   document.title=MODE==='biz'?'Business App':(MODE==='ess'?'ESS App':'Econ App');
-  const L2=$('#tl2'),L3=$('#tl3');
-  if(L2){L2.textContent=MODE==='biz'||MODE==='ess'?'Formula sheet':'Practice bank';L2.setAttribute('href',MODE==='biz'?'#bizformulas':(MODE==='ess'?'#essformulas':'#practice'))}
-  if(L3)L3.setAttribute('href',MODE==='biz'?'#bizterms':(MODE==='ess'?'#essterms':'#glossary'));
+  [['#tl-formulas',['#formulas','#bizformulas','#essformulas']],['#tl-terms',['#glossary','#bizterms','#essterms']],['#tl-slides',['#econslides','#bizslides','#essslides']]].forEach(p=>{const el=$(p[0]);if(el)el.setAttribute('href',p[1][MODE==='biz'?1:(MODE==='ess'?2:0)])});
   document.querySelectorAll('#modesw button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-mode')===MODE?'true':'false'));
   qfilter='all';fcOrder=[];fcIdx=0;fcFlip=false;if(MODE!=='ess'&&qmode==='mcq')qmode='recall';ORIG&&0}
 function setMode(m){MODE=m;try{localStorage.setItem('econ-mode',m)}catch(e){}applyMode();const dest=m==='biz'?'bwelcome':(m==='ess'?'ewelcome':'welcome');if(location.hash==='#'+dest)show(dest);else location.hash=dest}
@@ -3494,6 +3537,7 @@ function show(id){
   else if(id==='welcome'||id==='bwelcome'||id==='ewelcome'){main.innerHTML=welcomeHTML()}
   else if(id==='practice'){main.innerHTML=practiceHTML()}
   else if(id==='sync'){main.innerHTML=syncHTML()}
+  else if(id==='esscourse'){main.innerHTML=essCourseHTML()}
   else if(t&&t.notes){renderNotes(t)}
   else if(id==='glossary'){main.innerHTML=`<div class="card">${refCrumb}<h1>Key terms</h1><p class="what">Definitions worth learning word for word. Examiners reward precise definitions.</p><div class="tw"><table><tr><th>Term</th><th>Definition</th><th>Unit</th></tr>${GLOSS.filter(g=>!filter||(g[0]+g[1]).toLowerCase().includes(filter)).map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}</table></div></div>`}
   else if(t){
@@ -3510,19 +3554,18 @@ function show(id){
   else{
     const safe=String(id).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     main.innerHTML=`<div class="card notes">${refCrumb}<h1>Page not found</h1><p class="what">No topic or page matches <code>#${safe}</code>.</p><p><a class="pill" href="#welcome">Back to Welcome</a></p></div>`;
-    buildNav();buildOnPage();setTab('contents');syncSideQuiz('',0);applyLang(document.body);window.scrollTo({top:0});return}
+    buildNav();syncSideQuiz('',0);applyLang(document.body);window.scrollTo({top:0});return}
   if(ALLE.some(e=>e.id===id&&e.unit!=='Home'&&e.unit!=='Reference')){try{localStorage.setItem('econ-last',id)}catch(e){}}
-  addTopicPictures(id);addModelSlides(id);if(window.PROG&&t)PROG.decorateConfidence(id);if(window.EXAMPLES&&t)EXAMPLES.decorate(id);if(window.READING&&t)READING.decorate();if(window.OFFLINE)OFFLINE.decorate(id);if(window.addTopicCalcs)addTopicCalcs(id);if(window.STUDY)STUDY.decorate();buildNav();const mm=$('#main');const nsec=buildOnPage();setTab(nsec&&!filter?'sections':'contents');if(id==='essslides')syncSideQuiz(window._essSlideUnit||'e11',1);else if(t&&t.unit[0]==='E')syncSideQuiz(id,1);else if(t)syncSideQuiz(id,0);else syncSideQuiz('',0);if(mm.focus&&document.activeElement!==$('#q'))mm.focus({preventScroll:true});applyLang(document.body);window.scrollTo({top:0});hilite(true)}
+  addTopicPictures(id);addModelSlides(id);if(window.PROG&&t)PROG.decorateConfidence(id);if(window.EXAMPLES&&t)EXAMPLES.decorate(id);if(window.READING&&t)READING.decorate();if(window.OFFLINE)OFFLINE.decorate(id);if(window.addTopicCalcs)addTopicCalcs(id);if(window.STUDY)STUDY.decorate();buildWorkbench(id,t);buildNav();const mm=$('#main');if(id==='essslides')syncSideQuiz(window._essSlideUnit||'e11',1);else if(t&&t.unit[0]==='E')syncSideQuiz(id,1);else if(t)syncSideQuiz(id,0);else syncSideQuiz('',0);if(mm.focus&&document.activeElement!==$('#q'))mm.focus({preventScroll:true});applyLang(document.body);window.scrollTo({top:0});hilite(true)}
 function go(id){if(location.hash==='#'+id)show(id);else location.hash=id}
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);mstudyToggle(false);closeMyNotes();if(STU.open){STU.ret=null;closeSlideStudio()}if(!id){show(MODE==='biz'?'bwelcome':'welcome');return}if(/^sec\d+$/.test(id))return;if(slideDeepLink(id))return;const e=ALLE.find(x=>x.id===id);if(e&&e.m!=='both'&&e.m!==MODE){MODE=e.m;try{localStorage.setItem('econ-mode',MODE)}catch(x){}applyMode()}show(id)});
-$('#sel').addEventListener('change',e=>go(e.target.value));
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);closeMyNotes();if(STU.open){STU.ret=null;closeSlideStudio()}if(!id){show(MODE==='biz'?'bwelcome':'welcome');return}if(/^sec\d+$/.test(id))return;if(slideDeepLink(id))return;const e=ALLE.find(x=>x.id===id);if(e&&e.m!=='both'&&e.m!==MODE){MODE=e.m;try{localStorage.setItem('econ-mode',MODE)}catch(x){}applyMode()}show(id)});
 const NTC=Object.create(null);function noteTxt(t){if(!t.notes)return '';return NTC[t.id]||(NTC[t.id]=t.notes.map(n=>n.h+' '+n.html.replace(/<[^>]+>/g,' ')).join(' ').replace(/&amp;/g,'&'))}
 function hilite(scroll){const m=document.getElementById('main');if(!m)return;
  m.querySelectorAll('mark.sh').forEach(k=>{k.replaceWith(document.createTextNode(k.textContent))});m.normalize();
  if(!filter||filter.length<2||!document.createTreeWalker)return;
- const w=document.createTreeWalker(m,4,{acceptNode:n=>n.nodeValue.toLowerCase().includes(filter)&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName)?1:3});const ns=[];let n;while((n=w.nextNode()))ns.push(n);
+ const w=document.createTreeWalker(m,4,{acceptNode:n=>n.nodeValue.toLowerCase().includes(filter)&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.tagName)&&!n.parentNode.closest('.stages,.stage-foot')?1:3});const ns=[];let n;while((n=w.nextNode()))ns.push(n);
  let first=null;ns.forEach(n=>{const txt=n.nodeValue,low=txt.toLowerCase();const f=document.createDocumentFragment();let i=0,p;while((p=low.indexOf(filter,i))>=0){if(p>i)f.appendChild(document.createTextNode(txt.slice(i,p)));const k=document.createElement('mark');k.className='sh';k.textContent=txt.slice(p,p+filter.length);f.appendChild(k);if(!first)first=k;i=p+filter.length}if(i<txt.length)f.appendChild(document.createTextNode(txt.slice(i)));n.parentNode.replaceChild(f,n)});
- if(first){let d=first.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}if(scroll)setTimeout(()=>first.scrollIntoView({block:'center',behavior:'smooth'}),60)}}
+ if(first){const sc=first.closest('[data-stage]'),art=first.closest('article.art');if(sc&&art)setStage(art,+sc.getAttribute('data-stage'),false);let d=first.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}if(scroll)setTimeout(()=>first.scrollIntoView({block:'center',behavior:'smooth'}),60)}}
 let sgItems=[],sgAct=-1;
 const sgEsc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 function sgMark(txt,qq){const i=txt.toLowerCase().indexOf(qq);return i<0?sgEsc(txt):sgEsc(txt.slice(0,i))+'<b>'+sgEsc(txt.slice(i,i+qq.length))+'</b>'+sgEsc(txt.slice(i+qq.length))}
@@ -3558,8 +3601,6 @@ function moveSugg(d){const box=document.getElementById('sugg');if(box.hidden||!s
 function applySearch(val){
   filter=val.trim().toLowerCase();
   buildNav();
-  if(filter){setTab('contents')}
-  else{const onp=$('#onpage');setTab(onp&&onp.querySelectorAll('#onpage a').length?'sections':'contents')}
   applyLang($('#nav'));
   if(current==='glossary')show('glossary');else hilite(true);
 }
@@ -3579,8 +3620,8 @@ $('#q').addEventListener('keydown',e=>{
 });
 if(document.addEventListener){
  // Tab stays inside My notes or the phone study sheet while either is open (both are modal).
- document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const sh=document.getElementById('mstudy'),dlg=mnOpen()?document.getElementById('s-mynotes'):(sh&&!sh.hidden?sh:null);if(!dlg)return;const f=Array.prototype.filter.call(dlg.querySelectorAll('button,a[href],input,summary'),x=>!x.disabled&&(x.offsetParent!==null||x.type==='file'));if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!dlg.contains(ae)){e.preventDefault();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();a.focus()}});
- document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mnOpen()){e.preventDefault();closeMyNotes();return}const sh=document.getElementById('mstudy');if(sh&&!sh.hidden){e.preventDefault();mstudyToggle(false);const b=document.getElementById('mstudy-btn');if(b)b.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const dlg=mnOpen()?document.getElementById('s-mynotes'):null;if(!dlg)return;const f=Array.prototype.filter.call(dlg.querySelectorAll('button,a[href],input,summary'),x=>!x.disabled&&(x.offsetParent!==null||x.type==='file'));if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!dlg.contains(ae)){e.preventDefault();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();a.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mnOpen()){e.preventDefault();closeMyNotes();return}});
  document.addEventListener('keydown',e=>{if(!STU.open||mnOpen())return;const el=document.getElementById('s-studio');if(!el)return;const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
   if(e.key==='Escape'){e.preventDefault();const help=document.getElementById('sst-help');if(typing){e.target.blur();const nb=el.querySelector('[data-sst="next"]');if(nb)nb.focus({preventScroll:true});return}if(help&&!help.hidden){stuHelp(false);return}closeSlideStudio();return}
   if(e.key==='Tab'){const f=Array.prototype.filter.call(el.querySelectorAll('button,select,textarea,input,summary'),x=>!x.disabled&&x.tabIndex>=0&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!el.contains(ae)){e.preventDefault();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();a.focus()}return}
@@ -3632,11 +3673,10 @@ if(document.addEventListener){
 }
 if(document.addEventListener)document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const mb=t.closest('[data-mode]');if(mb){const nm=mb.getAttribute('data-mode');if(nm!==MODE)setMode(nm);return}
   const lg=t.closest('#lang');if(lg){setLang(L==='vi'?'en':'vi');return}
-  const tb=t.closest('[data-tab]');if(tb){setTab(tb.getAttribute('data-tab'));return}
   const cb=t.closest('#citeb');if(cb){e.preventDefault();const tt=T.find(x=>x.id===current);if(tt){const subj=MODE==='ess'?'IB ESS SL':(MODE==='biz'?'IB Business Management':'IB Economics SL');const txt=(MODE==='ess'?'ESS App':(MODE==='biz'?'Business App':'Econ App'))+'. ('+SYNC_DATE.slice(-4)+'). '+tt.title+'. '+subj+', topic '+NUM[current]+'. Last synced '+SYNC_DATE+'.';try{navigator.clipboard.writeText(txt).then(()=>toast('Citation copied.'),()=>toast(txt))}catch(err){toast(txt)}}return}
   const qt=t.closest('.q-toggle');if(qt){const open=qt.getAttribute('aria-expanded')==='true';qt.setAttribute('aria-expanded',open?'false':'true');const body=document.getElementById(qt.getAttribute('aria-controls'));if(body)body.hidden=open;return}
-  const a=t.closest('#onpage a');if(a){e.preventDefault();const el=document.getElementById(a.getAttribute('href').slice(1));if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
-const start=location.hash.slice(1);const se=ALLE.find(x=>x.id===start);if(se&&se.m!=='both')MODE=se.m;applyMode();if(!slideDeepLink(start))show(start?start:(MODE==='biz'?'bwelcome':(MODE==='ess'?'ewelcome':'welcome')));mstudyInit();
+  });
+const start=location.hash.slice(1);const se=ALLE.find(x=>x.id===start);if(se&&se.m!=='both')MODE=se.m;applyMode();if(!slideDeepLink(start))show(start?start:(MODE==='biz'?'bwelcome':(MODE==='ess'?'ewelcome':'welcome')));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
 </script>
 </body></html>

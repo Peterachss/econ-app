@@ -167,14 +167,11 @@
   }
   function themeButton() {
     if (document.getElementById('rd-theme')) return;
-    const q = document.getElementById('q'); if (!q) return;
-    // Formulas sits beside Self-test as a quiet text control; the theme switch is a small icon button before search.
-    const f = document.createElement('button'); f.type = 'button'; f.className = 'hd-link rd-fbtn'; f.setAttribute('data-rd', 'drawer'); f.textContent = 'Formulas'; f.title = 'Open the formula drawer';
-    const self = document.getElementById('tl1');
-    if (self) self.insertAdjacentElement('afterend', f); else q.insertAdjacentElement('beforebegin', f);
+    const lb = document.getElementById('lang'); if (!lb) return;
+    // The formula drawer opens from the Study tools menu; the theme switch is a small icon button before the language button.
     const b = document.createElement('button'); b.type = 'button'; b.id = 'rd-theme'; b.className = 'hd-icon rd-theme';
-    q.insertAdjacentElement('beforebegin', b);
-    lang(f); applyTheme(theme());
+    lb.insertAdjacentElement('beforebegin', b);
+    applyTheme(theme());
   }
 
   document.addEventListener('click', e => {
