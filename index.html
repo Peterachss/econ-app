@@ -119,7 +119,7 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
   button:active:not(:disabled){transform:none}
 }
 @media print{
-  header,.rail,.rail-scrim,.skip,.toast,.acts,.pager,.no-print,.pp-acts,#s-studio,.pal-wrap,.fd-wrap,.gl-pop,.ctrls,#rs,.resources,.cmd-hint{display:none!important}
+  body>header,.rail,.rail-scrim,.skip,.toast,.acts,.pager,.no-print,.pp-acts,#s-studio,.pal-wrap,.fd-wrap,.gl-pop,.ctrls,#rs,.resources,.cmd-hint{display:none!important}
   @page{size:A4;margin:16mm 16mm 18mm}
   .layout{display:block!important}
   main,#main{max-width:none!important;width:auto!important;padding:0!important}
@@ -137,7 +137,7 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
 :root{--bar-h:56px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--green);padding:8px 12px;z-index:var(--z-toast)}
 .skip:focus{left:8px}
-header{position:sticky;top:0;z-index:var(--z-sticky);border-bottom:1px solid var(--rule);background:var(--bg)}
+body>header{position:sticky;top:0;z-index:var(--z-sticky);border-bottom:1px solid var(--rule);background:var(--bg)}
 
 /* Top bar: wordmark and subject tabs on the left, search and four quiet tools on the right */
 .top1{display:flex;align-items:center;gap:var(--sp-6);max-width:1280px;min-height:var(--bar-h);margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px))}
@@ -220,7 +220,7 @@ main:focus{outline:none}
 /* Below 980px the header would not fit on one line: the brand and subjects take the first row, search and tools the second. */
 @media (max-width:980px){
   :root{--bar-h:0px}
-  header{position:static}
+  body>header{position:static}
   .top1{flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);padding-top:var(--sp-3);padding-bottom:var(--sp-2)}
   .modesw{margin-right:0}
   .tr{order:3;flex:1 1 100%;min-width:0;gap:var(--sp-3)}
