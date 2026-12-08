@@ -12,13 +12,38 @@
 
   // ---- Backup ----
   function savedKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && PREFIX.test(k)) out.push(k); } } catch (e) { /* storage blocked */ } return out.sort(); }
-  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language' };
+  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress' };
+  const ICO = {
+    down: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/>',
+    up: '<path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-8 6 6 0 0 1 11.4 1.5A3.5 3.5 0 0 1 17.5 18z"/>',
+    file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>'
+  };
+  const ico = k => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
+  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1'];
+  function itemCount(k) {
+    let raw = null; try { raw = localStorage.getItem(k); } catch (e) { return 0; }
+    try { const v = JSON.parse(raw); if (Array.isArray(v)) return v.length; if (v && typeof v === 'object') return Object.keys(v).length; } catch (e) { /* plain value */ }
+    return raw ? 1 : 0;
+  }
+  function lastBackup() { try { const t = +localStorage.getItem('econ-backup-at'); return t > 0 ? new Date(t) : null; } catch (e) { return null; } }
+  const fmtDate = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  function backupCard() {
+    const keys = savedKeys().filter(k => k !== 'econ-backup-at'), lb = lastBackup();
+    const shown = SHOWN.filter(k => keys.includes(k)), other = keys.length - shown.length;
+    const chips = shown.map(k => { const n = itemCount(k), multi = !/econ-(lang|mode|theme-v1|level-v1)$/.test(k); return '<span class="ui-chip is-static">' + esc(LABELS[k]) + (multi ? '<b class="ui-count">' + n + '</b>' : '') + '</span>'; }).join('')
+      + (other > 0 ? '<span class="ui-chip is-static">Other settings<b class="ui-count">' + other + '</b></span>' : '');
+    return '<section class="ui-card bk-card" aria-labelledby="bk-h1"><div class="bk-hd"><span class="bk-ic">' + ico('down') + '</span><div><h2 id="bk-h1">Back up your progress</h2><p>One file with everything this browser has saved.</p></div></div>'
+      + (keys.length ? '<div class="bk-sum"><p class="bk-sum-k">' + keys.length + ' saved item' + (keys.length === 1 ? '' : 's') + '</p><div class="ui-chips">' + chips + '</div></div>' : '<p class="bk-empty">Nothing is saved in this browser yet.</p>')
+      + '<div class="bk-foot"><button type="button" class="ui-btn ui-btn-pri" data-bk="save"' + (keys.length ? '' : ' disabled') + '>' + ico('down') + 'Download backup</button><p class="bk-meta" id="bk-last">' + (lb ? 'Last backup ' + esc(fmtDate(lb)) : 'No backup downloaded yet') + '</p></div></section>';
+  }
+  function restoreCard() {
+    return '<section class="ui-card bk-card" aria-labelledby="bk-h2"><div class="bk-hd"><span class="bk-ic">' + ico('up') + '</span><div><h2 id="bk-h2">Restore from a file</h2><p>Bring your progress back from a backup file.</p></div></div>'
+      + '<label class="bk-drop" data-bk-drop><input type="file" accept=".json,application/json" data-bk="file" class="vh"><span class="bk-drop-ic">' + ico('file') + '</span><span class="bk-drop-t"><b>Drop your backup file</b> or <u>browse</u></span><span class="bk-drop-s">A .json file downloaded from this app</span></label>'
+      + '<div class="bk-pending" id="bk-pending" hidden></div></section>';
+  }
   function backupPage() {
-    const keys = savedKeys(), named = keys.filter(k => LABELS[k]).map(k => LABELS[k]);
-    return '<div class="card notes">' + crumb() + '<h1>Backup and restore</h1><p class="what">Everything you save in this app (ticks, notes, flags, flashcards, test results and settings) lives in this browser only. Download one backup file to move it to another device or keep it safe, then restore it there.</p>'
-      + '<section><h3>Back up</h3><p>' + (keys.length ? 'This browser has ' + keys.length + ' saved item' + (keys.length === 1 ? '' : 's') + (named.length ? ': ' + esc(named.join(', ')) + '.' : '.') : 'Nothing is saved in this browser yet.') + '</p><p><button type="button" class="pill" data-bk="save"' + (keys.length ? '' : ' disabled') + '>Download backup (.json)</button></p></section>'
-      + '<section><h3>Restore</h3><p>Choose a backup file from this app. It replaces what is saved here now, so download a backup of this browser first if you want to keep it.</p><p><label class="bk-file">Backup file <input type="file" accept=".json,application/json" data-bk="file"></label></p></section>'
-      + offlineSection() + '</div>';
+    return '<div class="bk-page">' + backupCard() + restoreCard() + offlineSection() + '</div>';
   }
   // Each saved key has a known shape; a backup value of the wrong shape is skipped so no page breaks.
   const PLAIN = { 'econ-mode': /^(econ|biz|ess)$/, 'econ-lang': /^(en|vi)$/, 'econ-last': /^[\w-]{1,40}$/, 'econ-theme-v1': /^(light|dark)$/ };
@@ -36,33 +61,51 @@
     return ['string', 'number', 'boolean'].includes(typeof v);
   }
   function makeBackup() {
-    const data = {}; savedKeys().forEach(k => { try { data[k] = localStorage.getItem(k); } catch (e) { /* skip */ } });
+    const data = {}; savedKeys().filter(k => k !== 'econ-backup-at').forEach(k => { try { data[k] = localStorage.getItem(k); } catch (e) { /* skip */ } });
     const name = 'revision-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     const txt = JSON.stringify({ app: 'econ-app', version: 1, saved: new Date().toISOString(), data }, null, 1);
-    if (typeof downloadText === 'function') downloadText(name, txt, 'application/json'); else say('Download is not available here.');
+    if (typeof downloadText !== 'function') { say('Download is not available here.'); return; }
+    if (!downloadText(name, txt, 'application/json')) return;
+    try { localStorage.setItem('econ-backup-at', String(Date.now())); } catch (e) { /* storage full */ }
+    const el = document.getElementById('bk-last'); if (el) { const d = lastBackup(); el.textContent = d ? 'Last backup ' + fmtDate(d) : ''; }
+    say('Backup downloaded: ' + name);
   }
-  function restore(file) {
+  let pending = null;
+  function readBackup(file) {
     if (!file) return;
-    if (file.size > 20 * 1024 * 1024) { say('That file is too large to be a backup from this app.'); return; }
+    const box = document.getElementById('bk-pending');
+    const fail = msg => { pending = null; if (box) { box.hidden = false; box.innerHTML = '<div class="ui-banner is-error" role="alert"><b>Cannot use this file.</b> ' + esc(msg) + '</div>'; lang(box); } say(msg); };
+    if (file.size > 20 * 1024 * 1024) { fail('That file is too large to be a backup from this app.'); return; }
     const rd = new FileReader();
-    rd.onerror = () => say('Could not read that file.');
+    rd.onerror = () => fail('Could not read that file.');
     rd.onload = () => {
-      let obj; try { obj = JSON.parse(rd.result); } catch (e) { say('That file is not a valid backup.'); return; }
-      if (!obj || obj.app !== 'econ-app' || !obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) { say('That file is not a backup from this app.'); return; }
-      const keys = Object.keys(obj.data).filter(k => PREFIX.test(k) && shapeOK(k, obj.data[k]));
-      if (!keys.length) { say('That backup is empty.'); return; }
-      const when = typeof obj.saved === 'string' ? obj.saved.slice(0, 10) : 'an unknown date';
-      if (!confirm('Replace what is saved in this browser with the backup from ' + when + ' (' + keys.length + ' items)? This cannot be undone.')) return;
-      const before = {}; savedKeys().forEach(k => { before[k] = localStorage.getItem(k); });
-      try { Object.keys(before).forEach(k => localStorage.removeItem(k)); keys.forEach(k => localStorage.setItem(k, obj.data[k])); }
-      catch (e) {
-        // Put back exactly what was there, so a full storage never leaves a half-restored app.
-        try { savedKeys().forEach(k => localStorage.removeItem(k)); Object.keys(before).forEach(k => localStorage.setItem(k, before[k])); } catch (x) { /* nothing more can be done */ }
-        say('Could not restore: this browser is out of space. Nothing was changed.'); return;
-      }
-      say('Backup restored. Reloading.'); setTimeout(() => location.reload(), 700);
+      let obj; try { obj = JSON.parse(rd.result); } catch (e) { fail('That file is not a valid backup.'); return; }
+      if (!obj || obj.app !== 'econ-app' || !obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) { fail('That file is not a backup from this app.'); return; }
+      const keys = Object.keys(obj.data).filter(k => PREFIX.test(k) && k !== 'econ-backup-at' && shapeOK(k, obj.data[k]));
+      if (!keys.length) { fail('That backup is empty.'); return; }
+      const when = typeof obj.saved === 'string' && !isNaN(Date.parse(obj.saved)) ? fmtDate(new Date(obj.saved)) : 'an unknown date';
+      pending = { obj, keys };
+      if (!box) return;
+      box.hidden = false;
+      box.innerHTML = '<div class="bk-file"><span class="bk-ic">' + ico('file') + '</span><div><b>' + esc(file.name) + '</b><span>' + keys.length + ' items, saved ' + esc(when) + '</span></div></div>'
+        + '<div class="ui-banner is-warning" role="status"><b>Restoring replaces your current data.</b> Download a backup of this browser first if you want to keep it.</div>'
+        + '<div class="bk-acts"><button type="button" class="ui-btn ui-btn-pri" data-bk="confirm">Confirm restore</button><button type="button" class="ui-btn ui-btn-sec" data-bk="cancel">Cancel</button></div>';
+      lang(box);
+      const c = box.querySelector('[data-bk="confirm"]'); if (c) c.focus();
     };
     rd.readAsText(file);
+  }
+  function applyRestore() {
+    if (!pending) return;
+    const { obj, keys } = pending; pending = null;
+    const before = {}; savedKeys().forEach(k => { before[k] = localStorage.getItem(k); });
+    try { Object.keys(before).forEach(k => localStorage.removeItem(k)); keys.forEach(k => localStorage.setItem(k, obj.data[k])); }
+    catch (e) {
+      // Put back exactly what was there, so a full storage never leaves a half-restored app.
+      try { savedKeys().forEach(k => localStorage.removeItem(k)); Object.keys(before).forEach(k => localStorage.setItem(k, before[k])); } catch (x) { /* nothing more can be done */ }
+      say('Could not restore: this browser is out of space. Nothing was changed.'); return;
+    }
+    say('Backup restored. Reloading.'); setTimeout(() => location.reload(), 700);
   }
 
   // ---- Offline slides ----
@@ -74,50 +117,79 @@
   }
   const FILES_PER_SLIDE = 3; // full, 640px grid copy, 320px thumbnail
   const count = sb => slideUrls(sb).length / FILES_PER_SLIDE;
-  function offlineSection() {
-    if (!canCache()) return '<section><h3>Slides offline</h3><p>This browser cannot keep slides offline here.</p></section>';
-    return '<section><h3>Slides offline</h3><p>Notes and pages already work offline after your first visit. Slide pictures are large, so you choose which subjects to keep.</p><div class="bk-off">'
-      + Object.keys(SUBJ).map(sb => '<p><button type="button" class="reset" data-off="' + sb + '">Save ' + SUBJ[sb][0] + ' slides offline (' + count(sb) + ' slides, about ' + Math.round(count(sb) * MB_PER_SLIDE[sb]) + ' MB)</button> <span class="bk-st" data-offst="' + sb + '"></span></p>').join('')
-      + '<p><button type="button" class="reset" data-off="clear">Remove saved slides</button> <span class="bk-st" id="bk-usage"></span></p></div></section>';
+  const mbOf = sb => Math.round(count(sb) * MB_PER_SLIDE[sb]);
+  const DOT = { econ: 'is-econ', biz: 'is-biz', ess: 'is-ess' };
+  function offRow(sb) {
+    return '<li class="off-row" data-offrow="' + sb + '"><span class="off-dot ' + DOT[sb] + '" aria-hidden="true"></span>'
+      + '<div class="off-main"><div class="off-top"><b>' + SUBJ[sb][0] + '</b><span class="off-meta">' + count(sb) + ' slides · about ' + mbOf(sb) + ' MB</span><span class="ui-pill is-neutral" data-offst="' + sb + '">Not saved</span></div>'
+      + '<div class="ui-progress" aria-hidden="true"><span data-offbar="' + sb + '" style="width:0%"></span></div></div>'
+      + '<button type="button" class="ui-btn ui-btn-sec off-btn" data-off="' + sb + '">Save</button></li>';
   }
+  function offlineSection() {
+    const head = '<div class="bk-hd"><span class="bk-ic">' + ico('cloud') + '</span><div><h2 id="bk-h3">Slides offline</h2><p>Keep a subject\'s slides on this device for use without internet.</p></div></div>';
+    if (!canCache()) return '<section class="ui-card bk-card" aria-labelledby="bk-h3">' + head + '<div class="ui-banner is-info">This browser cannot keep slides offline here.</div></section>';
+    return '<section class="ui-card bk-card bk-off" aria-labelledby="bk-h3">' + head + '<ul class="off-list">' + Object.keys(SUBJ).map(offRow).join('') + '</ul>'
+      + '<div class="off-usage"><div class="off-usage-t"><span>Storage used</span><span id="bk-usage">Checking...</span></div><div class="ui-progress is-thin" aria-hidden="true"><span id="bk-usebar" style="width:0%"></span></div></div></section>';
+  }
+  function setRow(sb, state, pct) {
+    const st = document.querySelector('[data-offst="' + sb + '"]'), bar = document.querySelector('[data-offbar="' + sb + '"]'), btn = document.querySelector('[data-off="' + sb + '"]');
+    if (!st) return;
+    const cls = { none: 'is-neutral', saving: 'is-info', saved: 'is-success', partial: 'is-warning' }[state];
+    st.className = 'ui-pill ' + cls;
+    st.textContent = state === 'saving' ? 'Saving ' + pct + '%' : state === 'saved' ? 'Saved' : state === 'partial' ? pct + '% saved' : 'Not saved';
+    if (bar) bar.style.width = (state === 'none' ? 0 : pct) + '%';
+    if (btn) { btn.disabled = state === 'saving'; btn.textContent = state === 'saved' ? 'Remove' : state === 'saving' ? 'Saving' : 'Save'; btn.setAttribute('data-offact', state === 'saved' ? 'remove' : 'save'); }
+    lang(st.closest('.off-row'));
+  }
+  async function cachedShare(sb) {
+    try {
+      const c = await caches.open(OFFLINE_CACHE), re = new RegExp('/assets/' + sb + '-slides/.+\\.webp$');
+      const n = (await c.keys()).filter(r => re.test(new URL(r.url).pathname)).length, total = slideUrls(sb).length;
+      return total ? Math.round(n / total * 100) : 0;
+    } catch (e) { return 0; }
+  }
+  async function refreshRows() { for (const sb of Object.keys(SUBJ)) { if (job && job.sb === sb) continue; const p = await cachedShare(sb); setRow(sb, p >= 100 ? 'saved' : p > 0 ? 'partial' : 'none', p); } }
   let job = null;
   async function saveOffline(sb) {
     if (job) { say('Already saving slides. Wait for it to finish.'); return; }
-    const urls = slideUrls(sb), mb = Math.round(count(sb) * MB_PER_SLIDE[sb]);
-    if (!confirm('Download ' + count(sb) + ' ' + SUBJ[sb][0] + ' slides (about ' + mb + ' MB) to use without internet? Use Wi-Fi if you can.')) return;
-    const st = document.querySelector('[data-offst="' + sb + '"]');
-    job = { sb, done: 0, fail: 0 };
-    let cache; try { cache = await caches.open(OFFLINE_CACHE); } catch (e) { job = null; say('This browser would not let the app store slides.'); return; }
+    const urls = slideUrls(sb);
+    job = { sb, done: 0, fail: 0, full: false };
+    setRow(sb, 'saving', 0);
+    let cache; try { cache = await caches.open(OFFLINE_CACHE); } catch (e) { job = null; setRow(sb, 'none', 0); say('This browser would not let the app store slides.'); return; }
     let i = 0;
     const worker = async () => {
-      while (i < urls.length) {
+      while (i < urls.length && !job.full) {
         const u = urls[i++];
         try { if (!(await cache.match(u))) { const r = await fetch(u, { headers: { 'x-offline-save': '1' } }); if (!r.ok) throw new Error(r.status); await cache.put(u, r); } job.done++; }
-        catch (e) { job.fail++; }
-        if ((job.done + job.fail) % 20 === 0 && st && st.isConnected) st.textContent = 'Saved ' + Math.floor(job.done / 2) + ' of ' + count(sb);
+        catch (e) { job.fail++; if (e && (e.name === 'QuotaExceededError' || e.code === 22)) job.full = true; }
+        if ((job.done + job.fail) % 12 === 0) setRow(sb, 'saving', Math.floor((job.done + job.fail) / urls.length * 100));
       }
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
-    const msg = job.fail ? 'Saved ' + Math.floor(job.done / 2) + ' slides; ' + Math.ceil(job.fail / 2) + ' could not be downloaded. Try again to fill the gaps.' : 'All ' + count(sb) + ' ' + SUBJ[sb][0] + ' slides are saved for offline use.';
-    const s2 = document.querySelector('[data-offst="' + sb + '"]'); if (s2) s2.textContent = msg;
-    say(msg); job = null; usage();
+    const failed = job.fail, full = job.full; job = null;
+    say(full ? 'Storage is full, so saving stopped. Remove saved slides for another subject, or free space on this device, then tap Save again.' : failed ? 'Some ' + SUBJ[sb][0] + ' slides could not be downloaded. Tap Save again to fill the gaps.' : 'All ' + count(sb) + ' ' + SUBJ[sb][0] + ' slides are saved for offline use.');
+    await refreshRows(); usage();
   }
-  async function clearOffline() {
-    if (!confirm('Remove all slides saved for offline use? You can save them again later.')) return;
+  async function removeOffline(sb) {
     try {
-      await caches.delete(OFFLINE_CACHE);
-      // Slides you only viewed are kept in the app cache too; remove those as well.
-      for (const name of (await caches.keys()).filter(n => n.startsWith('econ-app-'))) {
+      const re = new RegExp('/assets/' + sb + '-slides/.+\\.webp$');
+      for (const name of (await caches.keys()).filter(n => n === OFFLINE_CACHE || n.startsWith('econ-app-'))) {
         const c = await caches.open(name);
-        await Promise.all((await c.keys()).filter(r => /\/assets\/(econ|biz|ess)-slides\/.+\.webp$/.test(new URL(r.url).pathname)).map(r => c.delete(r)));
+        await Promise.all((await c.keys()).filter(r => re.test(new URL(r.url).pathname)).map(r => c.delete(r)));
       }
-      say('Saved slides removed.');
+      say(SUBJ[sb][0] + ' slides removed from this device.');
     } catch (e) { say('Could not remove the saved slides.'); }
-    document.querySelectorAll('[data-offst]').forEach(s => { s.textContent = ''; }); usage();
+    await refreshRows(); usage();
   }
   async function usage() {
-    const el = document.getElementById('bk-usage'); if (!el || !navigator.storage || !navigator.storage.estimate) return;
-    try { const e = await navigator.storage.estimate(); el.textContent = 'This app uses about ' + Math.round((e.usage || 0) / 1048576) + ' MB on this device.'; } catch (x) { /* unknown */ }
+    const el = document.getElementById('bk-usage'), bar = document.getElementById('bk-usebar');
+    if (el) refreshRows();
+    if (!el || !navigator.storage || !navigator.storage.estimate) { if (el) el.textContent = 'Not available'; return; }
+    try {
+      const e = await navigator.storage.estimate(), used = (e.usage || 0) / 1048576, quota = (e.quota || 0) / 1048576;
+      el.textContent = Math.round(used) + ' MB' + (quota ? ' of ' + (quota > 10240 ? Math.round(quota / 1024) + ' GB' : Math.round(quota) + ' MB') : '');
+      if (bar) bar.style.width = (quota ? Math.max(1, Math.min(100, used / quota * 100)) : 0).toFixed(1) + '%';
+    } catch (x) { el.textContent = 'Not available'; }
   }
 
   // A short pointer on each slides page.
@@ -131,10 +203,15 @@
 
   document.addEventListener('click', e => {
     const t = e.target; if (!t.closest) return;
-    const b = t.closest('[data-bk="save"]'); if (b) { makeBackup(); return; }
-    const o = t.closest('[data-off]'); if (o) { const v = o.getAttribute('data-off'); if (v === 'clear') clearOffline(); else if (SUBJ[v]) saveOffline(v); }
+    const b = t.closest('[data-bk]'); const v = b && b.getAttribute('data-bk');
+    if (v === 'save') { makeBackup(); return; }
+    if (v === 'confirm') { applyRestore(); return; }
+    if (v === 'cancel') { pending = null; const box = document.getElementById('bk-pending'); if (box) { box.hidden = true; box.innerHTML = ''; } say('Restore cancelled. Nothing was changed.'); return; }
+    const o = t.closest('[data-off]'); if (o) { const sb = o.getAttribute('data-off'); if (!SUBJ[sb]) return; if (o.getAttribute('data-offact') === 'remove') removeOffline(sb); else saveOffline(sb); }
   });
-  document.addEventListener('change', e => { if (e.target && e.target.getAttribute && e.target.getAttribute('data-bk') === 'file') { restore(e.target.files && e.target.files[0]); e.target.value = ''; } });
+  document.addEventListener('change', e => { if (e.target && e.target.getAttribute && e.target.getAttribute('data-bk') === 'file') { readBackup(e.target.files && e.target.files[0]); e.target.value = ''; } });
+  ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest && e.target.closest('[data-bk-drop]'); if (!d) return; e.preventDefault(); d.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest && e.target.closest('[data-bk-drop]'); if (!d) return; e.preventDefault(); d.classList.remove('is-over'); if (ev === 'drop' && e.dataTransfer && e.dataTransfer.files[0]) readBackup(e.dataTransfer.files[0]); }));
 
   window.OFFLINE = { backupPage, decorate, usage, savedKeys };
 })();

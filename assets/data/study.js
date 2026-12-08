@@ -115,7 +115,7 @@
   }
 
   function page(qmode, modes, crumb) {
-    const head = '<div class="card notes">' + crumb + '<h1>Self-test</h1>' + modes;
+    const head = '<div class="card notes pq-old">' + crumb + modes;
     const body = qmode === 'due' ? duePage(head) : qmode === 'mistakes' ? misPage(head) : qmode === 'cloze' ? clozePage(head) : bankPage(head);
     return body + '</div>';
   }
@@ -143,7 +143,7 @@
 
   window.STUDY = {
     handles: m => ['due', 'mistakes', 'cloze', 'bank'].includes(m),
-    modesExtra, page,
+    modesExtra, page, dueCount, misCount,
     // Called by the existing quiz handlers so missed answers land in the mistake notebook.
     recordMcq(gi, ok) { const m = load(KEY_MIS), k = subj() + ':mcq:' + gi; if (!ok) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } },
     recordRecall(id, got) { const m = load(KEY_MIS), k = subj() + ':recall:' + id; if (!got) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } else if (has(m, k)) { m[k].s = (m[k].s || 0) + 1; if (m[k].s >= 2) delete m[k]; save(KEY_MIS, m); } },

@@ -6,13 +6,14 @@
   const list = v => String(v).split(/[,;\s]+/).filter(Boolean).map(num);
   const f = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 }) : 'not defined';
   const pct = (x, d = 2) => Number.isFinite(x) ? f(x, d) + '%' : 'not defined';
-  const bad = msg => ({ error: msg });
+  const bad = (msg, field) => ({ error: msg, field: field || '' });
 
   // Each entry: title, subject, topics, formula (plain text), fields [key, label, default], calc(values) -> {steps:[[what, working, result]], answer, note, svg}
   const CALCS = {
     elasticity: {
       title: 'Elasticity (PED, YED, PES, XED)', subj: 'econ', topics: ['ped', 'tr', 'yed', 'pes'],
       formula: 'Elasticity = % change in quantity / % change in the cause (price or income)',
+      tex: 'PED = \\dfrac{\\%\\Delta Q_d}{\\%\\Delta P} \\quad YED = \\dfrac{\\%\\Delta Q_d}{\\%\\Delta Y}',
       fields: [['kind', 'Type (PED, YED, PES or XED)', 'PED'], ['x1', 'Original price or income', '10'], ['x2', 'New price or income', '12'], ['q1', 'Original quantity', '100'], ['q2', 'New quantity', '80']],
       calc(v) {
         const kind = String(v.kind).trim().toUpperCase(), x1 = num(v.x1), x2 = num(v.x2), q1 = num(v.q1), q2 = num(v.q2);
@@ -35,6 +36,7 @@
     tax: {
       title: 'Indirect tax: incidence, revenue and welfare loss', subj: 'econ', topics: ['tax', 'advalorem', 'subsidy'],
       formula: 'Linear curves: Qd = a minus bP, Qs = c + dP. A specific tax t shifts supply up by t.',
+      tex: 'Q_d = a - bP \\quad Q_s = c + d(P - t)',
       fields: [['a', 'Demand: a in Qd = a minus bP', '120'], ['b', 'Demand: b', '2'], ['c', 'Supply: c in Qs = c + dP', '0'], ['d', 'Supply: d', '2'], ['t', 'Tax per unit (use a negative number for a subsidy)', '6']],
       calc(v) {
         const a = num(v.a), b = num(v.b), c = num(v.c), d = num(v.d), t = num(v.t);
@@ -60,6 +62,7 @@
     multiplier: {
       title: 'Keynesian multiplier', subj: 'econ', topics: ['multiplier', 'adas-k'],
       formula: 'k = 1 / (1 minus MPC) = 1 / (MPS + MPT + MPM); change in real GDP = k x change in injection',
+      tex: 'k = \\dfrac{1}{1 - MPC} = \\dfrac{1}{MPS + MPT + MPM}',
       fields: [['mps', 'MPS (marginal propensity to save)', '0.1'], ['mpt', 'MPT (marginal propensity to tax)', '0.1'], ['mpm', 'MPM (marginal propensity to import)', '0.05'], ['inj', 'Change in injection (I, G or X)', '100']],
       calc(v) {
         const s = num(v.mps), t = num(v.mpt), m = num(v.mpm), inj = num(v.inj);
@@ -78,6 +81,7 @@
     cpi: {
       title: 'Price index and inflation (CPI)', subj: 'econ', topics: ['adas-n'],
       formula: 'Index = cost of basket this year / cost in base year x 100; inflation = (new index minus old index) / old index x 100',
+      tex: '\\text{Index} = \\dfrac{\\text{cost of basket now}}{\\text{cost in base year}} \\times 100',
       fields: [['base', 'Base year prices (comma separated)', '2, 5, 10'], ['now', 'This year prices (same order)', '2.2, 5.5, 10.5'], ['w', 'Weights or quantities (same order)', '50, 30, 20']],
       calc(v) {
         const p0 = list(v.base), p1 = list(v.now), w = list(v.w);
@@ -96,6 +100,7 @@
     realgdp: {
       title: 'Real GDP and growth', subj: 'econ', topics: ['cycle'],
       formula: 'Real GDP = nominal GDP / price index x 100; growth = (new real GDP minus old) / old x 100',
+      tex: '\\text{Real GDP} = \\dfrac{\\text{Nominal GDP}}{\\text{price index}} \\times 100',
       fields: [['n1', 'Nominal GDP, year 1', '500'], ['i1', 'Price index, year 1', '100'], ['n2', 'Nominal GDP, year 2', '560'], ['i2', 'Price index, year 2', '105']],
       calc(v) {
         const n1 = num(v.n1), i1 = num(v.i1), n2 = num(v.n2), i2 = num(v.i2);
@@ -112,6 +117,7 @@
     gini: {
       title: 'Lorenz curve and Gini coefficient', subj: 'econ', topics: ['lorenz', 'equity'],
       formula: 'Gini = area between equality line and Lorenz curve / area under the equality line',
+      tex: '\\text{Gini} = \\dfrac{A}{A + B}',
       fields: [['q', 'Income share of each quintile, poorest first (%)', '5, 10, 15, 25, 45']],
       calc(v) {
         const s = list(v.q);
@@ -134,6 +140,7 @@
     breakeven: {
       title: 'Break-even analysis', subj: 'biz', topics: ['b55'],
       formula: 'Contribution per unit = price minus variable cost; break-even = fixed costs / contribution per unit',
+      tex: 'Q = \\dfrac{FC}{P - VC}',
       fields: [['fc', 'Fixed costs', '20000'], ['p', 'Price per unit', '25'], ['vc', 'Variable cost per unit', '15'], ['q', 'Expected sales (units)', '3000'], ['tp', 'Target profit (optional)', '5000']],
       calc(v) {
         const fc = num(v.fc), p = num(v.p), vc = num(v.vc), q = num(v.q), tp = num(v.tp) || 0;
@@ -149,7 +156,7 @@
           '<text x="' + (X(maxQ) - 2) + '" y="' + (Y(p * maxQ) - 4) + '" class="calc-tx" text-anchor="end">Revenue</text><text x="' + (X(maxQ) - 2) + '" y="' + (Y(fc + vc * maxQ) + 12) + '" class="calc-tx" text-anchor="end">Total cost</text><text x="' + (X(maxQ) - 2) + '" y="' + (Y(fc) - 4) + '" class="calc-tx" text-anchor="end">Fixed cost</text><text x="' + X(be) + '" y="' + (H - 6) + '" class="calc-tx" text-anchor="middle">BEQ ' + f(Math.ceil(be), 0) + '</text></svg>';
         return { steps: [
           ['Contribution per unit', f(p) + ' minus ' + f(vc), f(c)],
-          ['Break-even quantity', f(fc) + ' / ' + f(c), f(be) + ' (round up to ' + f(Math.ceil(be), 0) + ' units)'],
+          ['Break-even quantity', f(fc) + ' / ' + f(c), (Math.abs(be - Math.round(be)) < 1e-9 ? f(Math.round(be), 0) + ' units' : f(be) + ' (round up to ' + f(Math.ceil(be), 0) + ' units)')],
           ['Break-even revenue', f(Math.ceil(be), 0) + ' x ' + f(p), f(Math.ceil(be) * p)],
           ['Margin of safety', f(q) + ' minus ' + f(Math.ceil(be), 0), f(q - Math.ceil(be), 0) + ' units'],
           ['Profit at expected sales', f(c) + ' x ' + f(q) + ' minus ' + f(fc), f(profit)],
@@ -160,6 +167,7 @@
     invest: {
       title: 'Investment appraisal: payback, ARR and NPV', subj: 'biz', topics: ['b38'],
       formula: 'ARR = (total net returns minus cost) / years / cost x 100; NPV = sum of discounted cash flows minus cost',
+      tex: 'ARR = \\dfrac{(\\text{total returns} - \\text{cost}) \\div \\text{years}}{\\text{cost}} \\times 100',
       fields: [['cost', 'Initial cost', '50000'], ['cf', 'Net cash flow each year (comma separated)', '15000, 20000, 20000, 15000'], ['r', 'Discount rate (%)', '8']],
       calc(v) {
         const cost = num(v.cost), cf = list(v.cf), r = num(v.r);
@@ -182,6 +190,7 @@
     cashflow: {
       title: 'Cash flow forecast', subj: 'biz', topics: ['b37'],
       formula: 'Net cash flow = cash in minus cash out; closing balance = opening balance + net cash flow',
+      tex: '\\text{closing balance} = \\text{opening balance} + \\text{cash in} - \\text{cash out}',
       fields: [['open', 'Opening balance', '2000'], ['inn', 'Cash in each month (comma separated)', '8000, 9000, 6000, 12000'], ['out', 'Cash out each month (comma separated)', '9000, 8500, 9000, 9500']],
       calc(v) {
         let bal = num(v.open); const ins = list(v.inn), outs = list(v.out);
@@ -194,6 +203,7 @@
     ratios: {
       title: 'Profitability and liquidity ratios', subj: 'biz', topics: ['b35'],
       formula: 'GPM = gross profit / revenue x 100; PM = PBIT / revenue x 100; ROCE = PBIT / capital employed x 100; current ratio = CA / CL; acid test = (CA minus stock) / CL',
+      tex: 'GPM = \\dfrac{\\text{gross profit}}{\\text{revenue}} \\times 100 \\quad \\text{current ratio} = \\dfrac{CA}{CL}',
       fields: [['rev', 'Sales revenue', '200000'], ['cogs', 'Cost of sales', '120000'], ['exp', 'Expenses (overheads)', '50000'], ['ce', 'Capital employed (non-current liabilities + equity)', '150000'], ['ca', 'Current assets', '40000'], ['stock', 'Stock (inventory)', '15000'], ['cl', 'Current liabilities', '25000']],
       calc(v) {
         const rev = num(v.rev), cogs = num(v.cogs), exp = num(v.exp), ce = num(v.ce), ca = num(v.ca), st = num(v.stock), cl = num(v.cl);
@@ -213,6 +223,7 @@
     efficiency: {
       title: 'Efficiency ratios (HL)', subj: 'biz', topics: ['b36'],
       formula: 'Stock turnover = cost of sales / average stock; debtor days = debtors / revenue x 365; creditor days = creditors / cost of sales x 365; gearing = non-current liabilities / capital employed x 100',
+      tex: '\\text{stock turnover} = \\dfrac{\\text{cost of sales}}{\\text{average stock}} \\quad \\text{debtor days} = \\dfrac{\\text{debtors}}{\\text{revenue}} \\times 365',
       fields: [['cogs', 'Cost of sales', '120000'], ['s1', 'Opening stock', '14000'], ['s2', 'Closing stock', '16000'], ['rev', 'Sales revenue', '200000'], ['deb', 'Debtors (trade receivables)', '20000'], ['cred', 'Creditors (trade payables)', '15000'], ['ncl', 'Non-current liabilities', '60000'], ['ce', 'Capital employed', '150000']],
       calc(v) {
         const c = num(v.cogs), s1 = num(v.s1), s2 = num(v.s2), rev = num(v.rev), deb = num(v.deb), cred = num(v.cred), ncl = num(v.ncl), ce = num(v.ce);
@@ -231,6 +242,7 @@
     accounts: {
       title: 'Final accounts sandbox', subj: 'biz', topics: ['b34'],
       formula: 'Profit for the period = revenue minus cost of sales minus expenses minus interest minus tax; net assets = total assets minus total liabilities = equity',
+      tex: '\\text{net assets} = \\text{total assets} - \\text{total liabilities} = \\text{equity}',
       fields: [['rev', 'Sales revenue', '300000'], ['cogs', 'Cost of sales', '180000'], ['exp', 'Expenses', '60000'], ['int', 'Interest', '5000'], ['tax', 'Tax', '11000'], ['div', 'Dividends paid', '10000'], ['nca', 'Non-current assets (after depreciation)', '200000'], ['ca', 'Current assets (cash + debtors + stock)', '60000'], ['cl', 'Current liabilities', '30000'], ['ncl', 'Non-current liabilities', '80000'], ['sc', 'Share capital', '100000'], ['re0', 'Retained earnings brought forward', '16000']],
       calc(v) {
         const k = ['rev', 'cogs', 'exp', 'int', 'tax', 'div', 'nca', 'ca', 'cl', 'ncl', 'sc', 're0'].map(x => num(v[x]));
@@ -253,37 +265,48 @@
     lincoln: {
       title: 'Lincoln Index (capture, mark, recapture)', subj: 'ess', topics: ['e21'],
       formula: 'N = (n1 × n2) ÷ m2',
-      fields: [['m', 'n1: animals caught and marked first time', '40'], ['c', 'n2: animals caught second time', '50'], ['r', 'm2: marked animals in the second catch', '8']],
+      tex: 'N = \\dfrac{n_1 \\times n_2}{m_2}',
+      fields: [['m', 'Marked in the first sample', '40', 'n_1', 'animals'], ['c', 'Caught in the second sample', '50', 'n_2', 'animals'], ['r', 'Marked animals recaptured', '8', 'm_2', 'animals']],
+      help: { m: 'Caught, marked and released.', c: 'All animals in the second catch.', r: 'Second-catch animals that carry a mark.' },
       checks: ['No births, deaths or migration between samples', 'Marks do not harm the animal or fall off', 'Marked animals mix back into the population', 'Every animal has the same chance of being caught'],
       calc(v) {
         const m = num(v.m), c = num(v.c), r = num(v.r);
-        if ([m, c, r].some(isNaN) || m <= 0 || c <= 0) return bad('Enter numbers above 0.');
-        if (r <= 0) return bad('m2 must be at least 1, or the population cannot be estimated.');
-        if (r > c || r > m) return bad('m2 cannot be more than n1 or n2.');
-        const n = m * c / r;
-        return { steps: [['Population estimate', '(' + f(m) + ' × ' + f(c) + ') ÷ ' + f(r), f(n, 1)]], answer: 'Estimated population about ' + f(Math.round(n), 0), note: 'The estimate is only valid if the assumptions above hold.' };
+        if (isNaN(m) || m <= 0) return bad('Enter how many animals you marked (above 0).', 'm');
+        if (isNaN(c) || c <= 0) return bad('Enter how many animals you caught the second time (above 0).', 'c');
+        if (isNaN(r) || r <= 0) return bad('m₂ must be at least 1, otherwise the population cannot be estimated.', 'r');
+        if (r > c) return bad('m₂ cannot be larger than n₂: you cannot recapture more marked animals than you caught.', 'r');
+        if (r > m) return bad('m₂ cannot be larger than n₁: only ' + f(m) + ' animals carry a mark.', 'r');
+        const n = m * c / r, rn = Math.round(n);
+        return { steps: [['Substitute into the formula', 'N = (' + f(m) + ' × ' + f(c) + ') ÷ ' + f(r), ''], ['Multiply the two catches', f(m) + ' × ' + f(c) + ' = ' + f(m * c), ''], ['Divide by the recaptures', f(m * c) + ' ÷ ' + f(r) + ' = ' + f(n, 1), f(n, 1)]],
+          answer: 'Estimated population about ' + f(rn, 0), big: f(rn, 0), unit: 'individuals', read: 'Estimated population: about ' + f(rn, 0) + ' individuals', note: 'The estimate is only valid if the assumptions above hold.' };
       }
     },
     simpson: {
       title: "Simpson's diversity index", subj: 'ess', topics: ['e21'],
       formula: 'D = N(N minus 1) / sum of n(n minus 1)',
-      fields: [['n', 'Number of individuals of each species (comma separated)', '10, 8, 6, 3, 1']],
+      tex: 'D = \\dfrac{N(N-1)}{\\sum n(n-1)}',
+      fields: [['n', 'Individuals of each species', '10, 8, 6, 3, 1', 'n', 'comma separated']],
+      help: { n: 'One count per species, for example 10, 8, 6, 3, 1.' },
       calc(v) {
         const ns = list(v.n);
-        if (!ns.length || ns.some(x => isNaN(x) || x < 0)) return bad('Enter a list of whole numbers.');
+        if (!ns.length || ns.some(x => isNaN(x) || x < 0 || Math.round(x) !== x)) return bad('Enter whole numbers separated by commas.', 'n');
         const N = ns.reduce((a, b) => a + b, 0), sum = ns.reduce((a, n) => a + n * (n - 1), 0);
-        if (N < 2 || sum === 0) return bad('Need at least two individuals of one species.');
-        const D = N * (N - 1) / sum;
+        if (N < 2 || sum === 0) return bad('Need at least two individuals of one species.', 'n');
+        const D = N * (N - 1) / sum, S = ns.filter(x => x > 0).length, even = N / S;
+        const max = even > 1 ? (N - 1) / (even - 1) : D;
         return { steps: [
-          ['Total individuals N', ns.map(x => f(x)).join(' + '), f(N)],
-          ['Sum of n(n minus 1)', ns.map(n => f(n) + ' x ' + f(n - 1)).join(' + '), f(sum)],
-          ['D', f(N) + ' x ' + f(N - 1) + ' / ' + f(sum), f(D, 2)]],
-          answer: 'D = ' + f(D, 2), note: 'A higher D means higher diversity: more species, more evenly spread. Compare D between sites, not on its own.' };
+          ['Total individuals N', ns.map(x => f(x)).join(' + ') + ' = ' + f(N), f(N)],
+          ['Sum of n(n minus 1)', ns.map(n => f(n) + ' x ' + f(n - 1)).join(' + ') + ' = ' + f(sum), f(sum)],
+          ['Substitute into the formula', 'D = ' + f(N) + ' x ' + f(N - 1) + ' / ' + f(sum) + ' = ' + f(D, 2), f(D, 2)]],
+          answer: 'D = ' + f(D, 2), big: f(D, 2), unit: 'D', read: 'Diversity index D = ' + f(D, 2) + ' across ' + S + ' species (the highest possible here is about ' + f(Math.max(max, D), 1) + ').',
+          meter: { value: D, min: 1, max: Math.max(max, D), low: 'Low diversity', high: 'High diversity' },
+          note: 'A higher D means higher diversity: more species, more evenly spread. Compare D between sites, not on its own.' };
       }
     },
     productivity: {
       title: 'Productivity: NPP, GSP and NSP', subj: 'ess', topics: ['e22'],
       formula: 'NPP = GPP minus R; GSP = food eaten minus faecal loss; NSP = GSP minus R',
+      tex: 'NPP = GPP - R \\quad NSP = GSP - R',
       fields: [['gpp', 'GPP (plants)', '20000'], ['rp', 'Respiration by plants', '12000'], ['food', 'Food eaten by consumers', '3000'], ['faeces', 'Faecal loss', '1200'], ['rc', 'Respiration by consumers', '1400']],
       calc(v) {
         const g = num(v.gpp), rp = num(v.rp), food = num(v.food), fa = num(v.faeces), rc = num(v.rc);
@@ -299,39 +322,151 @@
     }
   };
 
+  // ---------- Card UI: header, typeset formula, labelled fields, assumptions, result card, numbered working ----------
+  const PURPOSE = {
+    elasticity: 'How strongly quantity reacts to a change in price or income.',
+    tax: 'Who pays an indirect tax or gains from a subsidy, and the welfare loss.',
+    multiplier: 'How much real GDP changes after a change in an injection.',
+    cpi: 'Turn a basket of prices into an index and an inflation rate.',
+    realgdp: 'Remove inflation from GDP and find real growth.',
+    gini: 'Measure income inequality from quintile shares.',
+    breakeven: 'Units needed to cover costs, and the margin of safety.',
+    invest: 'Compare an investment with payback, ARR and NPV.',
+    cashflow: 'Month-by-month closing balances from cash in and out.',
+    ratios: 'Profitability and liquidity from the final accounts.',
+    efficiency: 'How well stock, debtors and creditors are managed.',
+    accounts: 'Build the income statement and balance sheet totals.',
+    lincoln: 'Estimate the size of a mobile animal population.',
+    simpson: 'Compare how diverse two or more sites are.',
+    productivity: 'Energy left for growth at each trophic level.'
+  };
+  // Symbol badges (TeX) for fields that have a standard symbol.
+  const SYM = {
+    elasticity: { x1: 'P_1', x2: 'P_2', q1: 'Q_1', q2: 'Q_2' },
+    tax: { a: 'a', b: 'b', c: 'c', d: 'd', t: 't' },
+    multiplier: { mps: 'MPS', mpt: 'MPT', mpm: 'MPM', inj: '\\Delta J' },
+    realgdp: { n1: 'Y_1', i1: 'I_1', n2: 'Y_2', i2: 'I_2' },
+    breakeven: { fc: 'FC', p: 'P', vc: 'VC', q: 'Q', tp: '\\pi' },
+    invest: { r: 'r' },
+    ratios: { ca: 'CA', cl: 'CL', ce: 'CE' },
+    productivity: { gpp: 'GPP', rp: 'R_p', rc: 'R_c' }
+  };
+  const ICON = { econ: '<path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/>', biz: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>', ess: '<path d="M12 20c-5-3-7-7-7-11a7 7 0 0 1 14 0c0 4-2 8-7 11z"/><path d="M12 20V10"/>' };
+  const tx = (src, d) => (window.MATH ? MATH.tex(src, d) : esc(src));
+  const ex = s => (window.MATH ? MATH.expr(s) : esc(s));
+  const fieldId = (id, k) => 'calc-' + id + '-' + k;
+
+  function fieldHTML(id, c, fld) {
+    const [k, label, def, sym0, unit0] = fld;
+    const acr = /^([A-Z]{2,4}) \((.+)\)$/.exec(label);
+    const sym = sym0 || (SYM[id] && SYM[id][k]) || (acr ? acr[1] : '');
+    const name = acr ? acr[2].charAt(0).toUpperCase() + acr[2].slice(1) : label.replace(/ \(comma separated\)$/i, '');
+    const list = /comma separated|\(same order\)|each (year|month)/i.test(label);
+    const unit = unit0 || (/\(%\)$/.test(label) ? '%' : '');
+    const help = (c.help && c.help[k]) || (list ? 'Separate values with commas.' : '');
+    const fid = fieldId(id, k);
+    return '<div class="fld">' +
+      '<label class="fld-l" for="' + fid + '">' + (sym ? '<span class="sym">' + tx(sym) + '</span>' : '') + '<span>' + esc(name) + '</span></label>' +
+      '<div class="inp' + (unit ? ' has-unit' : '') + '"><input id="' + fid + '" type="text" inputmode="' + (list || k === 'kind' ? 'text' : 'decimal') + '" data-k="' + k + '" data-def="' + esc(def) + '" value="' + esc(def) + '" autocomplete="off" spellcheck="false" aria-describedby="' + fid + '-h ' + fid + '-e">' + (unit ? '<span class="inp-unit" aria-hidden="true">' + esc(unit) + '</span>' : '') + '</div>' +
+      '<p class="fld-h" id="' + fid + '-h">' + esc(help) + '</p><p class="fld-e" id="' + fid + '-e" role="alert" hidden></p></div>';
+  }
   function calcHTML(id) {
     const c = CALCS[id];
-    return '<div class="calc" data-calc="' + id + '"><h4 class="calc-t">' + esc(c.title) + '</h4><p class="calc-f">' + esc(c.formula) + '</p><div class="calc-in">' +
-      c.fields.map(([k, label, def]) => '<label><span>' + esc(label) + '</span><input type="text" inputmode="' + (/,|Type/.test(label) ? 'text' : 'decimal') + '" data-k="' + k + '" value="' + esc(def) + '" autocomplete="off"></label>').join('') + '</div>' +
-      (c.checks ? '<fieldset class="calc-checks"><legend>Assumptions (untick any that are broken)</legend>' + c.checks.map((t, i) => '<label><input type="checkbox" data-chk="' + i + '" checked> ' + esc(t) + '</label>').join('') + '</fieldset>' : '') +
-      '<div class="calc-out" aria-live="polite"></div></div>';
+    const cols = c.fields.length >= 3 ? ' cols-3' : (c.fields.length === 2 ? ' cols-2' : ' cols-1');
+    return '<article class="calc ui-card" data-calc="' + id + '" aria-labelledby="calc-' + id + '-t">' +
+      '<header class="calc-hd"><span class="calc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICON[c.subj] || ICON.econ) + '</svg></span>' +
+      '<div class="calc-hd-t"><h4 class="calc-t" id="calc-' + id + '-t">' + esc(c.title) + '</h4><p class="calc-purpose">' + esc(PURPOSE[id] || '') + '</p></div>' +
+      '<div class="calc-acts"><button type="button" class="ui-btn ui-btn-ter" data-calc-act="example">Use example</button><button type="button" class="ui-btn ui-btn-sec" data-calc-act="reset">Reset</button></div></header>' +
+      '<div class="calc-formula" aria-label="Formula">' + tx(c.tex || c.formula, true) + '</div>' +
+      '<div class="calc-in' + cols + '">' + c.fields.map(fl => fieldHTML(id, c, fl)).join('') + '</div>' +
+      (c.checks ? '<fieldset class="calc-checks"><legend>Assumptions <span>Untick any that do not hold</span></legend><div class="chk-list">' + c.checks.map((t, i) => '<label class="chk"><input type="checkbox" data-chk="' + i + '" checked><span class="chk-box" aria-hidden="true"></span><span>' + esc(t) + '</span></label>').join('') + '</div></fieldset><div class="ui-banner is-warning calc-warn" role="status" hidden></div>' : '') +
+      '<div class="calc-out" aria-live="polite"></div></article>';
+  }
+  function meterHTML(m) {
+    const span = m.max - m.min || 1, pos = Math.max(0, Math.min(1, (m.value - m.min) / span)) * 100;
+    return '<div class="calc-meter" role="meter" aria-valuemin="' + m.min + '" aria-valuemax="' + f(m.max, 2) + '" aria-valuenow="' + f(m.value, 2) + '" aria-label="Diversity from low to high"><div class="mtr-track"><span class="mtr-fill" style="width:' + pos.toFixed(1) + '%"></span><span class="mtr-dot" style="left:' + pos.toFixed(1) + '%"></span></div><div class="mtr-lbl"><span>' + esc(m.low) + ' (' + f(m.min, 0) + ')</span><span>' + esc(m.high) + ' (' + f(m.max, 1) + ')</span></div></div>';
+  }
+  function examHTML(c, r) {
+    const lines = r.steps.map(s => '<li><span class="ex-l">' + esc(s[0]) + '</span>' + ex(s[1]) + (s[2] && !String(s[1]).includes('= ' + s[2]) ? ' ' + ex('= ' + s[2]) : '') + '</li>').join('');
+    return '<details class="calc-exam"><summary>Show exam-style answer</summary><div class="ex-body"><p class="ex-h">Working, set out the way the mark scheme expects</p><ol>' + lines + '</ol>' +
+      '<p class="ex-ans"><b>Answer:</b> ' + esc(r.read || r.answer) + '</p>' +
+      '<p class="ex-marks"><span class="mk">M1</span> correct substitution shown <span class="mk">A1</span> correct answer with units' + (c.checks ? ' <span class="mk">R1</span> one valid assumption stated' : '') + '</p></div></details>';
+  }
+  function resultHTML(c, r) {
+    const big = r.big !== undefined ? '<p class="calc-big"><span class="calc-num">' + esc(r.big) + '</span>' + (r.unit ? '<span class="calc-unit">' + esc(r.unit) + '</span>' : '') + '</p>' : '<p class="calc-big is-text">' + esc(r.answer) + '</p>';
+    const steps = r.steps.map((s, i) => '<li class="step' + (i === r.steps.length - 1 ? ' is-final' : '') + '"><span class="step-n" aria-hidden="true">' + (i + 1) + '</span><div class="step-b"><p class="step-l">' + esc(s[0]) + '</p><div class="step-m">' + ex(s[1]) + '</div></div>' + (s[2] ? '<span class="step-r">' + esc(s[2]) + '</span>' : '') + '</li>').join('');
+    return '<div class="calc-res"><p class="calc-res-k">Result</p>' + big + (r.read ? '<p class="calc-read">' + esc(r.read) + '</p>' : '') + (r.meter ? meterHTML(r.meter) : '') + '</div>' +
+      '<div class="calc-work"><h5>Working</h5><ol class="calc-steps">' + steps + '</ol>' + (r.note ? '<p class="calc-note">' + esc(r.note) + '</p>' : '') + (r.svg || '') + examHTML(c, r) + '</div>';
+  }
+  // Remove every error marker: field messages, aria-invalid and the banner above the result.
+  function clearErrs(box) {
+    box.querySelectorAll('.fld-e').forEach(e => { e.hidden = true; e.textContent = ''; });
+    box.querySelectorAll('[data-k]').forEach(i => i.removeAttribute('aria-invalid'));
+    const b = box.querySelector('.calc-err'); if (b) b.remove();
   }
   function run(box) {
-    const c = CALCS[box.getAttribute('data-calc')], v = {};
+    const id = box.getAttribute('data-calc'), c = CALCS[id], v = {};
     box.querySelectorAll('[data-k]').forEach(i => { v[i.getAttribute('data-k')] = i.value; });
     const out = box.querySelector('.calc-out'); let r;
-    try { r = c.calc(v); } catch (e) { r = bad('Those numbers could not be worked out.'); }
-    if (r.error) { out.innerHTML = '<p class="calc-err">' + esc(r.error) + '</p>'; if (window.applyLang) applyLang(out); return; }
-    let warn = '';
-    if (c.checks) { const broken = [...box.querySelectorAll('[data-chk]')].filter(x => !x.checked).map(x => c.checks[+x.getAttribute('data-chk')]); if (broken.length) warn = '<p class="calc-err">Warning: ' + esc(broken.length) + ' assumption' + (broken.length > 1 ? 's are' : ' is') + ' broken, so treat this estimate with caution.</p>'; }
-    out.innerHTML = '<table class="calc-tbl"><thead><tr><th>Step</th><th>Working</th><th>Result</th></tr></thead><tbody>' + r.steps.map(s => '<tr><td>' + esc(s[0]) + '</td><td>' + esc(s[1]) + '</td><td>' + esc(s[2]) + '</td></tr>').join('') + '</tbody></table><p class="calc-ans">' + esc(r.answer) + '</p>' + (r.note ? '<p class="calc-note">' + esc(r.note) + '</p>' : '') + warn + (r.svg || '');
-    if (window.applyLang) applyLang(out);
+    if ([...box.querySelectorAll('[data-k]')].some(i => !i.value.trim() && i.getAttribute('data-k') !== 'tp')) {
+      clearErrs(box);
+      out.classList.remove('is-stale'); out.innerHTML = '<p class="calc-empty">Fill in every box to see the working.</p>';
+      if (window.applyLang) applyLang(out); return;
+    }
+    try { r = c.calc(v); } catch (e) { r = bad('Those numbers could not be worked out. Check each box.'); }
+    clearErrs(box);
+    if (r.error) {
+      const inp = r.field && box.querySelector('[data-k="' + r.field + '"]');
+      if (inp) { inp.setAttribute('aria-invalid', 'true'); const e = box.querySelector('#' + inp.id + '-e'); if (e) { e.textContent = r.error; e.hidden = false; } }
+      const hasResult = !!out.firstChild && !out.querySelector('.calc-empty');
+      if (hasResult) {
+        out.classList.add('is-stale');
+        if (!inp) { const bn = document.createElement('div'); bn.className = 'ui-banner is-error calc-err'; bn.setAttribute('role', 'alert'); bn.textContent = r.error; out.before(bn); }
+      } else {
+        out.classList.remove('is-stale');
+        out.innerHTML = '<p class="calc-empty" role="alert">' + esc(inp ? 'Fix the highlighted box to see the working.' : r.error) + '</p>';
+      }
+      if (window.applyLang) applyLang(box);
+      return;
+    }
+    out.classList.remove('is-stale');
+    const warn = box.querySelector('.calc-warn');
+    if (c.checks && warn) {
+      const broken = [...box.querySelectorAll('[data-chk]')].filter(x => !x.checked).map(x => c.checks[+x.getAttribute('data-chk')]);
+      warn.hidden = !broken.length;
+      warn.innerHTML = broken.length ? '<b>This estimate is unreliable.</b> Broken assumption' + (broken.length > 1 ? 's' : '') + ': ' + broken.map(b => esc(b.charAt(0).toLowerCase() + b.slice(1))).join('; ') + '.' : '';
+    }
+    out.innerHTML = resultHTML(c, r);
+    if (window.applyLang) applyLang(box);
   }
-  document.addEventListener('input', e => { const box = e.target.closest && e.target.closest('.calc'); if (box) run(box); });
-  document.addEventListener('change', e => { const box = e.target.closest && e.target.closest('.calc'); if (box) run(box); });
+  const timers = new WeakMap();
+  const later = box => { clearTimeout(timers.get(box)); timers.set(box, setTimeout(() => run(box), 160)); };
+  document.addEventListener('input', e => { const box = e.target.closest && e.target.closest('.calc[data-calc]'); if (box) later(box); });
+  document.addEventListener('change', e => { const box = e.target.closest && e.target.closest('.calc[data-calc]'); if (box) run(box); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-calc-act]'); if (!b) return;
+    const box = b.closest('.calc[data-calc]'); if (!box) return;
+    const act = b.getAttribute('data-calc-act');
+    box.querySelectorAll('[data-k]').forEach(i => { i.value = act === 'example' ? i.getAttribute('data-def') : ''; });
+    box.querySelectorAll('[data-chk]').forEach(x => { x.checked = true; });
+    if (act === 'reset') { clearErrs(box); const out = box.querySelector('.calc-out'); out.innerHTML = '<p class="calc-empty">Fill in the boxes to see the working.</p>'; out.classList.remove('is-stale'); const w = box.querySelector('.calc-warn'); if (w) w.hidden = true; const first = box.querySelector('[data-k]'); if (first) first.focus(); return; }
+    run(box);
+  });
 
   window.CALCS = CALCS;
   // Topic pages get their calculators after the Summary; formula sheets get every calculator for that subject.
   window.addTopicCalcs = function (id) {
-    const main = document.getElementById('main'); if (!main || main.querySelector('.calc')) return;
+    const main = document.getElementById('main'); if (!main || main.querySelector('.calc[data-calc]')) return;
     const sheet = { formulas: 'econ', bizformulas: 'biz', essformulas: 'ess' }[id];
     const ids = Object.keys(CALCS).filter(k => sheet ? CALCS[k].subj === sheet : CALCS[k].topics.includes(id));
     if (!ids.length) return;
-    const html = '<section class="calc-sec"><h3>' + (sheet ? 'Calculators' : (ids.length > 1 ? 'Calculators' : 'Calculator')) + '</h3><p class="calc-intro">Change any number and the working updates straight away.</p>' + ids.map(calcHTML).join('') + '</section>';
+    const html = '<section class="calc-sec"><div class="calc-sec-hd"><h3>' + (ids.length > 1 ? 'Calculators' : 'Calculator') + '</h3><p class="calc-intro">Change any number and the working updates as you type.</p></div><div class="calc-list">' + ids.map(calcHTML).join('') + '</div></section>';
     const art = main.querySelector('article.art') || main.querySelector('.card') || main;
     const secs = [...art.querySelectorAll(':scope > section')];
     const sum = secs.find(s => /^summary/i.test(((s.querySelector('h2,h3') || {}).textContent || '').trim()));
-    if (sum) sum.insertAdjacentHTML('afterend', html); else art.insertAdjacentHTML('beforeend', html);
-    main.querySelectorAll('.calc').forEach(run);
+    // Topic pages are built from full-width bands: give the calculators their own band and container.
+    const placed = art.classList.contains('rv-topic') ? '<section class="rv-band calc-band"><div class="rv-wrap">' + html + '</div></section>' : html;
+    if (sum) sum.insertAdjacentHTML('afterend', placed); else art.insertAdjacentHTML('beforeend', placed);
+    main.querySelectorAll('.calc[data-calc]').forEach(run);
   };
 })();
