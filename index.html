@@ -278,6 +278,13 @@ section ul,section ol{margin:0 0 var(--sp-3);padding-left:24px;display:grid;gap:
 .basic-list{margin:0;padding-left:18px;display:grid;gap:var(--sp-2)}
 .basic-list li{margin:0;font:400 15.5px/1.55 var(--sans);color:var(--ink);max-width:var(--measure)}
 .basic-list b{color:var(--ink);font-weight:600}
+.vidlist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.vidlist li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:var(--sp-3) 0;border-bottom:1px solid var(--rule-faint)}
+.vidlist a{font:500 var(--fs-ui)/1.4 var(--sans);color:var(--link);text-underline-offset:3px}
+.vidlist .vch{font:var(--fs-meta) var(--sans);color:var(--ink-3)}
+.vidlist .vnote{font:var(--fs-ui)/1.45 var(--sans);color:var(--ink-2)}
+.basic-model{font:400 17px/1.6 var(--serif);color:var(--ink);margin:0;max-width:var(--measure)}
+.basic-sec h4{margin:var(--sp-6) 0 var(--sp-2);font:600 var(--fs-h3)/1.3 var(--sans)}
 
 /* Glossary terms in prose: quiet until hovered or focused */
 .gl-t{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dotted var(--control-border);padding:0;margin:0;cursor:help;line-height:inherit;text-align:inherit}
@@ -415,13 +422,19 @@ button.pill:disabled{color:var(--ink-3);cursor:default}
 .art{max-width:960px}
 .art>*{max-width:76ch}
 .art>[data-stage="1"]{max-width:none}
-.stages{position:sticky;top:var(--bar-h);z-index:calc(var(--z-sticky) - 1);display:flex;gap:var(--sp-6);margin:var(--sp-5) 0 var(--sp-6);background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.stages{position:sticky;top:var(--bar-h);z-index:calc(var(--z-sticky) - 1);display:flex;gap:var(--sp-4);margin:var(--sp-5) 0 var(--sp-6);background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
 .stages::-webkit-scrollbar{display:none}
-.stages button{display:flex;align-items:baseline;gap:var(--sp-2);flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:var(--sp-3) 0;font:500 var(--fs-ui) var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color var(--t-press) var(--ease-out),border-color var(--t-press) var(--ease-out)}
+.stages button{display:flex;align-items:baseline;gap:var(--sp-2);flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:var(--sp-3) var(--sp-2);font:500 var(--fs-ui) var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:color var(--t-press) var(--ease-out),border-color var(--t-press) var(--ease-out)}
 .stages .sn{font:500 12.5px var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
 .stages button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--green)}
 .stages button.on .sn{color:var(--link)}
-.stages button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.stages button:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:var(--r-control)}
+.chead .byline,.acts [data-rd="collapse"],.acts [data-rd="expand"]{display:none}
+.acts .reset,.acts a{color:var(--ink-2);text-decoration:none;margin:0}
+@media (hover:hover) and (pointer:fine){.acts .reset:hover,.acts a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+.toolrow li,.ulist li,.vidlist li{max-width:none}
+.toolrow a{text-decoration:none}
+@media (hover:hover) and (pointer:fine){.toolrow a:hover{text-decoration:underline;text-underline-offset:3px}}
 @media (hover:hover) and (pointer:fine){.stages button:hover{color:var(--ink)}}
 .art[data-stage-now="0"]>[data-stage]:not([data-stage="0"]),
 .art[data-stage-now="1"]>[data-stage]:not([data-stage="1"]),
@@ -520,6 +533,8 @@ ul.att li span{color:var(--ink-3);font:var(--fs-meta) var(--sans);text-align:rig
 :root[data-theme="dark"] .nfig-item img,:root[data-theme="dark"] .nphoto img{filter:brightness(.93) contrast(1.02)}
 /* One primary and one secondary action per desk; any further actions read as plain links */
 .band .pill:nth-child(n+3){border-color:transparent;background:none;padding:0 var(--sp-2);color:var(--link);text-decoration:underline;text-underline-offset:3px}
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .dlb{position:fixed;inset:0;background:var(--scrim-strong);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
 .dlb-in{position:relative;max-width:min(1160px,96vw);max-height:92dvh;display:flex;flex-direction:column;align-items:center}
 .dlb-in img{max-width:100%;max-height:82dvh;border-radius:var(--r-surface);display:block;background:var(--surface-elevated)}
@@ -1274,12 +1289,14 @@ html.fd-open{overflow:hidden}
 <script src="./assets/data/basic-econ.js?v=ee44938e"></script>
 <script src="./assets/data/basic-biz.js?v=cc9296a6"></script>
 <script src="./assets/data/basic-ess.js?v=d358cb0a"></script>
+<script src="./assets/data/stage1.js?v=1263df70"></script>
 <script src="./assets/data/calc.js?v=3748a9c4"></script>
 <script src="./assets/data/study.js?v=b983e7ca"></script>
 <script src="./assets/data/progress.js?v=ba3aa918"></script>
 <script src="./assets/data/palette.js?v=34e84151"></script>
 <script src="./assets/data/studio-plus.js?v=bdf4de65"></script>
 <script src="./assets/data/examples.js?v=479a2203"></script>
+<script src="./assets/data/videos.js?v=457f733f"></script>
 <script src="./assets/data/reading.js?v=7044e3c9"></script>
 <script src="./assets/data/offline.js?v=0dd5c696"></script>
 <script>
@@ -3100,7 +3117,11 @@ let essUnd=nullProto({});try{essUnd=nullProto(JSON.parse(localStorage.getItem('e
 const saveEssUnd=()=>{try{localStorage.setItem('ess-und',JSON.stringify(essUnd))}catch(e){}};
 function undStats(tid){const u=window.ESS_UND||{};const keys=(tid&&tid!=='all')?[tid]:ESS_UND_KEYS;let total=0,c=0,h=0,g=0;keys.forEach(k=>{const d=u[k];if(!d)return;d.items.forEach(([code])=>{total++;const st=essUnd[code]||{};if(st.c)c++;if(st.h)h++;if(st.g)g++})});return {total,c,h,g}}
 // Plain-English box at the very top of every topic (data in src/data/basic-*.js, copied to assets/data by the build).
-function basicHTML(tid){const src=window.TOPIC_BASIC||window.ESS_BASIC,b=src&&Object.prototype.hasOwnProperty.call(src,tid)?src[tid]:null;if(!b||!b.tldr||!Array.isArray(b.pts))return '';return '<section class="basic-sec"><h3>In plain English</h3><div class="basic-box"><p class="basic-tldr">'+escH(b.tldr)+'</p><ul class="basic-list">'+b.pts.map(p=>'<li><b>'+escH(p[0])+':</b> '+escH(p[1])+'</li>').join('')+'</ul></div></section>'}
+function basicHTML(tid){const src=window.TOPIC_BASIC||window.ESS_BASIC,b=src&&Object.prototype.hasOwnProperty.call(src,tid)?src[tid]:null;if(!b||!b.tldr||!Array.isArray(b.pts))return '';const li=a=>'<li><b>'+escH(a[0])+':</b> '+escH(a[1])+'</li>';
+ return '<section class="basic-sec"><h3>The 30-second picture</h3><div class="basic-box"><p class="basic-tldr">'+escH(b.tldr)+'</p></div>'
+ +(b.model?'<h4>A real-life way to picture it</h4><p class="basic-model">'+escH(b.model)+'</p>':'')
+ +'<h4>Core ideas in plain words</h4><ul class="basic-list">'+b.pts.map(li).join('')+'</ul>'
+ +(Array.isArray(b.seven)&&b.seven.length?'<h4>Why examiners test this: the path to a 7</h4><ul class="basic-list">'+b.seven.map(s=>'<li>'+escH(s)+'</li>').join('')+'</ul>':'')+'</section>'}
 function undTableHTML(tid,opts){const d=window.ESS_UND&&window.ESS_UND[tid];if(!d)return '';const o=opts||{},flt=o.filter||'all';const rows=d.items.filter(([code])=>{const done=!!(essUnd[code]&&essUnd[code].g);if(flt==='todo')return !done;if(flt==='done')return done;return true});const st=undStats(tid),pct=st.total?Math.round(st.g/st.total*100):0;const gq=(!o.hideGq&&d.gq&&d.gq.length)?'<ul class="und-gq">'+d.gq.map(q=>'<li>'+escH(q)+'</li>').join('')+'</ul>':'';const body=rows.length?'<div class="tw"><table class="und-tbl"><tr><th>Code</th><th>Understanding (SL)</th><th class="und-c">Class</th><th class="und-c">Home</th><th class="und-c">Got it</th></tr>'+rows.map(([code,txt])=>{const s=essUnd[code]||{};const chk=(k,lbl)=>'<td class="und-c"><input type="checkbox" class="und-chk" data-und="'+escH(code)+'" data-uk="'+k+'" data-utid="'+tid+'" aria-label="'+escH(code+' '+lbl)+'" '+(s[k]?'checked':'')+'></td>';return '<tr data-und-row="'+escH(code)+'" class="'+(s.g?'und-done':'')+'"><td class="und-code">'+escH(code)+'</td><td>'+escH(txt)+'</td>'+chk('c','Class')+chk('h','Home')+chk('g','Got it')+'</tr>'}).join('')+'</table></div>':'<p class="obj">Nothing matches this filter in '+escH(d.title)+'.</p>';const bar='<div class="und-hd"><span class="und-stat" data-und-stat="'+tid+'">'+st.g+' / '+st.total+' Got it · '+st.c+' Class · '+st.h+' Home</span><div class="und-bar"><div class="und-fill" data-und-fill="'+tid+'" style="width:'+pct+'%"></div></div></div>';if(o.noSec)return '<section id="und-sec-'+tid+'"><h3><a href="#'+tid+'" style="color:inherit;text-decoration:none">'+escH(d.title)+'</a></h3>'+bar+gq+body+'</section>';return '<section id="und-sec-'+tid+'"><h3>Understandings checklist (SL)</h3>'+bar+gq+body+'</section>'}
 function refreshUndUI(tid){const upd=(key)=>{const s=undStats(key);const el=document.querySelector('[data-und-stat="'+key+'"]');if(el)el.textContent=s.g+' / '+s.total+' Got it · '+s.c+' Class · '+s.h+' Home';const f=document.querySelector('[data-und-fill="'+key+'"]');if(f)f.style.width=(s.total?Math.round(s.g/s.total*100):0)+'%'};upd(tid);upd('all');const ch=document.querySelector('[data-und-chip="'+tid+'"]');if(ch){const s=undStats(tid);ch.textContent=(NUM[tid]||tid)+' ('+s.g+'/'+s.total+')'}}
 function essChecklistPageHTML(){const flt=window._undFilter||'all';const all=undStats(null),pct=all.total?Math.round(all.g/all.total*100):0;const chips=ESS_UND_KEYS.map(k=>{const s=undStats(k);return '<button type="button" data-undjump="'+k+'" data-und-chip="'+k+'">'+escH((NUM[k]||k)+' ('+s.g+'/'+s.total+')')+'</button>'}).join('');const flts=[['all','All ('+all.total+')'],['todo','Need to cover'],['done','Got it']].map(f=>'<button type="button" class="chip'+(flt===f[0]?' on':'')+'" data-undf="'+f[0]+'">'+f[1]+'</button>').join('');const secs=ESS_UND_KEYS.map(k=>undTableHTML(k,{filter:flt,noSec:true,hideGq:true})).join('');return '<div class="card notes">'+essCrumb+'<h1>SL understandings checklist</h1><p class="what">Every SL understanding across Topics 1.1 to 2.5 (120 points total; all HL-only items excluded). Check off Class, Home, and Got it just like your class documents - saved on this device.</p><div class="und-topcard"><div class="und-hd"><span class="und-stat" data-und-stat="all">'+all.g+' / '+all.total+' Got it · '+all.c+' Class · '+all.h+' Home</span><div class="und-bar"><div class="und-fill" data-und-fill="all" style="width:'+pct+'%"></div></div></div><div class="und-chips">'+chips+'</div></div><div class="und-fltrow"><div class="chips">'+flts+'</div><button type="button" class="reset" id="und-rst" style="margin:0">Reset checkboxes</button></div>'+secs+'</div>'}
@@ -3437,12 +3458,21 @@ function setStage(art,n,scroll){
   if(foot){foot.hidden=n>=STAGES.length-1;const nb=foot.querySelector('[data-stage-next]');if(nb&&n<STAGES.length-1){nb.setAttribute('data-stage-next',String(n+1));nb.firstChild.textContent='Next: '+STAGE_NEXT[n]}}
   if(scroll){const hd=art.querySelector(':scope > header'),barH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h'))||0;
     const y=hd.getBoundingClientRect().bottom+window.scrollY-barH;if(window.scrollY>y)window.scrollTo(0,y)}}
-function focusStage(art){const b=art.querySelector('.stages .on');if(b)b.focus({preventScroll:true})}
+function focusStage(){const m=document.getElementById('main');if(m)m.focus({preventScroll:true})}
+/* Watch and reinforce: links only (no embedded players). Each link was checked live through YouTube's oEmbed endpoint when it was added. */
+function videosSection(id){
+  const v=window.TOPIC_VIDEOS&&Object.prototype.hasOwnProperty.call(window.TOPIC_VIDEOS,id)?window.TOPIC_VIDEOS[id]:[];
+  const ok=v.filter(x=>x&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(x.url));if(!ok.length)return null;
+  const s=document.createElement('section');s.className='vid-sec';
+  s.innerHTML='<h3>Watch and reinforce</h3><ul class="vidlist">'+ok.map(x=>'<li><a href="'+escH(x.url)+'" target="_blank" rel="noopener noreferrer">'+escH(x.title)+'<span class="sr-only"> (opens YouTube in a new tab)</span></a><span class="vch" data-nolang="1">'+escH(x.channel)+'</span><span class="vnote">'+escH(x.note)+'</span></li>').join('')+'</ul>';
+  return s}
 function buildWorkbench(id,t){
   const art=document.querySelector('#main article.art');if(!art||!t||art.querySelector('.stages'))return;
   const head=art.querySelector(':scope > header');if(!head)return;
   const used=[0,0,0,0];
   [...art.children].forEach(el=>{if(el===head||el.matches('.pager,.stages,.stage-foot'))return;const n=stageOf(el);el.setAttribute('data-stage',String(n));used[n]++});
+  const vs=videosSection(id);
+  if(vs){vs.setAttribute('data-stage','2');used[2]++;const anchor=art.querySelector(':scope > .sdeck-sec')||art.querySelector(':scope > .resources')||art.querySelector(':scope > .pager');anchor?anchor.insertAdjacentElement('beforebegin',vs):art.appendChild(vs)}
   const recall=document.createElement('section');recall.className='sq-sec';recall.setAttribute('data-stage','3');
   recall.innerHTML='<h3>Active recall</h3><div id="sidequiz" class="sq" hidden></div>';
   const pager=art.querySelector(':scope > .pager');pager?pager.insertAdjacentElement('beforebegin',recall):art.appendChild(recall);used[3]++;
