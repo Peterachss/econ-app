@@ -1259,7 +1259,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
    ],
    [
     "Sampling",
-    "Quadrats and belt transects sample stationary organisms. For mobile animals use capture, mark, recapture: Lincoln Index N = (n1 x n2) / m2."
+    "Quadrats and belt transects sample stationary organisms. For mobile animals use capture, mark, recapture: Lincoln Index N = (n₁ × n₂) ÷ m₂."
    ],
    [
     "Simpson's index",

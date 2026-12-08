@@ -5,13 +5,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=xiNX6YXBj_4",
    "title": "1.1 WHAT IS BUSINESS? / IB BUSINESS MANAGEMENT / nature of business, economic sectors, startups",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 1.1 What is a business?, as presented by lewwinski."
+   "note": "Covers 1.1: What is a business."
   },
   {
    "url": "https://www.youtube.com/watch?v=URr9xb5RkUg",
    "title": "Unit 1.1: Introduction to Business Management - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 1.1 What is a business?, as presented by Diplomaly."
+   "note": "Covers 1.1: What is a business."
   }
  ],
  "b12": [
@@ -19,7 +19,7 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=mMgrpA7O9JM",
    "title": "Unit 1.2: Types of Business Entities - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 1.2 Types of business entities, as presented by Diplomaly."
+   "note": "Covers 1.2: Types of business entities."
   }
  ],
  "b13": [
@@ -27,13 +27,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=2LdFqIf-l0E",
    "title": "1.3 BUSINESS OBJECTIVES / IB BUSINESS MANAGEMENT / vision, mission, objective, goal, strategy, CSR",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 1.3 Business objectives, as presented by lewwinski."
+   "note": "Covers 1.3: Business objectives."
   },
   {
    "url": "https://www.youtube.com/watch?v=MGatvLuSTck",
    "title": "Unit 1.3: Business Objectives - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 1.3 Business objectives, as presented by Diplomaly."
+   "note": "Covers 1.3: Business objectives."
   }
  ],
  "b14": [
@@ -41,13 +41,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=1UmNpf6UvKw",
    "title": "1.4 STAKEHOLDERS / IB BUSINESS MANAGEMENT / internal, external, stakeholder conflict, power-interest",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 1.4 Stakeholders, as presented by lewwinski."
+   "note": "Covers 1.4: Stakeholders."
   },
   {
    "url": "https://www.youtube.com/watch?v=qENrtAsh5VE",
    "title": "Unit 1.4: Stakeholders - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 1.4 Stakeholders, as presented by Diplomaly."
+   "note": "Covers 1.4: Stakeholders."
   }
  ],
  "b15": [
@@ -55,13 +55,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=-j5JnfQz7FI",
    "title": "1.5 GROWTH AND EVOLUTION / IB BUSINESS MANAGEMENT / economies of scale, merger, takeover, franchise",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 1.5 Growth and evolution, as presented by lewwinski."
+   "note": "Covers 1.5: Growth and evolution."
   },
   {
    "url": "https://www.youtube.com/watch?v=dPtY_UmOka8",
    "title": "Unit 1.5: Growth and Evolution - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 1.5 Growth and evolution, as presented by Diplomaly."
+   "note": "Covers 1.5: Growth and evolution."
   }
  ],
  "b16": [
@@ -69,19 +69,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=NLz7BSD4okM",
    "title": "1.6 MULTINATIONAL COMPANIES (MNCs) / IB BUSINESS MANAGEMENT / globalisation, host country, impact",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 1.6 Multinational companies (MNCs), as presented by lewwinski."
+   "note": "Covers 1.6: Multinational companies (MNCs)."
   },
   {
    "url": "https://www.youtube.com/watch?v=HAncEkQXe_4",
    "title": "Unit 1.6: Multinational Companies - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 1.6 Multinational companies (MNCs), as presented by Diplomaly."
+   "note": "Covers 1.6: Multinational companies (MNCs)."
   },
   {
    "url": "https://www.youtube.com/watch?v=anLrH52toNc",
    "title": "1.6 Multinational Companies (MNCs) - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 1.6 Multinational companies (MNCs), as presented by TJ Busman."
+   "note": "Covers 1.6: Multinational companies (MNCs)."
   }
  ],
  "b21": [
@@ -89,13 +89,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=06ri-jmX8KY",
    "title": "2.1 INTRODUCTION TO HR MANAGEMENT / IB BUSINESS MANAGEMENT / human resources, HR planning, change",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.1 Introduction to Human Resource Management, as presented by lewwinski."
+   "note": "Covers 2.1: Introduction to Human Resource Management."
   },
   {
    "url": "https://www.youtube.com/watch?v=0o9zdfJ8OAo",
    "title": "2 1 - Introduction to Human Resource Management - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 2.1 Introduction to Human Resource Management, as presented by TJ Busman."
+   "note": "Covers 2.1: Introduction to Human Resource Management."
   }
  ],
  "b22": [
@@ -103,13 +103,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=wiUKgz4KFwI",
    "title": "2.2 ORGANISATIONAL STRUCTURE / IB BUSINESS MANAGEMENT / organisation chart, external factors, change",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.2 Organization structure, as presented by lewwinski."
+   "note": "Covers 2.2: Organization structure."
   },
   {
    "url": "https://www.youtube.com/watch?v=vB64KdLdgLw",
    "title": "Unit 2.2: Organisational Structures - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 2.2 Organization structure, as presented by Diplomaly."
+   "note": "Covers 2.2: Organization structure."
   }
  ],
  "b23": [
@@ -117,13 +117,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=WZfljTpIQ1A",
    "title": "2.3 LEADERSHIP AND MANAGEMENT / IB BUSINESS MANAGEMENT / autocratic, democratic, laissez-faire",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.3 Leadership and management, as presented by lewwinski."
+   "note": "Covers 2.3: Leadership and management."
   },
   {
    "url": "https://www.youtube.com/watch?v=w65C4_FRKbU",
    "title": "Unit 2.3: Leadership and Management - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 2.3 Leadership and management, as presented by Diplomaly."
+   "note": "Covers 2.3: Leadership and management."
   }
  ],
  "b24": [
@@ -131,13 +131,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=iRSxZfor_U8",
    "title": "2.4 MOTIVATION AND DEMOTIVATION / IB BUSINESS MANAGEMENT / motivation theories, Taylor, Maslow",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.4 Motivation and Demotivation, as presented by lewwinski."
+   "note": "Covers 2.4: Motivation and Demotivation."
   },
   {
    "url": "https://www.youtube.com/watch?v=YyJb3nm-qR8",
    "title": "Unit 2.4: Motivation and Demotivation  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 2.4 Motivation and Demotivation, as presented by Diplomaly."
+   "note": "Covers 2.4: Motivation and Demotivation."
   }
  ],
  "b25": [
@@ -145,13 +145,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=he-CVZtORWI",
    "title": "2.5 ORGANISATIONAL CULTURE / IB BUSINESS MANAGEMENT / gods of management, clash, power, role, task",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.5 Organizational culture (HL), as presented by lewwinski."
+   "note": "Covers 2.5: Organizational culture (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=r9JsNa-HfL8",
    "title": "Unit 2.5: Organisational (Corporate) Culture (HL) - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 2.5 Organizational culture (HL), as presented by Diplomaly."
+   "note": "Covers 2.5: Organizational culture (HL)."
   }
  ],
  "b26": [
@@ -159,19 +159,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=0GDbUNXmSJE",
    "title": "2.6 COMMUNICATION / IB BUSINESS MANAGEMENT / formal, informal, barriers, feedback, grapevine",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.6 Communication, as presented by lewwinski."
+   "note": "Covers 2.6: Communication."
   },
   {
    "url": "https://www.youtube.com/watch?v=1u0isq3ab7A",
    "title": "2.6 - Communication - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 2.6 Communication, as presented by TJ Busman."
+   "note": "Covers 2.6: Communication."
   },
   {
    "url": "https://www.youtube.com/watch?v=DdAo3SyDGtw",
    "title": "Unit 2.6: Communication - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 2.6 Communication, as presented by Diplomaly."
+   "note": "Covers 2.6: Communication."
   }
  ],
  "b27": [
@@ -179,13 +179,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Ag4X-rGGBYE",
    "title": "2.7 INDUSTRIAL/EMPLOYEE RELATIONS / IB BUSINESS MANAGEMENT / trade union, strike, work-to-rule",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 2.7 Industrial/employee relations (HL), as presented by lewwinski."
+   "note": "Covers 2.7: Industrial/employee relations (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=CDjqEuDATqQ",
    "title": "Unit 2.7: Employee-Employer (Industrial) Relations (HL) - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 2.7 Industrial/employee relations (HL), as presented by Diplomaly."
+   "note": "Covers 2.7: Industrial/employee relations (HL)."
   }
  ],
  "b31": [
@@ -193,13 +193,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=V9DiL9dxK54",
    "title": "3.1 INTRODUCTION TO FINANCE / IB BUSINESS MANAGEMENT / capital expenditure, revenue expenditure",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.1 Introduction to finance, as presented by lewwinski."
+   "note": "Covers 3.1: Introduction to finance."
   },
   {
    "url": "https://www.youtube.com/watch?v=H3c6MwUVO6Q",
    "title": "3.1 - Introduction to Finance - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 3.1 Introduction to finance, as presented by TJ Busman."
+   "note": "Covers 3.1: Introduction to finance."
   }
  ],
  "b32": [
@@ -207,13 +207,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Q8END8mzSD0",
    "title": "3.2 SOURCES OF FINANCE / IB BUSINESS MANAGEMENT / share capital, loan, retained profit, overdraft",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.2 Sources of finance, as presented by lewwinski."
+   "note": "Covers 3.2: Sources of finance."
   },
   {
    "url": "https://www.youtube.com/watch?v=fUGahnn737w",
    "title": "3.2 - Sources of Finance - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 3.2 Sources of finance, as presented by TJ Busman."
+   "note": "Covers 3.2: Sources of finance."
   }
  ],
  "b33": [
@@ -221,13 +221,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=lGG2S7-Sq7Q",
    "title": "3.3 COSTS AND REVENUES / IB BUSINESS MANAGEMENT / fixed, variable, direct, indirect, overheads",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.3 Costs and revenues, as presented by lewwinski."
+   "note": "Covers 3.3: Costs and revenues."
   },
   {
    "url": "https://www.youtube.com/watch?v=83QDV7Yw-dk",
    "title": "Unit 3.3: Costs and Revenues - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.3 Costs and revenues, as presented by Diplomaly."
+   "note": "Covers 3.3: Costs and revenues."
   }
  ],
  "b34": [
@@ -235,13 +235,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=OZ0EqS63usw",
    "title": "3.4 FINAL ACCOUNTS / IB BUSINESS MANAGEMENT / profit and loss account, balance sheet, depreciation",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.4 Final accounts, as presented by lewwinski."
+   "note": "Covers 3.4: Final accounts."
   },
   {
    "url": "https://www.youtube.com/watch?v=tSbn_bo_STA",
    "title": "Unit 3.4: Final Accounts - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.4 Final accounts, as presented by Diplomaly."
+   "note": "Covers 3.4: Final accounts."
   }
  ],
  "b35": [
@@ -249,13 +249,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=vRWFUz3tSLo",
    "title": "3.5 PROFITABILITY AND LIQUIDITY RATIO ANALYSIS / IB BUSINESS MANAGEMENT / profit margin, liquidity",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.5 Profitability and liquidity ratio analysis, as presented by lewwinski."
+   "note": "Covers 3.5: Profitability and liquidity ratio analysis."
   },
   {
    "url": "https://www.youtube.com/watch?v=spQepv5t2JE",
    "title": "Unit 3.5: Profitability and Liquidity Ratios - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.5 Profitability and liquidity ratio analysis, as presented by Diplomaly."
+   "note": "Covers 3.5: Profitability and liquidity ratio analysis."
   }
  ],
  "b36": [
@@ -263,13 +263,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=uC5Hxh35qFw",
    "title": "3.6 DEBT/EQUITY RATIO ANALYSIS / IB BUSINESS MANAGEMENT / stock turnover, debtor, creditor, gearing",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.6 Efficiency ratio analysis (HL), as presented by lewwinski."
+   "note": "Covers 3.6: Efficiency ratio analysis (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=kXNnKwX7_gM",
    "title": "Unit 3.6: Efficiency Ratios (HL) - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.6 Efficiency ratio analysis (HL), as presented by Diplomaly."
+   "note": "Covers 3.6: Efficiency ratio analysis (HL)."
   }
  ],
  "b37": [
@@ -277,13 +277,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=FHLt9e_-EEI",
    "title": "3.7 CASH FLOW / IB BUSINESS MANAGEMENT / forecast, inflows, outflow, net cash flow, liquidity",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.7 Cash flow, as presented by lewwinski."
+   "note": "Covers 3.7: Cash flow."
   },
   {
    "url": "https://www.youtube.com/watch?v=5vjqzkPXOuc",
    "title": "Unit 3.7: Cash Flow - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.7 Cash flow, as presented by Diplomaly."
+   "note": "Covers 3.7: Cash flow."
   }
  ],
  "b38": [
@@ -291,13 +291,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=69opd4bK_Sg",
    "title": "3.8 INVESTMENT APPRAISAL / IB BUSINESS MANAGEMENT / PBP, ARR, NPV, capital costs, discount factor",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.8 Investment appraisal, as presented by lewwinski."
+   "note": "Covers 3.8: Investment appraisal."
   },
   {
    "url": "https://www.youtube.com/watch?v=Vuik1wNiOK4",
    "title": "Unit 3.8: Investment Appraisal - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.8 Investment appraisal, as presented by Diplomaly."
+   "note": "Covers 3.8: Investment appraisal."
   }
  ],
  "b39": [
@@ -305,19 +305,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=lBxnW88glKI",
    "title": "3.9 BUDGETS / IB BUSINESS MANAGEMENT / cost centre, profit centre, badget holder, variance",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 3.9 Budgets (HL), as presented by lewwinski."
+   "note": "Covers 3.9: Budgets (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=Z9By7Lnn_P0",
    "title": "Unit 3.9: Budgets (HL) - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 3.9 Budgets (HL), as presented by Diplomaly."
+   "note": "Covers 3.9: Budgets (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=UQTikqsbz-c",
    "title": "3.9 - Budgets (HL only) - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 3.9 Budgets (HL), as presented by TJ Busman."
+   "note": "Covers 3.9: Budgets (HL)."
   }
  ],
  "b41": [
@@ -325,13 +325,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=o86LHTtyU_k",
    "title": "4.1 INTRO TO MARKETING / IB BUSINESS MANAGEMENT / market & product orientation, market share, growth",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 4.1 Introduction to marketing, as presented by lewwinski."
+   "note": "Covers 4.1: Introduction to marketing."
   },
   {
    "url": "https://www.youtube.com/watch?v=wgnMRi0N84Y",
    "title": "4.1 - Introduction to Marketing - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 4.1 Introduction to marketing, as presented by TJ Busman."
+   "note": "Covers 4.1: Introduction to marketing."
   }
  ],
  "b42": [
@@ -339,7 +339,7 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=FamuphNIhhU",
    "title": "Unit 4.2: Marketing Planning - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 4.2 Marketing planning, as presented by Diplomaly."
+   "note": "Covers 4.2: Marketing planning."
   }
  ],
  "b43": [
@@ -347,19 +347,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Cizri1dLeWM",
    "title": "4.3 SALES FORECASTING / IB BUSINESS MANAGEMENT / moving average, variation, time series analysis",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 4.3 Sales forecasting (HL), as presented by lewwinski."
+   "note": "Covers 4.3: Sales forecasting (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=kIuQ548gMMk",
    "title": "Unit 4.3: Sales Forecasting (HL) - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 4.3 Sales forecasting (HL), as presented by Diplomaly."
+   "note": "Covers 4.3: Sales forecasting (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=Z9UgkM-WIPc",
    "title": "4.3 - Sales Forecasting - IB Business Management (HL only)",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 4.3 Sales forecasting (HL), as presented by TJ Busman."
+   "note": "Covers 4.3: Sales forecasting (HL)."
   }
  ],
  "b44": [
@@ -367,13 +367,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=75smc2y05QM",
    "title": "4.4 MARKET RESEARCH / IB BUSINESS MANAGEMENT / primary, secondary, survey, interview, focus group",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 4.4 Market research, as presented by lewwinski."
+   "note": "Covers 4.4: Market research."
   },
   {
    "url": "https://www.youtube.com/watch?v=nAAKH27FXFM",
    "title": "4.4 - Market Research - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 4.4 Market research, as presented by TJ Busman."
+   "note": "Covers 4.4: Market research."
   }
  ],
  "b45": [
@@ -381,7 +381,7 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=ohoL4pZPrHw",
    "title": "4.5 MARKETING MIX / IB BUSINESS MANAGEMENT / 7 Ps, product, price, promotion, place, people, process",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 4.5 The seven Ps of the marketing mix, as presented by lewwinski."
+   "note": "Covers 4.5: The seven Ps of the marketing mix."
   }
  ],
  "b46": [
@@ -389,19 +389,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=L84Rb__FLd8",
    "title": "4.6 INTERNATIONAL MARKETING / IB BUSINESS MANAGEMENT / export, protectionism, e-commerce, FDI",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 4.6 International marketing (HL), as presented by lewwinski."
+   "note": "Covers 4.6: International marketing (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=ZstEPUL9Bw4",
    "title": "Unit 4.6: International Marketing (HL) - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 4.6 International marketing (HL), as presented by Diplomaly."
+   "note": "Covers 4.6: International marketing (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=aFuQO3ziEoY",
    "title": "4.6 - International Marketing - IB Business Management (HL only)",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 4.6 International marketing (HL), as presented by TJ Busman."
+   "note": "Covers 4.6: International marketing (HL)."
   }
  ],
  "b51": [
@@ -409,19 +409,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=4DRbFeY2ilU",
    "title": "5.1 INTRODUCTION TO OPERATIONS MANAGEMENT / IB BUSINESS MANAGEMENT / production, sustainability",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.1 Introduction to operations management, as presented by lewwinski."
+   "note": "Covers 5.1: Introduction to operations management."
   },
   {
    "url": "https://www.youtube.com/watch?v=z-LSsQNl10c",
    "title": "Unit 5.1: Operations Management - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.1 Introduction to operations management, as presented by Diplomaly."
+   "note": "Covers 5.1: Introduction to operations management."
   },
   {
    "url": "https://www.youtube.com/watch?v=MxF8RwN8pQ8",
    "title": "5.1 - The Role of Operations Management - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 5.1 Introduction to operations management, as presented by TJ Busman."
+   "note": "Covers 5.1: Introduction to operations management."
   }
  ],
  "b52": [
@@ -429,13 +429,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Zvvg9OFP38s",
    "title": "5.2 OPERATIONS METHODS / IB BUSINESS MANAGEMENT / job, batch, mass, flow, production, customisation",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.2 Operations methods, as presented by lewwinski."
+   "note": "Covers 5.2: Operations methods."
   },
   {
    "url": "https://www.youtube.com/watch?v=J8HdXUxaIlU",
    "title": "Unit 5.2: Operation Methods  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.2 Operations methods, as presented by Diplomaly."
+   "note": "Covers 5.2: Operations methods."
   }
  ],
  "b53": [
@@ -443,13 +443,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=_q-fI2FtB3Q",
    "title": "5.3 LEAN PRODUCTION / IB BUSINESS MANAGEMENT / kaizen, cradle-to-cradle, quality, JIT, TQM",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.3 Lean production and quality management (HL), as presented by lewwinski."
+   "note": "Covers 5.3: Lean production and quality management (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=dmr5ILkUTTs",
    "title": "Unit 5.3: Lean Production and Quality Management  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.3 Lean production and quality management (HL), as presented by Diplomaly."
+   "note": "Covers 5.3: Lean production and quality management (HL)."
   }
  ],
  "b54": [
@@ -457,13 +457,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=V09DVexNvd0",
    "title": "5.4 LOCATION / IB BUSINESS MANAGEMENT / outsourcing, insourcing, offshoring, reshoring",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.4 Location, as presented by lewwinski."
+   "note": "Covers 5.4: Location."
   },
   {
    "url": "https://www.youtube.com/watch?v=uNefhMCih58",
    "title": "Unit 5.4: Location  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.4 Location, as presented by Diplomaly."
+   "note": "Covers 5.4: Location."
   }
  ],
  "b55": [
@@ -471,13 +471,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=kQ58h0GXalA",
    "title": "5.5 BREAK-EVEN ANALYSIS / IB BUSINESS MANAGEMENT / contribution, chart, target profit, safety margin",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.5 Break-even analysis, as presented by lewwinski."
+   "note": "Covers 5.5: Break-even analysis."
   },
   {
    "url": "https://www.youtube.com/watch?v=adVbUFiE-GQ",
    "title": "Unit 5.5: Break-Even Analysis  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.5 Break-even analysis, as presented by Diplomaly."
+   "note": "Covers 5.5: Break-even analysis."
   }
  ],
  "b56": [
@@ -485,13 +485,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Ib940MhEa5o",
    "title": "5.6 PRODUCTION PLANNING / IB BUSINESS MANAGEMENT / supply chain, stock control, CTB, CTM, JIT, JIC",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.6 Production planning (HL), as presented by lewwinski."
+   "note": "Covers 5.6: Production planning (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=MUbMsgq6oYI",
    "title": "Unit 5.6: Production Planning - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.6 Production planning (HL), as presented by Diplomaly."
+   "note": "Covers 5.6: Production planning (HL)."
   }
  ],
  "b57": [
@@ -499,19 +499,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=wXdOcbYa5FQ",
    "title": "5.7 CRISIS MANAGEMENT AND CONTINGENCY PLANNING / IB BUSINESS MANAGEMENT / risk, speed, control",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.7 Crisis management and contingency planning (HL), as presented by lewwinski."
+   "note": "Covers 5.7: Crisis management and contingency planning (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=zqUSGS76Ytw",
    "title": "5.7 - Crisis Management & Contingency Planning - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 5.7 Crisis management and contingency planning (HL), as presented by TJ Busman."
+   "note": "Covers 5.7: Crisis management and contingency planning (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=1vF-BuJcR-s",
    "title": "Unit 5.7: Crisis Management & Contingency Planning - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.7 Crisis management and contingency planning (HL), as presented by Diplomaly."
+   "note": "Covers 5.7: Crisis management and contingency planning (HL)."
   }
  ],
  "b58": [
@@ -519,19 +519,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=4_eYVeCgjFY",
    "title": "5.8 RESEARCH AND DEVELOPMENT / IB BUSINESS MANAGEMENT / R&D, innovation,",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.8 Research and development (HL), as presented by lewwinski."
+   "note": "Covers 5.8: Research and development (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=IcKAsC5OhVw",
    "title": "Unit 5.8: Research & Development  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.8 Research and development (HL), as presented by Diplomaly."
+   "note": "Covers 5.8: Research and development (HL)."
   },
   {
    "url": "https://www.youtube.com/watch?v=drO86_QoVdA",
    "title": "5.8 - Research & Development - IB Business Management (HL only)",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 5.8 Research and development (HL), as presented by TJ Busman."
+   "note": "Covers 5.8: Research and development (HL)."
   }
  ],
  "b59": [
@@ -539,19 +539,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=JazbSwtBv9o",
    "title": "5.9 MANAGEMENT INFORMATION SYSTEMS / IB BUSINESS MANAGEMENT / big data, AI, VR, Digital Taylorism",
    "channel": "lewwinski",
-   "note": "Best for IB Business Management topic 5.9 Management information systems, as presented by lewwinski."
+   "note": "Covers 5.9: Management information systems."
   },
   {
    "url": "https://www.youtube.com/watch?v=bcCpJzdSeGQ",
    "title": "Unit 5.9: Management Information Systems  - IB Business Management",
    "channel": "Diplomaly",
-   "note": "Best for IB Business Management topic 5.9 Management information systems, as presented by Diplomaly."
+   "note": "Covers 5.9: Management information systems."
   },
   {
    "url": "https://www.youtube.com/watch?v=uT8GhKOqLkM",
    "title": "5.9 - Management Information Systems - Part 1 - IB Business Management",
    "channel": "TJ Busman",
-   "note": "Best for IB Business Management topic 5.9 Management information systems, as presented by TJ Busman."
+   "note": "Covers 5.9: Management information systems."
   }
  ],
  "nine": [],
@@ -560,13 +560,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=OkIr3Mfx-o0",
    "title": "Positive and Normative Statements I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a short tutor2u explanation of positive and normative statements."
+   "note": "Walkthrough of positive and normative statements."
   },
   {
    "url": "https://www.youtube.com/watch?v=vVylYZOVRC8",
    "title": "1.2 - Positive and Normative Economics - Economic Methodology - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on positive and normative economics (topic 1.2)."
+   "note": "IB lesson on positive and normative economics."
   }
  ],
  "thought": [
@@ -574,7 +574,7 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=tZvjh1dxz08",
    "title": "Economic Schools of Thought: Crash Course Economics #14",
    "channel": "CrashCourse",
-   "note": "Best for a broad CrashCourse overview of the schools of economic thought."
+   "note": "Overview of the schools of economic thought."
   }
  ],
  "fop": [
@@ -582,13 +582,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Cfuj-dk2mb8",
    "title": "4.1.1.1 - AQA Economics - Economic Resources",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u introduction to economic resources (factors of production)."
+   "note": "Walkthrough of economic resources (factors of production)."
   },
   {
    "url": "https://www.youtube.com/watch?v=LEBDp3oQhoU",
    "title": "Factors of Production Explained: Land, Labour, Capital, Enterprise",
    "channel": "MASEconomics",
-   "note": "Best for a quick run-through of land, labour, capital and enterprise."
+   "note": "Quick summary of land, labour, capital and enterprise."
   }
  ],
  "demand": [
@@ -596,19 +596,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=8Fwtb63FFXs",
    "title": "2.1 - Demand Curves - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on demand curves (topic 2.1)."
+   "note": "IB lesson on demand curves."
   },
   {
    "url": "https://www.youtube.com/watch?v=7eea2t94H7Q",
    "title": "2.1 - Shifts in Demand Curves - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on what shifts demand curves."
+   "note": "IB lesson on what shifts demand curves."
   },
   {
    "url": "https://www.youtube.com/watch?v=pqe5ncQp16Q",
    "title": "2.1 (Micro) Movements along the demand curve vs. shifts of the demand curve",
    "channel": "EZ NOMICS",
-   "note": "Best for sorting out movements along versus shifts of the demand curve."
+   "note": "Distinguishes movements along versus shifts of the demand curve."
   }
  ],
  "supply": [
@@ -616,19 +616,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=JMf8CZ-QEig",
    "title": "2.2 - Supply Curves - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on supply curves (topic 2.2)."
+   "note": "IB lesson on supply curves."
   },
   {
    "url": "https://www.youtube.com/watch?v=LP-7s0PNvdQ",
    "title": "Price Theory: Explaining an upward-sloping supply curve I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of why the supply curve slopes upward."
+   "note": "Walkthrough of why the supply curve slopes upward."
   },
   {
    "url": "https://www.youtube.com/watch?v=ovufk-_ZB4s",
    "title": "Y1/IB 6) Supply and the Supply Curve",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal's introduction to supply and the supply curve."
+   "note": "Introduction to supply and the supply curve."
   }
  ],
  "equilibrium": [
@@ -636,19 +636,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=hwS352Hfv0I",
    "title": "2.3 - Market Equilibrium - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on market equilibrium (topic 2.3)."
+   "note": "IB lesson on market equilibrium."
   },
   {
    "url": "https://www.youtube.com/watch?v=UWxNaVs6mwo",
    "title": "Equilibrium Prices in Markets I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of equilibrium prices in markets."
+   "note": "Walkthrough of equilibrium prices in markets."
   },
   {
    "url": "https://www.youtube.com/watch?v=S7HawtTLfXo",
    "title": "Explaining Market Disequilibrium - A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of market disequilibrium."
+   "note": "Walkthrough of market disequilibrium."
   }
  ],
  "pricemech": [
@@ -656,13 +656,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=QvsyRk1hHM4",
    "title": "Price Mechanism - Shifts in and Movements along Curves I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u look at the price mechanism, shifts and movements along curves."
+   "note": "Walkthrough of the price mechanism, shifts and movements along curves."
   },
   {
    "url": "https://www.youtube.com/watch?v=301JH9QfAZc",
    "title": "The Price Mechanism [IB Economics SL/HL]",
    "channel": "Revision Village",
-   "note": "Best for a Revision Village IB SL/HL lesson on the price mechanism."
+   "note": "Revision Village lesson on the price mechanism."
   }
  ],
  "ppc": [
@@ -670,19 +670,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=4UbKAlMTL7c",
    "title": "Production Possibilities Curve- Macro Topic 1.2 (Micro Topic 1.3)",
    "channel": "Jacob Clifford",
-   "note": "Best for Jacob Clifford's walk-through of the production possibilities curve."
+   "note": "Walkthrough of the production possibilities curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=AEYlrJbasjM",
    "title": "1.1 - The Production Possibility Curve (PPC) - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on the production possibility curve."
+   "note": "IB lesson on the production possibility curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=X1lhiHbN5as",
    "title": "Y1/IB 2) Opportunity Cost and Production Possibility Curves (PPCs)",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on opportunity cost and PPCs."
+   "note": "Diagram walkthrough: opportunity cost and PPCs."
   }
  ],
  "ped": [
@@ -690,19 +690,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=JMtXiYGJDrk",
    "title": "Price Elasticity of Demand I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of price elasticity of demand."
+   "note": "Walkthrough of price elasticity of demand."
   },
   {
    "url": "https://www.youtube.com/watch?v=HHcblIxiAAk",
    "title": "Elasticity of Demand- Micro Topic  2.3",
    "channel": "Jacob Clifford",
-   "note": "Best for Jacob Clifford on elasticity of demand."
+   "note": "Elasticity of demand."
   },
   {
    "url": "https://www.youtube.com/watch?v=1M3RqHFRNEY",
    "title": "2.5 - Price Elasticity of Demand - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on price elasticity of demand (topic 2.5)."
+   "note": "IB lesson on price elasticity of demand."
   }
  ],
  "tr": [
@@ -710,19 +710,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=PY1gl3fPcc8",
    "title": "Explaining Price Elasticity of Demand and Total Revenue - A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of how PED links to total revenue."
+   "note": "Walkthrough of how PED links to total revenue."
   },
   {
    "url": "https://www.youtube.com/watch?v=UlRyUmbAPwg",
    "title": "Micro 2.10 Total Revenue Test and Elasticity Review: Econ Concepts in 60 Seconds",
    "channel": "Jacob Clifford",
-   "note": "Best for a quick Jacob Clifford review of the total revenue test and elasticity."
+   "note": "The total revenue test and elasticity."
   },
   {
    "url": "https://www.youtube.com/watch?v=I8bUkEXUUeU",
    "title": "2.5 - PED & Revenue - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on PED and revenue."
+   "note": "IB lesson on PED and revenue."
   }
  ],
  "yed": [
@@ -730,19 +730,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=A2Yz-Bn9g9A",
    "title": "Income Elasticity of Demand I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of income elasticity of demand."
+   "note": "Walkthrough of income elasticity of demand."
   },
   {
    "url": "https://www.youtube.com/watch?v=3svBRPlbKwc",
    "title": "Income Elasticity of Demand (YED) [ IB Economics SL/HL]",
    "channel": "Revision Village",
-   "note": "Best for a Revision Village IB SL/HL lesson on YED."
+   "note": "Revision Village lesson on YED."
   },
   {
    "url": "https://www.youtube.com/watch?v=Ef8F4C0J_Ds",
    "title": "2.5 (Micro) Income elasticity of demand: YED: Engel Curve: Rising income: Inferior, Normal, Luxury",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style YED covering the Engel curve and inferior, normal and luxury goods."
+   "note": "IB focus: YED covering the Engel curve and inferior, normal and luxury goods."
   }
  ],
  "pes": [
@@ -750,19 +750,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=3kr5eg-AiP0",
    "title": "Price Elasticity of Supply I A Level & IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of elasticity of supply."
+   "note": "Walkthrough of elasticity of supply."
   },
   {
    "url": "https://www.youtube.com/watch?v=EA9WksBwSZM",
    "title": "Y1/IB 12) Price Elasticity of Supply (PES)",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on price elasticity of supply."
+   "note": "Diagram walkthrough: price elasticity of supply."
   },
   {
    "url": "https://www.youtube.com/watch?v=4-EeXBEkU9E",
    "title": "Price Elasticity of Supply (PES) [IB Economics SL/HL]",
    "channel": "Revision Village",
-   "note": "Best for a Revision Village IB SL/HL lesson on PES."
+   "note": "Revision Village lesson on PES."
   }
  ],
  "veblen": [
@@ -770,13 +770,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=51hm4SH0Ej0",
    "title": "Exceptions to the Law of Demand Explained - A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of exceptions to the law of demand."
+   "note": "Walkthrough of exceptions to the law of demand."
   },
   {
    "url": "https://www.youtube.com/watch?v=h9oWS1aILVA",
    "title": "Economics of Speculative Bubbles I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u look at speculative bubbles, the speculation side of demand."
+   "note": "Walkthrough of speculative bubbles, the speculation side of demand."
   }
  ],
  "surplus": [
@@ -784,19 +784,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=IFqknMZhSOY",
    "title": "Consumer and Producer Surplus I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u introduction to consumer and producer surplus."
+   "note": "Walkthrough of consumer and producer surplus."
   },
   {
    "url": "https://www.youtube.com/watch?v=n0LXkA9kato",
    "title": "Consumer and Producer Surplus- Micro Topic 2.6 (Holiday Edition)",
    "channel": "Jacob Clifford",
-   "note": "Best for Jacob Clifford on consumer and producer surplus."
+   "note": "Consumer and producer surplus."
   },
   {
    "url": "https://www.youtube.com/watch?v=xDRVCJMXaQc",
    "title": "Y1/IB 7) Consumer and Producer Surplus",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on consumer and producer surplus."
+   "note": "Diagram walkthrough: consumer and producer surplus."
   }
  ],
  "ceiling": [
@@ -804,19 +804,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=5CNXOgCqalU",
    "title": "Maximum Prices Explained I A Level & IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of maximum prices."
+   "note": "Walkthrough of maximum prices."
   },
   {
    "url": "https://www.youtube.com/watch?v=-wUum0j9TeM",
    "title": "Y1/IB 19) Maximum Price (Price Ceiling) - Market Impact",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on the market impact of a maximum price (price ceiling)."
+   "note": "Diagram walkthrough: the market impact of a maximum price (price ceiling)."
   },
   {
    "url": "https://www.youtube.com/watch?v=5NdfjNAWGwY",
    "title": "2.7 (Micro) Price ceilings (maximum prices): Price controls: Analysis & Evaluation: IB Econ",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style analysis and evaluation of price ceilings."
+   "note": "IB focus: analysis and evaluation of price ceilings."
   }
  ],
  "floor": [
@@ -824,13 +824,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Gp-Q08_EdVA",
    "title": "2.7 - Price Floors/Minimum Prices - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on price floors and minimum prices."
+   "note": "IB lesson on price floors and minimum prices."
   },
   {
    "url": "https://www.youtube.com/watch?v=CnyhMGlJJw4",
    "title": "2.7 (Micro) Price floors (minimum prices): Price controls: Analysis & Evaluation: IB Econ",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style analysis and evaluation of price floors."
+   "note": "IB focus: analysis and evaluation of price floors."
   }
  ],
  "tax": [
@@ -838,19 +838,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=mXf4QPXfJFw",
    "title": "Indirect Taxes - Key Analysis Diagrams I A-Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key analysis diagrams for indirect taxes."
+   "note": "Key diagrams for indirect taxes."
   },
   {
    "url": "https://www.youtube.com/watch?v=h8-4RIb4puk",
    "title": "2.7 - Indirect Taxes - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on indirect taxes (topic 2.7)."
+   "note": "IB lesson on indirect taxes."
   },
   {
    "url": "https://www.youtube.com/watch?v=X2Gkh9KMXhk",
    "title": "Indirect Taxes - Incidence of Indirect Tax | Economics Revision",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u look at the incidence of an indirect tax."
+   "note": "Walkthrough of the incidence of an indirect tax."
   }
  ],
  "advalorem": [
@@ -858,19 +858,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=A0cGYzQ_DTk",
    "title": "Indirect Taxes - Ad Valorem Taxes I A-Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of ad valorem taxes."
+   "note": "Walkthrough of ad valorem taxes."
   },
   {
    "url": "https://www.youtube.com/watch?v=68RA70Lu5t8",
    "title": "Key Diagrams - Specific and Ad Valorem Taxes",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key diagrams for specific and ad valorem taxes."
+   "note": "Key diagrams for specific and ad valorem taxes."
   },
   {
    "url": "https://www.youtube.com/watch?v=Y7PGs760DMU",
    "title": "Indirect Taxes - Unit and Ad Valorem Taxes | Economics Revision",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u revision video on unit and ad valorem taxes."
+   "note": "Walkthrough of unit and ad valorem taxes."
   }
  ],
  "subsidy": [
@@ -878,13 +878,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=5jX3FF7OVI0",
    "title": "2.7 - Subsidies - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on subsidies (topic 2.7)."
+   "note": "IB lesson on subsidies."
   },
   {
    "url": "https://www.youtube.com/watch?v=N9C2xEiUORI",
    "title": "Government Subsidies: Key Analysis Diagrams I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key analysis diagrams for government subsidies."
+   "note": "Key diagrams for government subsidies."
   }
  ],
  "negext": [
@@ -892,19 +892,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=xK9B1CowKlI",
    "title": "Key Diagrams - Negative Production Externalities",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key diagram for negative production externalities."
+   "note": "Key diagrams for negative production externalities."
   },
   {
    "url": "https://www.youtube.com/watch?v=vAJ304scz-w",
    "title": "Negative Externality in Production",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on negative externality in production."
+   "note": "Diagram walkthrough: negative externality in production."
   },
   {
    "url": "https://www.youtube.com/watch?v=cSMc5stMB9k",
    "title": "2.8(Micro)Market failure:Negative externality production:Market electricity coal-fired power station",
    "channel": "EZ NOMICS",
-   "note": "Best for an IB-style negative externality of production example."
+   "note": "An IB-style negative externality of production example."
   }
  ],
  "posext": [
@@ -912,19 +912,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=2PvyIrL9kdU",
    "title": "Positive Externalities from Consumption I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of positive externalities from consumption."
+   "note": "Walkthrough of positive externalities from consumption."
   },
   {
    "url": "https://www.youtube.com/watch?v=bbboV96bvM8",
    "title": "Positive Externality in Consumption (Merit Good)",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on positive externality in consumption (merit good)."
+   "note": "Diagram walkthrough: positive externality in consumption (merit good)."
   },
   {
    "url": "https://www.youtube.com/watch?v=0x9y7DwYRfI",
    "title": "Key Diagrams - Positive Consumption Externalities",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key diagram for positive consumption externalities."
+   "note": "Key diagrams for positive consumption externalities."
   }
  ],
  "goods": [
@@ -932,19 +932,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=KdwrZ7r_1nc",
    "title": "Public Goods Explained for A Level & IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of public goods."
+   "note": "Walkthrough of public goods."
   },
   {
    "url": "https://www.youtube.com/watch?v=axCnhQAsyTQ",
    "title": "IB Economics 2.9: Public Goods, Free Rider Problem & Market Failure",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on public goods and the free rider problem (topic 2.9)."
+   "note": "IB lesson on public goods and the free rider problem."
   },
   {
    "url": "https://www.youtube.com/watch?v=2a_MyrHyupk",
    "title": "IB Economics 2.8.1: Common Pool Resources, Externalities & The Tragedy of the Commons",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on common pool resources and the tragedy of the commons."
+   "note": "IB lesson on common pool resources and the tragedy of the commons."
   }
  ],
  "asym": [
@@ -952,19 +952,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=1T6zQpXtpVY",
    "title": "IB Economics (HL) 2.10: Asymmetric Information, Adverse Selection & Moral Hazard",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB HL lesson on asymmetric information, adverse selection and moral hazard."
+   "note": "IB HL lesson on asymmetric information, adverse selection and moral hazard."
   },
   {
    "url": "https://www.youtube.com/watch?v=t1Y5lDd2diU",
    "title": "IB Economics unit 2.10   HL Asymmetric Information",
    "channel": "IB Economics chris daws",
-   "note": "Best for an IB HL lesson on asymmetric information (topic 2.10)."
+   "note": "IB HL lesson on asymmetric information."
   },
   {
    "url": "https://www.youtube.com/watch?v=vfjuGVT4WgI",
    "title": "Information Failures in Markets I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u overview of information failures in markets."
+   "note": "Walkthrough of information failures in markets."
   }
  ],
  "equity": [
@@ -972,7 +972,7 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=gRSim9Peobk",
    "title": "2.12 (Micro) Market’s inability to achieve equity; 3.4 (Macro), 4.8 (Global) Lorenz Curve, Gini Coef",
    "channel": "EZ NOMICS",
-   "note": "Best for the HL-only topic of the market's inability to achieve equity."
+   "note": "Covers HL topic: of the market's inability to achieve equity."
   }
  ],
  "costs": [
@@ -980,13 +980,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=cbOhJ12MX4A",
    "title": "2.11 (Micro) Firm in the Short Run: Relationship between TC, TVC, TFC & MC, ATC, AVC, AFC",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style short-run costs: TC, TVC, TFC, MC, ATC, AVC and AFC."
+   "note": "IB focus: short-run costs: TC, TVC, TFC, MC, ATC, AVC and AFC."
   },
   {
    "url": "https://www.youtube.com/watch?v=qYKJdooEnwU",
    "title": "Short-Run Cost Curves (Part 2)- Micro Topic 3.2",
    "channel": "Jacob Clifford",
-   "note": "Best for Jacob Clifford on short-run cost curves."
+   "note": "Short-run cost curves."
   }
  ],
  "lrac": [
@@ -994,19 +994,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=gmCjGtSBj08",
    "title": "Key Diagrams - Long Run Average Cost (Economies and Diseconomies of Scale)",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key diagram for long-run average cost and economies of scale."
+   "note": "Key diagrams for long-run average cost and economies of scale."
   },
   {
    "url": "https://www.youtube.com/watch?v=-2A9izt8VpI",
    "title": "Key Economics Diagrams - Long Run Average Cost",
    "channel": "tutor2u",
-   "note": "Best for a short tutor2u look at the long-run average cost diagram."
+   "note": "Walkthrough of the long-run average cost diagram."
   },
   {
    "url": "https://www.youtube.com/watch?v=68-vmWJQqlo",
    "title": "Long-run Average Total Cost and Economies of Scale",
    "channel": "Jason Welker",
-   "note": "Best for Jason Welker on long-run average total cost and economies of scale."
+   "note": "Walkthrough of long-run average total cost and economies of scale."
   }
  ],
  "prod": [
@@ -1014,13 +1014,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=kkPX0a5XtAE",
    "title": "2.2 (Micro) Law of diminishing marginal returns: Firm in short run: TP, MP, & AP curves: IB Econ",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style diminishing marginal returns with TP, MP and AP curves."
+   "note": "IB focus: diminishing marginal returns with TP, MP and AP curves."
   },
   {
    "url": "https://www.youtube.com/watch?v=fGm1EYj0Khg",
    "title": "2.2 (Micro) How to Draw: Law of diminishing marginal returns: Firm in short run: TP, MP, & AP curves",
    "channel": "EZ NOMICS",
-   "note": "Best for a how-to-draw guide to the TP, MP and AP curves."
+   "note": "How to draw the TP, MP and AP curves."
   }
  ],
  "revenue": [
@@ -1028,13 +1028,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=OM32uH8v-C8",
    "title": "Total, Average and Marginal Revenue I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of total, average and marginal revenue."
+   "note": "Walkthrough of total, average and marginal revenue."
   },
   {
    "url": "https://www.youtube.com/watch?v=n8XL-AhEHTA",
    "title": "Average & Marginal Revenue: A Level and IB Economics Mastery",
    "channel": "tutor2u",
-   "note": "Best for tutor2u on average and marginal revenue."
+   "note": "Walkthrough of average and marginal revenue."
   }
  ],
  "perfcomp": [
@@ -1042,19 +1042,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=OLaqDnx5tws",
    "title": "Perfect Competition in the Long Run I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of perfect competition in the long run."
+   "note": "Walkthrough of perfect competition in the long run."
   },
   {
    "url": "https://www.youtube.com/watch?v=miTe668h6VQ",
    "title": "Short run perfect competition; supernormal profit and loss",
    "channel": "tutor2u",
-   "note": "Best for tutor2u on short-run perfect competition, supernormal profit and loss."
+   "note": "Walkthrough of short-run perfect competition, supernormal profit and loss."
   },
   {
    "url": "https://www.youtube.com/watch?v=NBi5VgD9dqg",
    "title": "Y2/IB 15) Perfect Competition",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal's lesson on perfect competition."
+   "note": "Lesson on perfect competition."
   }
  ],
  "imperfect": [
@@ -1062,13 +1062,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=EqC-XYsDKaI",
    "title": "IB Economics (HL) 2.11.1: Market Structures (Perfect and Imperfect Competition, Oligopoly, Monopoly)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB HL overview of market structures (topic 2.11.1)."
+   "note": "An IB HL overview of market structures."
   },
   {
    "url": "https://www.youtube.com/watch?v=EpX-AH_vokE",
    "title": "Understanding Imperfect Competition I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u overview of imperfect competition."
+   "note": "Walkthrough of imperfect competition."
   }
  ],
  "moncomp": [
@@ -1076,19 +1076,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=zqf_gwwjc_k",
    "title": "IB Economics (HL) 2.11.5: Monopolistic Competition (Market Structures and Market Power)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB HL lesson on monopolistic competition (topic 2.11.5)."
+   "note": "IB HL lesson on monopolistic competition."
   },
   {
    "url": "https://www.youtube.com/watch?v=dVfoFlTxLLc",
    "title": "Monopolistic Competition I A-Level & IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of monopolistic competition."
+   "note": "Walkthrough of monopolistic competition."
   },
   {
    "url": "https://www.youtube.com/watch?v=wxTSiYb3_Pk",
    "title": "Monopolistic Competition - Short and Long Run Diagrammatic Analysis  | Economics Revision",
    "channel": "tutor2u",
-   "note": "Best for short-run and long-run monopolistic competition diagrams from tutor2u."
+   "note": "Short-run and long-run monopolistic competition diagrams."
   }
  ],
  "monopoly": [
@@ -1096,13 +1096,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=1UGhXPjEcuU",
    "title": "IB Economics (HL) 2.11.4: Monopoly - Market Structures and Market Power",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB HL lesson on monopoly (topic 2.11.4)."
+   "note": "IB HL lesson on monopoly."
   },
   {
    "url": "https://www.youtube.com/watch?v=mOT2LG0Glag",
    "title": "Monopoly Profit Analysis I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u analysis of monopoly profit."
+   "note": "A tutor2u analysis of monopoly profit."
   }
  ],
  "oligopoly": [
@@ -1110,19 +1110,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=47xsp-70oRk",
    "title": "Key Diagrams - The Kinked Demand Curve (Oligopoly)",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key diagram for the kinked demand curve."
+   "note": "Key diagrams for the kinked demand curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=swzvJPt0TxA",
    "title": "2.11 (Micro) Non collusive oligopoly (duopoly): Kinked-demand curve: Theory of the firm: IB Econ",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style non-collusive oligopoly and the kinked-demand curve."
+   "note": "IB focus: non-collusive oligopoly and the kinked-demand curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=tZYlh7597hs",
    "title": "Y2/IB 23) Oligopoly - Kinked Demand",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on oligopoly and kinked demand."
+   "note": "Diagram walkthrough: oligopoly and kinked demand."
   }
  ],
  "gametheory": [
@@ -1130,19 +1130,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=TjL6glIYw58",
    "title": "Game Theory I A-Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u introduction to game theory."
+   "note": "Walkthrough of game theory."
   },
   {
    "url": "https://www.youtube.com/watch?v=RgHRgslmfN4",
    "title": "IB Economics (HL) 2.11.6: Oligopoly (Game Theory, Collusion & Price Wars)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB HL lesson on oligopoly, game theory, collusion and price wars."
+   "note": "IB HL lesson on oligopoly, game theory, collusion and price wars."
   },
   {
    "url": "https://www.youtube.com/watch?v=k_FRpG0Y3q8",
    "title": "2.11(Micro)Collusive(collective monopoly)vs.Non-Collusive Oligopoly:Game theory payoff matrix: Ex. 1",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style game theory payoff matrices on collusive versus non-collusive oligopoly."
+   "note": "IB focus: game theory payoff matrices on collusive versus non-collusive oligopoly."
   }
  ],
  "adas-k": [
@@ -1150,19 +1150,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=ljXFxbVN3xs",
    "title": "Keynesian Aggregate Supply Curve I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of the Keynesian aggregate supply curve."
+   "note": "Walkthrough of the Keynesian aggregate supply curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=jh82YFYB-Co",
    "title": "3.2 (Macro) Keynesian aggregate supply curve (three sections): Keynesian AS: Alternative view of AS",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style coverage of the three sections of the Keynesian AS curve."
+   "note": "IB focus: coverage of the three sections of the Keynesian AS curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=6y6NS2AHhzg",
    "title": "IB Economics 3.2.4: Keynesian Aggregate Supply (AS) & Inflationary and Deflationary Gaps",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on Keynesian AS and inflationary and deflationary gaps."
+   "note": "IB lesson on Keynesian AS and inflationary and deflationary gaps."
   }
  ],
  "adas-n": [
@@ -1170,19 +1170,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=vN84Y7uRQYA",
    "title": "3.2 - LRAS - The Monetarist/New Classical Model - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on LRAS in the Monetarist/New Classical model."
+   "note": "IB lesson on LRAS in the Monetarist/New Classical model."
   },
   {
    "url": "https://www.youtube.com/watch?v=k85OSDV2jJM",
    "title": "IB Economics 3.2.3: Long-Run Aggregate Supply in the Monetarist / New Classical Model",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on long-run aggregate supply in the Monetarist / New Classical model."
+   "note": "IB lesson on long-run aggregate supply in the Monetarist / New Classical model."
   },
   {
    "url": "https://www.youtube.com/watch?v=pt9SK5lXwNA",
    "title": "IB Economics 3.2.5: New Classical vs Keynesian Model - Long-term Shifts of AS & Policy Implications",
    "channel": "Kevin Means Business",
-   "note": "Best for comparing the New Classical and Keynesian models."
+   "note": "Compares the New Classical and Keynesian models."
   }
  ],
  "multiplier": [
@@ -1190,13 +1190,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=-fQ1Xh0GUe4",
    "title": "The Multiplier Explained - A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of the multiplier."
+   "note": "Walkthrough of the multiplier."
   },
   {
    "url": "https://www.youtube.com/watch?v=dOWX_SFf9KY",
    "title": "The Multiplier Effect Explained I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u look at the multiplier effect."
+   "note": "Walkthrough of the multiplier effect."
   }
  ],
  "cycle": [
@@ -1204,13 +1204,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=0kvSq2FMW4U",
    "title": "IB Economics 3.1.2: The Business Cycle (Fluctuations vs. Growth Trend)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on the business cycle and the growth trend."
+   "note": "IB lesson on the business cycle and the growth trend."
   },
   {
    "url": "https://www.youtube.com/watch?v=ZBdOmZ2lQGU",
    "title": "The Business Cycle",
    "channel": "Mohamed Elashiry - The IB Econ Guru",
-   "note": "Best for a short IB Econ Guru video on the business cycle."
+   "note": "Short lesson on the business cycle."
   }
  ],
  "phillips": [
@@ -1218,13 +1218,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=iJ9wpH_51mo",
    "title": "3.3 (Macro) Short-run Phillips curve & Long-run Phillips curve: Inflationary gap: IB Economics",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style short-run and long-run Phillips curves with an inflationary gap."
+   "note": "IB focus: short-run and long-run Phillips curves with an inflationary gap."
   },
   {
    "url": "https://www.youtube.com/watch?v=QFvneFl35u0",
    "title": "3.3 (Macro) Short-run Phillips curve & Long-run Phillips curve: Deflationary gap: IB Economics",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style short-run and long-run Phillips curves with a deflationary gap."
+   "note": "IB focus: short-run and long-run Phillips curves with a deflationary gap."
   }
  ],
  "lorenz": [
@@ -1232,19 +1232,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=aSdKFJKwPcQ",
    "title": "Lorenz Curve & Gini Coefficient | A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of the Lorenz curve and Gini coefficient."
+   "note": "Walkthrough of the Lorenz curve and Gini coefficient."
   },
   {
    "url": "https://www.youtube.com/watch?v=4ZbrmJV9O5o",
    "title": "Y2/IB 6) Measures of Development - Lorenz Curve and Gini Coefficient (Income Inequality)",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on the Lorenz curve and Gini coefficient."
+   "note": "Diagram walkthrough: the Lorenz curve and Gini coefficient."
   },
   {
    "url": "https://www.youtube.com/watch?v=aE3o1sVxGy0",
    "title": "IB Economics 3.4.1: Inequality (Income, Wealth & The Lorenz Curve)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on inequality and the Lorenz curve."
+   "note": "IB lesson on inequality and the Lorenz curve."
   }
  ],
  "fiscal": [
@@ -1252,13 +1252,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Jo96oMQe-lk",
    "title": "Fiscal Policy: Government Spending I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of fiscal policy and government spending."
+   "note": "Walkthrough of fiscal policy and government spending."
   },
   {
    "url": "https://www.youtube.com/watch?v=dmVaYfXWDiE",
    "title": "Y1/IB 29) Fiscal Policy (Government Spending and Taxation) with Evaluation",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on fiscal policy, spending and taxation, with evaluation."
+   "note": "Diagram walkthrough: fiscal policy, spending and taxation, with evaluation."
   }
  ],
  "monetary": [
@@ -1266,19 +1266,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=968CYSy1T4c",
    "title": "3.5 Intro to Monetary Policy  - Monetary Policy - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus introduction to monetary policy (topic 3.5)."
+   "note": "An IB-syllabus introduction to monetary policy."
   },
   {
    "url": "https://www.youtube.com/watch?v=-MH823Imwso",
    "title": "Y1/IB 31) Monetary Policy (Interest Rates, Money Supply and Exchange Rate)",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on monetary policy tools."
+   "note": "Diagram walkthrough: monetary policy tools."
   },
   {
    "url": "https://www.youtube.com/watch?v=1Z3GS2n1SjM",
    "title": "IB Economics 3.5: Monetary Policy (Tools, Gaps & HL Money Creation)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on monetary policy tools and gaps."
+   "note": "IB lesson on monetary policy tools and gaps."
   }
  ],
  "supplyside": [
@@ -1286,19 +1286,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=ZpTUo6D22vo",
    "title": "IB Economics 3.7: Supply-Side Policies (Market-Based vs Interventionist)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on market-based versus interventionist supply-side policies."
+   "note": "IB lesson on market-based versus interventionist supply-side policies."
   },
   {
    "url": "https://www.youtube.com/watch?v=3JRX8sr04Hw",
    "title": "3.7 (Macro) Supply-side policies: Interventionist supply-side policies: IB Econ",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style interventionist supply-side policies."
+   "note": "IB focus: interventionist supply-side policies."
   },
   {
    "url": "https://www.youtube.com/watch?v=zlh3ck75NIE",
    "title": "3.7 (Macro) Supply-side policies: Market-based supply-side policies: IB Econ",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style market-based supply-side policies."
+   "note": "IB focus: market-based supply-side policies."
   }
  ],
  "tariff": [
@@ -1306,19 +1306,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=ebDdKPg_kqk",
    "title": "4.2 - Tariffs - Trade Protection - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on tariffs as trade protection (topic 4.2)."
+   "note": "IB lesson on tariffs as trade protection."
   },
   {
    "url": "https://www.youtube.com/watch?v=pZ6zXoYSTUI",
    "title": "Import Tariffs - Basic Analysis I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u basic analysis of import tariffs."
+   "note": "A tutor2u basic analysis of import tariffs."
   },
   {
    "url": "https://www.youtube.com/watch?v=Ga9leaYV9OU",
    "title": "Tariff Diagram",
    "channel": "EconplusDal",
-   "note": "Best for EconplusDal on the tariff diagram."
+   "note": "Diagram walkthrough: the tariff diagram."
   }
  ],
  "quota": [
@@ -1326,19 +1326,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=6qRd9Hr10Is",
    "title": "IB Economics 4.2.2: Import Quotas (Diagrams, Stakeholders & Quota Rents)",
    "channel": "Kevin Means Business",
-   "note": "Best for an IB lesson on import quotas, diagrams and quota rents."
+   "note": "IB lesson on import quotas, diagrams and quota rents."
   },
   {
    "url": "https://www.youtube.com/watch?v=v1lyN7BKdGY",
    "title": "4.2 - Quotas - Trade Protection - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on quotas as trade protection."
+   "note": "IB lesson on quotas as trade protection."
   },
   {
    "url": "https://www.youtube.com/watch?v=x1DfzU6y0OQ",
    "title": "Key Diagrams - Import Quotas and Economic Welfare",
    "channel": "tutor2u",
-   "note": "Best for tutor2u's key diagram for import quotas and economic welfare."
+   "note": "Key diagrams for import quotas and economic welfare."
   }
  ],
  "fx": [
@@ -1346,19 +1346,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=2mDzqJgduy0",
    "title": "4.5 - Appreciation and Depreciation of a Currency - IB Economics",
    "channel": "TJ Busman",
-   "note": "Best for an IB-syllabus lesson on appreciation and depreciation of a currency (topic 4.5)."
+   "note": "IB lesson on appreciation and depreciation of a currency."
   },
   {
    "url": "https://www.youtube.com/watch?v=rqeby2maekU",
    "title": "4.5 (Global) Exchange rates: Floating exchange: Appreciation & depreciation of a currency:Scenario 2",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style floating exchange rate diagrams, appreciation and depreciation, scenario 2."
+   "note": "IB focus: floating exchange rate diagrams, appreciation and depreciation, scenario 2."
   },
   {
    "url": "https://www.youtube.com/watch?v=AMiZeC-u5AQ",
    "title": "4.5 (Global) Exchange rates: Floating exchange: Depreciation & appreciation of a currency:Scenario 1",
    "channel": "EZ NOMICS",
-   "note": "Best for IB-style floating exchange rate diagrams, appreciation and depreciation, scenario 1."
+   "note": "IB focus: floating exchange rate diagrams, appreciation and depreciation, scenario 1."
   }
  ],
  "jcurve": [
@@ -1366,19 +1366,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=Cr7SVOsOEw0",
    "title": "Balance of Payments - J Curve and Marshall Lerner I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of the J curve and the Marshall-Lerner condition."
+   "note": "Walkthrough of the J curve and the Marshall-Lerner condition."
   },
   {
    "url": "https://www.youtube.com/watch?v=Hgt_mYfPXTA",
    "title": "Explaining the J Curve I A Level and IB Economics",
    "channel": "tutor2u",
-   "note": "Best for a tutor2u explanation of the J curve."
+   "note": "Walkthrough of the J curve."
   },
   {
    "url": "https://www.youtube.com/watch?v=21vczfZrH3I",
    "title": "4.6 (Global economy) Balance of payments: The Marshall-Lerner condition & the J-curve effect",
    "channel": "EZ NOMICS",
-   "note": "Best for an IB lesson on the Marshall-Lerner condition and the J-curve effect."
+   "note": "IB lesson on the Marshall-Lerner condition and the J-curve effect."
   }
  ],
  "e11": [
@@ -1386,19 +1386,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=LP8ox5XWqAA",
    "title": "Environmental Value Systems",
    "channel": "Science Sauce",
-   "note": "Best for an introduction to environmental value systems, from Science Sauce."
+   "note": "Overview of environmental value systems."
   },
   {
    "url": "https://www.youtube.com/watch?v=vGu7EG6Dx-I",
    "title": "IB ESS: Historical Influences on Environmental Value Systems",
    "channel": "Science Sauce",
-   "note": "Best for how past events shaped environmental value systems, from Science Sauce."
+   "note": "How past events shaped environmental value systems."
   },
   {
    "url": "https://www.youtube.com/watch?v=X9wyLFhPCdI",
    "title": "Ecocentric vs Anthropocentric vs Technocentric: Which Worldview is Best for Earth? - ESS topic 1.1",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for comparing ecocentric, anthropocentric and technocentric worldviews, from IB ESSentials with Mr Kremer."
+   "note": "Compares ecocentric, anthropocentric and technocentric worldviews."
   }
  ],
  "e12": [
@@ -1406,19 +1406,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=2cYncmhKLUc",
    "title": "The Systems Approach Explained",
    "channel": "Science Sauce",
-   "note": "Best for the systems approach in IB ESS, from Science Sauce."
+   "note": "The systems approach in IB ESS."
   },
   {
    "url": "https://www.youtube.com/watch?v=inVZoI1AkC8",
    "title": "Feedback loops: How nature gets its rhythms - Anje-Margriet Neutel",
    "channel": "TED-Ed",
-   "note": "Best for an introduction to feedback loops in nature, from TED-Ed."
+   "note": "Overview of feedback loops in nature."
   },
   {
    "url": "https://www.youtube.com/watch?v=q_pSo2o-s9o",
    "title": "IB ESS Topic 1.2 Exam Revision: part 1 (new syllabus!)",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for IB ESS 1.2 exam revision on the new syllabus, from IB ESSentials with Mr Kremer."
+   "note": "IB ESS 1.2 exam revision on the new syllabus."
   }
  ],
  "e13": [
@@ -1426,19 +1426,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=u8PLCtA2J-w",
    "title": "IB ESS topic 1.3 Sustainability - The Doughnut That Could Save Humanity! (part 3 of 3)",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for the doughnut model in IB ESS 1.3, from IB ESSentials with Mr Kremer."
+   "note": "The doughnut model in IB ESS 1.3."
   },
   {
    "url": "https://www.youtube.com/watch?v=talXb1wiEFY",
    "title": "Kate Raworth Introduction to Doughnut Economics",
    "channel": "Doughnut Economics Action Lab",
-   "note": "Best for an introduction to doughnut economics by Kate Raworth, from the Doughnut Economics Action Lab."
+   "note": "Overview of doughnut economics by Kate Raworth."
   },
   {
    "url": "https://www.youtube.com/watch?v=8dCU6jd-S9Y",
    "title": "Planetary Boundaries",
    "channel": "Stockholm Resilience Centre",
-   "note": "Best for an overview of the planetary boundaries, from the Stockholm Resilience Centre."
+   "note": "Overview of the planetary boundaries."
   }
  ],
  "e21": [
@@ -1446,19 +1446,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=KTwRuqnSm3k",
    "title": "IB ESS Topic 2.1 Exam Revision part 3 - Population Sampling & Ecosystem Stability (2.1.16 to 2.1.25)",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for population sampling and ecosystem stability in IB ESS 2.1, from IB ESSentials with Mr Kremer."
+   "note": "Population sampling and ecosystem stability in IB ESS 2.1."
   },
   {
    "url": "https://www.youtube.com/watch?v=5egJOT1RhcQ",
    "title": "IB ESS topic 2.1 - Nature's Turf Wars: 5 Species Fighting for Space! Fundamental and Realized Niches",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for fundamental and realized niches in IB ESS 2.1, from IB ESSentials with Mr Kremer."
+   "note": "Fundamental and realized niches in IB ESS 2.1."
   },
   {
    "url": "https://www.youtube.com/watch?v=n9vpVoaRf5M",
    "title": "IB ESS Topic 2.1 Exam Revision Part 2 - Population Dynamics (SL 2.1.10 to 2.1.15)",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for population dynamics in IB ESS 2.1, from IB ESSentials with Mr Kremer."
+   "note": "Population dynamics in IB ESS 2.1."
   }
  ],
  "e22": [
@@ -1466,19 +1466,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=4KAi2hT-ONk",
    "title": "IB ESS Topic 2.2 Energy and Biomass - Why Nature Will Never Be 100% Efficient (part 1 of 2)",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for IB ESS 2.2 energy and biomass, part 1, from IB ESSentials with Mr Kremer."
+   "note": "IB ESS 2.2 energy and biomass, part 1."
   },
   {
    "url": "https://www.youtube.com/watch?v=Gt-11jlFsUg",
    "title": "IB ESS Topic 2.2 - Energy Transfer in Ecosystems: How Ecosystems Are Structured (part 2 of 2)",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for IB ESS 2.2 energy transfer in ecosystems, part 2, from IB ESSentials with Mr Kremer."
+   "note": "IB ESS 2.2 energy transfer in ecosystems, part 2."
   },
   {
    "url": "https://www.youtube.com/watch?v=TZk6vcmLcKw",
    "title": "Biomagnification and the Trouble with Toxins",
    "channel": "Amoeba Sisters",
-   "note": "Best for biomagnification and toxins, from Amoeba Sisters."
+   "note": "Biomagnification and toxins."
   }
  ],
  "e23": [
@@ -1486,19 +1486,19 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=A4cPmHGegKI",
    "title": "The carbon cycle - Nathaniel Manning",
    "channel": "TED-Ed",
-   "note": "Best for a short introduction to the carbon cycle, from TED-Ed."
+   "note": "Overview of the carbon cycle."
   },
   {
    "url": "https://www.youtube.com/watch?v=Bn41lXKyVWQ",
    "title": "Biogeochemical Cycles",
    "channel": "Bozeman Science",
-   "note": "Best for an overview of biogeochemical cycles, from Bozeman Science."
+   "note": "Overview of biogeochemical cycles."
   },
   {
    "url": "https://www.youtube.com/watch?v=EIouuion2-g",
    "title": "The Hidden World Beneath Your Feet: Earth's Biogeochemical Cycles - ESS SL topic 2.3",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for IB ESS SL 2.3 biogeochemical cycles, from IB ESSentials with Mr Kremer."
+   "note": "IB ESS SL 2.3 biogeochemical cycles."
   }
  ],
  "e24": [
@@ -1506,13 +1506,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=JF_BgH_c07s",
    "title": "IB ESS Topic 2.4 Climate and Biomes - The Hidden Forces That Control Every Ecosystem on Earth",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for IB ESS 2.4 climate and biomes, from IB ESSentials with Mr Kremer."
+   "note": "IB ESS 2.4 climate and biomes."
   },
   {
    "url": "https://www.youtube.com/watch?v=xqM83_og1Fc",
    "title": "What is global circulation? | Part Two | The three cells",
    "channel": "Met Office - Learn About Weather",
-   "note": "Best for the three cells of global circulation, from the Met Office."
+   "note": "The three cells of global circulation."
   }
  ],
  "e25": [
@@ -1520,13 +1520,13 @@ window.TOPIC_VIDEOS = {
    "url": "https://www.youtube.com/watch?v=67A_yzqa71Y",
    "title": "IB ESS Topic 2.5 Zonation and Succession - From Lava to Life: Nature's Most Amazing Transformation!",
    "channel": "IB ESSentials with Mr Kremer",
-   "note": "Best for IB ESS 2.5 zonation and succession, from IB ESSentials with Mr Kremer."
+   "note": "IB ESS 2.5 zonation and succession."
   },
   {
    "url": "https://www.youtube.com/watch?v=uqEUzgVAF6g",
    "title": "Ecological Succession: Nature's Great Grit",
    "channel": "Amoeba Sisters",
-   "note": "Best for ecological succession, from Amoeba Sisters."
+   "note": "Ecological succession."
   }
  ]
 };

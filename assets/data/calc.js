@@ -252,16 +252,16 @@
     },
     lincoln: {
       title: 'Lincoln Index (capture, mark, recapture)', subj: 'ess', topics: ['e21'],
-      formula: 'N = (M x C) / R',
-      fields: [['m', 'M: animals caught and marked first time', '40'], ['c', 'C: animals caught second time', '50'], ['r', 'R: marked animals in the second catch', '8']],
+      formula: 'N = (n1 × n2) ÷ m2',
+      fields: [['m', 'n1: animals caught and marked first time', '40'], ['c', 'n2: animals caught second time', '50'], ['r', 'm2: marked animals in the second catch', '8']],
       checks: ['No births, deaths or migration between samples', 'Marks do not harm the animal or fall off', 'Marked animals mix back into the population', 'Every animal has the same chance of being caught'],
       calc(v) {
         const m = num(v.m), c = num(v.c), r = num(v.r);
         if ([m, c, r].some(isNaN) || m <= 0 || c <= 0) return bad('Enter numbers above 0.');
-        if (r <= 0) return bad('R must be at least 1, or the population cannot be estimated.');
-        if (r > c || r > m) return bad('R cannot be more than M or C.');
+        if (r <= 0) return bad('m2 must be at least 1, or the population cannot be estimated.');
+        if (r > c || r > m) return bad('m2 cannot be more than n1 or n2.');
         const n = m * c / r;
-        return { steps: [['Population estimate', '(' + f(m) + ' x ' + f(c) + ') / ' + f(r), f(n, 1)]], answer: 'Estimated population about ' + f(Math.round(n), 0), note: 'The estimate is only valid if the assumptions above hold.' };
+        return { steps: [['Population estimate', '(' + f(m) + ' × ' + f(c) + ') ÷ ' + f(r), f(n, 1)]], answer: 'Estimated population about ' + f(Math.round(n), 0), note: 'The estimate is only valid if the assumptions above hold.' };
       }
     },
     simpson: {

@@ -38,14 +38,15 @@
   }
   function formula(s) { const str = String(s); if (/[<>]/.test(str)) return str; return '<span class="mth mth-w" role="math" aria-label="' + esc(str) + '">' + frac(str) + '</span>'; }
 
-  // ---- Expand all / Collapse all, print button ----
+  // ---- Key-term popovers & print helper ----
   function decorate() {
     const art = document.querySelector('#main article.art'); if (!art || art.dataset.rdInit) return;
     art.dataset.rdInit = '1';
-    const secs = Array.from(art.querySelectorAll(':scope > section')).filter(s => s.querySelector(':scope > h3'));
-    secs.forEach((s, i) => { const h = s.querySelector(':scope > h3'); h.classList.add('rd-h'); h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'true'); if (!s.id) s.id = 'rd-s' + i; h.setAttribute('aria-controls', s.id); });
     const acts = art.querySelector('.acts');
-    if (acts) { acts.insertAdjacentHTML('beforeend', '<span class="rd-tools"><button type="button" class="reset" data-rd="collapse">Collapse all</button><button type="button" class="reset" data-rd="expand">Expand all</button><button type="button" class="reset" data-rd="print">Print</button></span>'); lang(acts); }
+    if (acts && !art.classList.contains('rv-topic')) {
+      acts.insertAdjacentHTML('beforeend', '<span class="rd-tools"><button type="button" class="reset" data-rd="print">Print</button></span>');
+      lang(acts);
+    }
     glossary(art);
   }
   function setSection(s, open) { s.classList.toggle('rd-closed', !open); const h = s.querySelector(':scope > h3'); if (h) h.setAttribute('aria-expanded', open); }
