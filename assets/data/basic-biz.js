@@ -84,7 +84,7 @@ window.TOPIC_BASIC = Object.assign(window.TOPIC_BASIC || {}, {
  "b34": {tldr: "Final accounts are the main financial reports that show how a business did and what it owns and owes.", pts: [
   ["Profit and loss account", "Shows revenue, costs and profit over a period of time."],
   ["Balance sheet", "A snapshot of what the business owns (assets) and owes (liabilities) on one day."],
-  ["Depreciation", "The fall in value of an asset over time, for example by the straight-line or reducing balance method."],
+  ["Depreciation", "The fall in value of an asset over time, for example by the straight-line or units of production method."],
   ["Who reads them", "Owners, managers, lenders, workers and the government all use these reports."]]},
  "b35": {tldr: "Ratios turn the final accounts into simple numbers so you can see how profitable and how safe a business is.", pts: [
   ["Gross profit margin", "Gross profit divided by sales revenue, times 100."],
@@ -133,7 +133,7 @@ window.TOPIC_BASIC = Object.assign(window.TOPIC_BASIC || {}, {
   ["Qualitative vs quantitative", "Qualitative data is opinions and reasons; quantitative data is numbers you can measure."]]},
  "b45": {tldr: "The marketing mix is the set of decisions a business makes to sell its product, known as the seven Ps.", pts: [
   ["Product", "What you sell, including its life cycle, branding and packaging."],
-  ["Price", "How much you charge: cost-plus, penetration, skimming, competitive and more."],
+  ["Price", "How much you charge: cost-plus, penetration, loss leader, predatory and premium (HL adds dynamic, competitive and contribution)."],
   ["Promotion", "How you tell people about it: above-the-line ads, below-the-line methods and social media."],
   ["Place", "How it reaches customers: shops, wholesalers, agents or online."],
   ["People, processes, physical evidence", "Extra Ps for services: the staff, the way the service is delivered, and what customers can see and touch."]]},
@@ -179,8 +179,8 @@ window.TOPIC_BASIC = Object.assign(window.TOPIC_BASIC || {}, {
   ["Costs vs benefits", "Planning costs time and money, but it can save the business and its reputation."]]},
  "b58": {tldr: "Research and development is how businesses create new products and better ways of working.", pts: [
   ["Why it matters", "New products keep a firm competitive and can be protected by patents."],
-  ["Types of innovation", "Product, process, positioning and paradigm innovation."],
-  ["Adaptive vs innovative creativity", "Improving what exists, or creating something completely new."],
+  ["Types of innovation", "Incremental (small improvements to what exists) and disruptive (creates a new market or displaces existing ones)."],
+  ["Intellectual property protection", "Copyrights, patents and trademarks protect a firm’s innovations."],
   ["Risk", "R&D is expensive and many ideas fail, but successes can bring large rewards."]]},
  "b59": {tldr: "Management information systems collect and organise data so managers can make better decisions.", pts: [
   ["Data analytics", "Finding patterns in large amounts of data, for example customer buying habits."],

@@ -31,7 +31,7 @@ window.TOPIC_BASIC = Object.assign(window.TOPIC_BASIC || {}, {
   ["GPP and NPP", "Gross primary productivity is all the energy plants capture; net primary productivity is what is left after respiration."],
   ["Biomagnification", "Toxins like mercury build up in higher concentrations further up the food chain."]]},
  "e23": {tldr: "Carbon and nitrogen move around the planet between living things, the air, the oceans and the rocks.", pts: [
-  ["Stores and flows", "Carbon is held in stores (sinks) like forests, oceans and fossil fuels, and moves between them in flows."],
+  ["Stores and flows", "Carbon is held in stores like forests, oceans and fossil fuels, and moves between them in flows."],
   ["Photosynthesis and respiration", "Photosynthesis takes carbon out of the air; respiration and burning put it back."],
   ["Human impact", "Burning fossil fuels and cutting down forests add carbon to the air faster than nature removes it."],
   ["Ocean acidification", "Oceans absorb CO2, which makes them more acidic and harms coral and shellfish."]]},
