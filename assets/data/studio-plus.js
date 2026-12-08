@@ -103,10 +103,11 @@
 
   function init(el) {
     root = el;
-    const br = el.querySelector('.sst-br'), help = br.querySelector('[data-sst="help"]');
-    // Compare stays in the visible action zone; Full screen joins the other rare actions in the More menu.
-    (br.querySelector('.sst-more') || help).insertAdjacentHTML('beforebegin', '<button type="button" data-stp="cmp" aria-pressed="false">Compare</button>');
-    if (document.fullscreenEnabled) help.insertAdjacentHTML('beforebegin', '<button type="button" data-stp="fs" aria-pressed="false">Full screen</button>');
+    const br = el.querySelector('.sst-br'), menu = el.querySelector('.sst-menu');
+    if (menu) {
+      menu.insertAdjacentHTML('afterbegin', '<button type="button" data-stp="cmp" aria-pressed="false">Compare</button>');
+      if (document.fullscreenEnabled) menu.insertAdjacentHTML('beforeend', '<button type="button" data-stp="fs" aria-pressed="false">Full screen</button>');
+    }
     const aside = el.querySelector('.sst-notes');
     aside.insertAdjacentHTML('afterbegin', '<div class="stp-tabs" role="tablist" aria-label="Notes"><button type="button" role="tab" data-stp="tab-slide" aria-selected="true" class="on">Slide notes</button><button type="button" role="tab" data-stp="tab-topic" aria-selected="false" tabindex="-1">Topic notes</button></div>');
     aside.insertAdjacentHTML('beforeend', '<div class="stp-topic" id="stp-topic" role="tabpanel" aria-label="Topic notes" hidden></div>');
