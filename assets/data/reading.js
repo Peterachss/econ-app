@@ -170,7 +170,7 @@
     else if (f.kind === 'photo') {
       const p = window.TOPIC_PHOTOS && window.TOPIC_PHOTOS[t.id] && window.TOPIC_PHOTOS[t.id][0];
       if (!p) return '';
-      body = '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || '') + '">'; cap = esc(p.caption || '');
+      body = '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || '') + '">'; cap = esc(p.caption || '') + (p.credit ? ' Photo: ' + esc(p.credit) + (p.license ? ', ' + esc(p.license) : '') + '.' : '');
     }
     if (!body) return '';
     return '<figure class="pp-fig' + (f.kind === 'svg' ? ' pp-fig-svg' : '') + '">' + body + '<figcaption><b>Figure ' + n + '.</b> ' + cap + '</figcaption></figure>';
