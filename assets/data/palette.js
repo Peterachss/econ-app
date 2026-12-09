@@ -1,12 +1,13 @@
-// Command palette (Ctrl+K, Cmd+K or "/") and the shared search matcher.
-// Searches all three subjects at once: topics, topic notes, reference pages, key terms, every slide and your own
-// slide notes. British and American spellings match each other, small typos are forgiven, and Vietnamese words
-// for common topics are understood. Opening a result uses the normal links, which switch subject by themselves.
+// Command palette (Ctrl+K, Cmd+K or "/") and the shared intelligent cross-subject search engine.
+// Searches topics, formulas/calculators, key terms, real-world examples, reference pages, slides, and user notes.
 (function () {
   const SUBJ = { econ: 'Economics', biz: 'Business', ess: 'ESS' };
+  const SHORT_SUBJ = { econ: 'Econ', biz: 'Biz', ess: 'ESS' };
   const PAGE = { econ: 'econslides', biz: 'bizslides', ess: 'essslides' };
+  const FORM_PAGE = { econ: 'formulas', biz: 'bizformulas', ess: 'essformulas' };
   const DECKS = { econ: 'ECON_SLIDES', biz: 'BIZ_SLIDES', ess: 'ESS_SLIDES' };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const K_REC = 'econ-recent-search-v1';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
   const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
   // Globals from the main page script (top-level let/const are shared between classic scripts).
@@ -16,6 +17,14 @@
     topics: () => { try { return typeof ALLT !== 'undefined' ? ALLT : []; } catch (e) { return []; } },
     pages: () => { try { return typeof ALLE !== 'undefined' ? ALLE : []; } catch (e) { return []; } },
     vidict: () => { try { return typeof VIDICT !== 'undefined' ? VIDICT : null; } catch (e) { return null; } },
+    extra: () => { try { return typeof EXTRA !== 'undefined' ? EXTRA : null; } catch (e) { return null; } },
+    formulas: s => {
+      try {
+        if (s === 'biz') return typeof BIZFORM !== 'undefined' ? BIZFORM : [];
+        if (s === 'ess') return typeof ESSFORM !== 'undefined' ? ESSFORM : [];
+        return typeof FORMULAS !== 'undefined' ? FORMULAS : [];
+      } catch (e) { return []; }
+    },
     terms: s => { try { return s === 'biz' ? (typeof BIZTERMS !== 'undefined' ? BIZTERMS : []) : s === 'ess' ? (typeof ESSTERMS !== 'undefined' ? ESSTERMS : []) : (typeof GLOSS !== 'undefined' ? GLOSS : []); } catch (e) { return []; } },
     noteText: t => { try { return typeof noteTxt === 'function' ? noteTxt(t) : ''; } catch (e) { return ''; } }
   };
@@ -24,11 +33,44 @@
   // One spelling for British and American forms, applied to both the text and the query.
   const SPELL = [[/\bprogramme/g, 'program'], [/\bcheque/g, 'check'], [/\bdefence/g, 'defense'], [/\blicence/g, 'license'], [/\bpractise/g, 'practice'], [/\baluminium/g, 'aluminum']];
   function norm(s) {
-    let x = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
-    x = x.replace(/[^a-z0-9%]+/g, ' ');
+    let x = String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd');
+    x = x.replace(/[^a-z0-9%.]+/g, ' ');
     SPELL.forEach(p => { x = x.replace(p[0], p[1]); });
     return x.replace(/z/g, 's').replace(/ll/g, 'l').replace(/\b([a-z]{3,})our\b/g, '$1or').replace(/\b([a-z]{2,}[^aeiou\s])re\b/g, '$1er').replace(/\s+/g, ' ').trim();
   }
+  const cleanTok = t => t.replace(/^\.+|\.+$/g, '');
+
+  const ALIASES = {
+    ped: 'price elasticity demand', pes: 'price elasticity supply', yed: 'income elasticity demand', xed: 'cross price elasticity demand',
+    dwl: 'deadweight loss welfare', cs: 'consumer surplus', ps: 'producer surplus',
+    lras: 'long run aggregate supply', sras: 'short run aggregate supply', adas: 'aggregate demand aggregate supply',
+    ad: 'aggregate demand', as: 'aggregate supply', ppc: 'production possibilities curve', ppf: 'production possibilities curve',
+    mpc: 'marginal propensity consume', mps: 'marginal propensity save', mpm: 'marginal propensity import', mpt: 'marginal propensity tax',
+    mpw: 'marginal propensity withdraw', gdp: 'gross domestic product', gni: 'gross national income', cpi: 'consumer price index inflation',
+    hdi: 'human development index', nru: 'natural rate unemployment', bop: 'balance payments', tot: 'terms trade',
+    wto: 'world trade organization tariff quota', fdi: 'foreign direct investment', mnc: 'multinational company',
+    tr: 'total revenue', tc: 'total cost', mr: 'marginal revenue', mc: 'marginal cost', ar: 'average revenue', ac: 'average cost', atc: 'average total cost',
+    lrac: 'long run average cost economies scale', qe: 'quantitative easing monetary', vat: 'value added tax ad valorem',
+    csr: 'corporate social responsibility', swot: 'strengths weaknesses opportunities threats', steeple: 'social technological economic environmental political legal ethical',
+    bcg: 'boston consulting group matrix', arr: 'average rate return investment appraisal', npv: 'net present value investment appraisal',
+    roce: 'return capital employed ratio', gpm: 'gross profit margin ratio', npm: 'net profit margin ratio',
+    breakeven: 'break even contribution', bmt: 'business management toolkit', ansoff: 'ansoff matrix growth', porter: 'porter generic strategies',
+    maslow: 'maslow hierarchy needs motivation', herzberg: 'herzberg motivation hygiene', taylor: 'taylor scientific management motivation',
+    vroom: 'vroom expectancy motivation', pink: 'pink autonomy mastery purpose motivation', lewin: 'lewin force field change', kotter: 'kotter change',
+    evs: 'environmental value systems ecocentric anthropocentric technocentric', npp: 'net primary productivity', gpp: 'gross primary productivity',
+    gsp: 'gross secondary productivity', nsp: 'net secondary productivity', lincoln: 'lincoln index capture mark recapture',
+    simpson: 'simpson diversity index', msy: 'maximum sustainable yield', bod: 'biochemical oxygen demand',
+    fop: 'factors production', fx: 'exchange rate', indirect: 'indirect tax', tariff: 'tariff protectionism'
+  };
+  const STOP = new Set(['what', 'is', 'are', 'was', 'were', 'the', 'a', 'an', 'of', 'in', 'on', 'for', 'to', 'by', 'about', 'how', 'do', 'i', 'me', 'show', 'find', 'explain', 'does', 'why', 'when', 'with', 'and', 'or', 'vs']);
+  const KIND_HINTS = {
+    formula: 'Formula', formulas: 'Formula', equation: 'Formula', calc: 'Formula', calculator: 'Formula', calculate: 'Formula', ratio: 'Formula', ratios: 'Formula',
+    diagram: 'Topic', graph: 'Topic', curve: 'Topic', shift: 'Topic',
+    slide: 'Slide', slides: 'Slide', deck: 'Slide',
+    example: 'Example', examples: 'Example', case: 'Example', study: 'Example',
+    define: 'Term', definition: 'Term', meaning: 'Term', term: 'Term', terms: 'Term'
+  };
+  const SUBJ_HINTS = { econ: 'econ', economics: 'econ', biz: 'biz', business: 'biz', ess: 'ess' };
 
   // Vietnamese words for topics. VIDICT (English to Vietnamese) is read backwards as well.
   const VI = {
@@ -61,6 +103,31 @@
     return out;
   }
 
+  function parseQuery(raw) {
+    const base = variants(raw); if (!base.length) return null;
+    const rawToks = base[0].split(' ').map(cleanTok).filter(Boolean);
+    let kindHint = null, subjHint = null;
+    const kept = [], core = [], aliasTerms = [];
+    rawToks.forEach(tok => {
+      if (has(KIND_HINTS, tok)) { kindHint = KIND_HINTS[tok]; return; }
+      if (has(SUBJ_HINTS, tok)) { subjHint = SUBJ_HINTS[tok]; return; }
+      kept.push(tok);
+      if (!STOP.has(tok)) core.push(tok);
+    });
+    const finalToks = core.length ? core : (kept.length ? kept : rawToks);
+    finalToks.forEach(tok => {
+      if (has(ALIASES, tok)) ALIASES[tok].split(' ').forEach(w => { aliasTerms.push(w); });
+    });
+    const forms = [finalToks.join(' ')];
+    if (base.length > 1) forms.push(base[1].split(' ').map(cleanTok).filter(t => !STOP.has(t)).join(' ') || base[1]);
+    if (aliasTerms.length) {
+      const aForm = finalToks.map(t => has(ALIASES, t) ? ALIASES[t] : t).join(' ');
+      if (!forms.includes(aForm)) forms.push(aForm);
+    }
+    const syl = rawToks.find(t => /^[be]?\d+\.\d+$/i.test(t)) || '';
+    return { forms, finalToks, aliasTerms, kindHint, subjHint, syl, last: forms[forms.length - 1] };
+  }
+
   function lev(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -72,14 +139,23 @@
     return prev[b.length];
   }
   const allow = w => w.length >= 7 ? 2 : w.length >= 4 ? 1 : 0;
-  // 2 = the word appears, 1 = a near spelling of it appears in the item's title words, 0 = no match.
+  // 3 = word prefix/exact word, 2 = substring match, 1 = fuzzy typo match, 0 = none.
   function tokOK(tok, hay, words, compact) {
+    if (words && tok.length >= 2) {
+      for (const w of words) if (w === tok || w.startsWith(tok)) return 3;
+    }
     if (hay.includes(tok) || (compact && tok.length >= 5 && compact.includes(tok))) return 2;
     const a = allow(tok); if (!a || !words) return 0;
     for (const w of words) if (Math.abs(w.length - tok.length) <= a && lev(tok, w, a) <= a) return 1;
     return 0;
   }
-  function matchNorm(qn, hay, words, compact) { let s = 0; for (const t of qn.split(' ')) { const r = tokOK(t, hay, words, compact); if (!r) return 0; s += r; } return s; }
+  function matchNorm(qn, hay, words, compact, minHits) {
+    const toks = qn.split(' ').filter(Boolean); if (!toks.length) return 0;
+    let s = 0, hits = 0;
+    for (const t of toks) { const r = tokOK(t, hay, words, compact); if (r) { hits++; s += r; } else if (!minHits) return 0; }
+    if (minHits && hits < minHits) return 0;
+    return s;
+  }
   // Used by the sidebar search: true when the text matches the query in either spelling or in Vietnamese.
   function textMatch(text, query) { const h = norm(text); if (!variants(query).length) return true; return variants(query).some(v => v.split(' ').every(t => h.includes(t))); }
 
@@ -88,16 +164,71 @@
   const readNotes = () => { try { return localStorage.getItem('econ-slide-notes-v1') || '{}'; } catch (e) { return '{}'; } };
   const subjOf = t => t.unit[0] === 'B' ? 'biz' : t.unit[0] === 'E' ? 'ess' : 'econ';
   function build() {
-    const out = [], NUMS = G.num(), ALL = G.topics(), basic = window.TOPIC_BASIC || {};
-    const add = o => { o.n = norm(o.label + ' ' + (o.text || '')); o.c = o.n.replace(/ /g, ''); o.ln = norm(o.label); o.w = Array.from(new Set(norm(o.label + ' ' + (o.kw || '')).split(' '))); out.push(o); };
+    const out = [], NUMS = G.num(), ALL = G.topics(), EX = G.extra();
+    const add = o => {
+      o.n = norm(o.label + ' ' + (o.syl || '') + ' ' + (o.kw || '') + ' ' + (o.text || ''));
+      o.c = o.n.replace(/[^a-z0-9]+/g, '');
+      o.ln = norm(o.label);
+      o.w = Array.from(new Set(norm(o.label + ' ' + (o.kw || '')).split(' ').map(cleanTok).filter(Boolean)));
+      out.push(o);
+    };
     const topicIds = new Set(ALL.map(t => t.id));
     ALL.forEach(t => {
-      const b = has(basic, t.id) ? basic[t.id] : null;
-      add({ kind: 'Topic', s: subjOf(t), id: t.id, href: '#' + t.id, label: (NUMS[t.id] ? NUMS[t.id] + ' ' : '') + t.title, sub: strip(t.what).replace(/\s+/g, ' ').trim().slice(0, 110),
-        text: strip([t.what, t.meaning, b && b.tldr, G.noteText(t)].join(' ')), kw: t.title, rank: 6 });
+      const sylRaw = NUMS[t.id] || '', sylNorm = sylRaw.toLowerCase().replace(/^[^a-z0-9]+/, '');
+      const extraRec = EX && has(EX, t.id) && EX[t.id].en ? EX[t.id].en.q || '' : '';
+      add({
+        kind: 'Topic', s: subjOf(t), id: t.id, href: '#' + t.id, syl: sylNorm,
+        label: (sylRaw ? sylRaw + ' ' : '') + t.title,
+        sub: strip(t.what).replace(/\s+/g, ' ').trim().slice(0, 110),
+        text: strip([t.what, t.meaning, t.tldr, G.noteText(t), extraRec].join(' ')),
+        kw: t.title + ' ' + t.id + ' ' + sylNorm, rank: 7
+      });
     });
-    G.pages().forEach(e => { if (topicIds.has(e.id)) return; add({ kind: 'Page', s: e.m === 'both' ? null : e.m, id: e.id, href: '#' + e.id, label: e.title, sub: '', text: '', kw: e.title, rank: 4 }); });
-    Object.keys(TERM_PAGE).forEach(s => G.terms(s).forEach(r => add({ kind: 'Term', s, id: TERM_PAGE[s], href: '#' + TERM_PAGE[s], label: strip(r[0]).trim(), sub: strip(r[1]).replace(/\s+/g, ' ').trim().slice(0, 120), text: strip(r[1]), kw: strip(r[0]), rank: 5 })));
+    G.pages().forEach(e => { if (topicIds.has(e.id)) return; add({ kind: 'Page', s: e.m === 'both' ? null : e.m, id: e.id, href: '#' + e.id, label: e.title, sub: 'Reference page', text: '', kw: e.title + ' ' + e.id, rank: 4 }); });
+    Object.keys(TERM_PAGE).forEach(s => G.terms(s).forEach(r => {
+      const termName = strip(r[0]).trim(), def = strip(r[1]).replace(/\s+/g, ' ').trim();
+      add({ kind: 'Term', s, id: TERM_PAGE[s], href: '#' + TERM_PAGE[s], term: termName, label: termName, sub: def.slice(0, 120), text: def, kw: termName + ' ' + (r[2] || ''), rank: 6 });
+    }));
+    const calcs = window.CALCS || {};
+    Object.keys(calcs).forEach(k => {
+      const c = calcs[k], sb = c.subj || 'econ';
+      add({
+        kind: 'Formula', s: sb, id: FORM_PAGE[sb], href: '#' + FORM_PAGE[sb], calcKey: k,
+        label: c.title, sub: c.formula || '', text: c.formula || '',
+        kw: k + ' ' + c.title + ' ' + (c.topics || []).join(' ') + ' calculator formula', rank: 8
+      });
+    });
+    Object.keys(FORM_PAGE).forEach(s => G.formulas(s).forEach(r => {
+      if (!r || (!r[1] && !r[2])) return;
+      const name = strip(r[0]).trim(), expr = strip(r[1]).replace(/\s+/g, ' ').trim(), note = strip(r[2]).replace(/\s+/g, ' ').trim();
+      add({
+        kind: 'Formula', s, id: FORM_PAGE[s], href: '#' + FORM_PAGE[s],
+        label: name, sub: expr + (note ? ' · ' + note : ''), text: expr + ' ' + note,
+        kw: name + ' formula', rank: 6
+      });
+    }));
+    const exObj = window.EXAMPLES || {};
+    if (exObj.ECON) Object.keys(exObj.ECON).forEach(tid => {
+      const list = exObj.ECON[tid]; if (!Array.isArray(list)) return;
+      list.forEach(ex => {
+        if (!Array.isArray(ex)) return;
+        add({
+          kind: 'Example', s: 'econ', id: tid, href: '#' + tid,
+          label: ex[0] + (ex[1] ? ' (' + ex[1] + ')' : ''),
+          sub: ex[2] || '', text: (ex[2] || '') + ' ' + (ex[3] || ''),
+          kw: ex[0] + ' ' + (ex[1] || '') + ' example', rank: 5
+        });
+      });
+    });
+    if (Array.isArray(exObj.ESS)) exObj.ESS.forEach(c => {
+      if (!c || !c.t) return;
+      add({
+        kind: 'Example', s: 'ess', id: c.t, href: '#' + c.t,
+        label: c.h + (c.w ? ' (' + c.w + ')' : ''),
+        sub: c.f || '', text: (c.f || '') + ' ' + (c.u || ''),
+        kw: c.h + ' ' + (c.w || '') + ' case study', rank: 5
+      });
+    });
     Object.keys(DECKS).forEach(s => {
       const decks = window[DECKS[s]] || {};
       Object.keys(decks).forEach(tid => { const d = decks[tid]; if (!d || !Array.isArray(d.slides)) return;
@@ -111,29 +242,63 @@
   }
   const index = () => { if (!INDEX || readNotes() !== notesSig) INDEX = build(); return INDEX; };
 
-  function search(q, limit) {
-    const vs = variants(q); if (!vs.length) return [];
-    const mode = G.mode(), res = [], last = vs[vs.length - 1];
+  function scoreAll(pq, mode, minHits) {
+    const res = [], seen = new Set();
     index().forEach(it => {
-      let best = 0;
-      let inLabel = 0;
-      for (const v of vs) {
-        const exact = matchNorm(v, it.n, null, it.c), m = exact ? exact + 3 : matchNorm(v, it.n, it.w, it.c);
+      let best = 0, inLabel = 0;
+      for (const v of pq.forms) {
+        const exact = matchNorm(v, it.n, null, it.c, minHits), m = exact ? exact + 3 : matchNorm(v, it.n, it.w, it.c, minHits);
         if (m > best) best = m;
-        if (m) { const toks = v.split(' '), hit = toks.filter(t => it.ln.includes(t) || it.w.some(w => w.length > 3 && Math.abs(w.length - t.length) <= allow(t) && lev(t, w, allow(t)) <= allow(t))).length; inLabel = Math.max(inLabel, hit === toks.length ? 10 : hit * 3); }
+        if (m) {
+          const toks = v.split(' ').filter(Boolean);
+          const hit = toks.filter(t => it.ln.includes(t) || it.w.some(w => w.startsWith(t) || (w.length > 3 && Math.abs(w.length - t.length) <= allow(t) && lev(t, w, allow(t)) <= allow(t)))).length;
+          inLabel = Math.max(inLabel, hit === toks.length ? 12 : hit * 4);
+        }
       }
       if (!best) return;
+      const dedupeKey = it.kind + '|' + it.href + '|' + it.label;
+      if (seen.has(dedupeKey)) return;
+      seen.add(dedupeKey);
+      let bonus = it.rank + inLabel;
+      if (pq.syl && it.syl && (it.syl === pq.syl || it.syl.endsWith(pq.syl))) bonus += 35;
+      if (pq.aliasTerms.length && pq.aliasTerms.some(a => it.ln.includes(a))) bonus += 16;
+      if (pq.kindHint && it.kind === pq.kindHint) bonus += 14;
+      if (pq.subjHint && it.s === pq.subjHint) bonus += 12;
+      else if (!pq.subjHint && it.s === mode) bonus += 3;
       const ln = it.ln;
-      res.push([best + it.rank + inLabel + (ln.startsWith(last) ? (ln.length <= last.length + 24 ? 12 : 6) : vs.some(v => ln.includes(v)) ? 6 : 0) + (it.s === mode ? 3 : 0), it]);
+      if (ln.startsWith(pq.last)) bonus += ln.length <= pq.last.length + 24 ? 12 : 6;
+      else if (pq.forms.some(v => v.length >= 2 && ln.includes(v))) bonus += 6;
+      res.push([best + bonus, it]);
     });
+    return res;
+  }
+
+  function search(q, limit) {
+    const pq = parseQuery(q); if (!pq) return [];
+    const mode = G.mode();
+    let res = scoreAll(pq, mode, 0);
+    if (!res.length && pq.finalToks.length >= 2) res = scoreAll(pq, mode, Math.ceil(pq.finalToks.length * 0.6));
     res.sort((a, b) => b[0] - a[0]);
     return res.slice(0, limit || 40).map(r => r[1]);
   }
 
+  function recent() {
+    try { const a = JSON.parse(localStorage.getItem(K_REC) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.label && x.href) : []; } catch (e) { return []; }
+  }
+  function pushRecent(it) {
+    if (!it || !it.label || !it.href) return;
+    const item = { kind: it.kind, s: it.s || '', id: it.id || '', href: it.href, label: it.label, sub: it.sub || '', term: it.term || '', calcKey: it.calcKey || '' };
+    const next = [item, ...recent().filter(x => !(x.href === item.href && x.label === item.label))].slice(0, 5);
+    try { localStorage.setItem(K_REC, JSON.stringify(next)); } catch (e) {}
+  }
+  function clearRecent() { try { localStorage.removeItem(K_REC); } catch (e) {} }
+
   // ---- Dialog ----
   let box = null, inp = null, list = null, items = [], active = 0, lastFocus = null, timer = 0;
   function hl(label, q) {
-    const words = Array.from(new Set(variants(q).join(' ').split(' '))).filter(w => w.length > 1);
+    const pq = parseQuery(q);
+    const rawWords = pq ? pq.finalToks.concat(pq.forms.join(' ').split(' ')) : variants(q).join(' ').split(' ');
+    const words = Array.from(new Set(rawWords.map(cleanTok))).filter(w => w.length > 1);
     const h = esc(label);
     if (!words.length) return h;
     const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s/g, '[sz]').replace(/l/g, 'l{1,2}').replace(/or$/, 'ou?r')).join('|') + ')', 'gi');
@@ -143,9 +308,9 @@
     const q = inp.value;
     items = q.trim() ? search(q, 40) : [];
     active = 0;
-    if (!q.trim()) { list.innerHTML = '<li class="pal-empty">Type a topic, key term, slide title or one of your notes. Searches Economics, Business and ESS together, in UK or US spelling, or in Vietnamese.</li>'; inp.removeAttribute('aria-activedescendant'); return; }
-    if (!items.length) { list.innerHTML = '<li class="pal-empty">Nothing matches "' + esc(q) + '". Try a shorter word.</li>'; inp.removeAttribute('aria-activedescendant'); return; }
-    list.innerHTML = items.map((it, i) => '<li role="option" id="pal-o' + i + '" aria-selected="' + (i === 0) + '" data-pal="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="pal-t">' + hl(it.label, q) + '</span><span class="pal-m">' + esc(it.kind) + (it.s ? ', ' + SUBJ[it.s] : '') + (it.sub ? ': ' + esc(it.sub) : '') + '</span></li>').join('');
+    if (!q.trim()) { list.innerHTML = '<li class="pal-empty">Type a topic, formula, acronym (PED, NPV, NPP), key term, example, or slide. Searches Economics, Business, and ESS together.</li>'; inp.removeAttribute('aria-activedescendant'); return; }
+    if (!items.length) { list.innerHTML = '<li class="pal-empty">Nothing matches "' + esc(q) + '". Try a shorter keyword or acronym.</li>'; inp.removeAttribute('aria-activedescendant'); return; }
+    list.innerHTML = items.map((it, i) => '<li role="option" id="pal-o' + i + '" aria-selected="' + (i === 0) + '" data-pal="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="pal-t">' + hl(it.label, q) + '</span><span class="pal-m">' + esc(it.kind) + (it.s ? ', ' + (SHORT_SUBJ[it.s] || SUBJ[it.s]) : '') + (it.sub ? ': ' + esc(it.sub) : '') + '</span></li>').join('');
     inp.setAttribute('aria-activedescendant', 'pal-o0');
   }
   function setActive(i) {
@@ -154,17 +319,24 @@
     list.querySelectorAll('[data-pal]').forEach((li, j) => { li.classList.toggle('on', j === active); li.setAttribute('aria-selected', j === active); });
     const el = list.querySelector('#pal-o' + active); if (el) { el.scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', el.id); }
   }
-  function choose(i) {
-    const it = items[i]; if (!it) return;
+  function pick(it) {
+    if (!it) return;
+    pushRecent(it);
     close(false);
     // A leftover header search would keep filtering and highlighting the page we are about to open.
     const q = document.getElementById('q');
     if (q && q.value) { q.value = ''; if (typeof applySearch === 'function') applySearch(''); }
+    const sg = document.getElementById('sugg');
+    if (sg) sg.hidden = true;
     if (location.hash === it.href) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = it.href.slice(1);
     if (it.kind === 'Term') setTimeout(() => {
-      const want = norm(it.label), b = Array.from(document.querySelectorAll('#main td b')).find(x => norm(x.textContent) === want);
+      const want = norm(it.term || it.label), b = Array.from(document.querySelectorAll('#main td b')).find(x => norm(x.textContent) === want);
       if (!b) return; const tr = b.closest('tr'); tr.classList.add('pal-hit'); tr.scrollIntoView({ block: 'center' }); setTimeout(() => tr.classList.remove('pal-hit'), 2400);
     }, 250);
+    else if (it.calcKey) setTimeout(() => {
+      const cEl = document.querySelector('#main .calc[data-calc="' + it.calcKey + '"]');
+      if (cEl) cEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 120);
   }
   function make() {
     box = document.createElement('div'); box.className = 'pal-wrap'; box.hidden = true;
@@ -176,12 +348,12 @@
       // Keys the palette handles stop here, so page shortcuts (topic arrows, the studio, modals) do not also run.
       if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); setActive(active + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); setActive(active - 1); }
-      else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (timer) { clearTimeout(timer); timer = 0; render(); } choose(active); }
+      else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (timer) { clearTimeout(timer); timer = 0; render(); } pick(items[active]); }
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
       else if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); }
     });
     box.addEventListener('mousedown', e => { if (e.target === box) { close(true); return; } if (e.target !== inp) e.preventDefault(); });
-    list.addEventListener('click', e => { const li = e.target.closest('[data-pal]'); if (li) choose(+li.getAttribute('data-pal')); });
+    list.addEventListener('click', e => { const li = e.target.closest('[data-pal]'); if (li) pick(items[+li.getAttribute('data-pal')]); });
   }
   function open(q) {
     if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (e) { /* not in full screen */ } }
@@ -199,6 +371,7 @@
   const isOpen = () => !!box && !box.hidden;
   const studioOpen = () => { try { return typeof STU !== 'undefined' && !!STU.open; } catch (e) { return false; } };
 
+  window.addEventListener('hashchange', () => close(false));
   document.addEventListener('keydown', e => {
     const k = (e.key || '').toLowerCase(), tgt = e.target, typing = !!tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
     if (k === 'escape' && isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); close(true); return; }
@@ -207,5 +380,5 @@
     if (k === 'enter' && !e.defaultPrevented && tgt && tgt.id === 'q' && tgt.value.trim()) { e.preventDefault(); open(tgt.value); }
   });
 
-  window.PALETTE = { open, close, isOpen, search, norm, textMatch, variants };
+  window.PALETTE = { open, close, isOpen, search, norm, textMatch, variants, hl, pick, recent, clearRecent };
 })();

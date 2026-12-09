@@ -108,7 +108,6 @@
       drawer.innerHTML = '<aside class="fd" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="fd-top"><h2 id="fd-h">Formulas</h2><button type="button" class="reset" data-fd="close">Close</button></div><div class="fd-body"></div></aside>';
       document.body.appendChild(drawer);
       drawer.addEventListener('mousedown', e => { if (e.target === drawer) closeDrawer(); });
-      drawer.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeDrawer(); } if (e.key === 'Tab') { e.stopPropagation(); const f = drawer.querySelectorAll('button,a[href]'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
     }
     drawerFrom = document.activeElement;
     drawer.querySelector('.fd-body').innerHTML = drawerRows() + '<p><a href="#' + (mode() === 'biz' ? 'bizformulas' : mode() === 'ess' ? 'essformulas' : 'formulas') + '" data-fd="close">Open the full formula sheet</a></p>';
@@ -116,6 +115,19 @@
     drawer.querySelector('[data-fd="close"]').focus();
   }
   function closeDrawer() { if (!drawer || drawer.hidden) return; drawer.hidden = true; document.documentElement.classList.remove('fd-open'); if (drawerFrom && drawerFrom.focus) drawerFrom.focus(); }
+  document.addEventListener('keydown', e => {
+    if (!drawer || drawer.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      const f = Array.prototype.filter.call(drawer.querySelectorAll('button,a[href],input,select,textarea'), x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1], ae = document.activeElement;
+      if (!drawer.contains(ae)) { e.preventDefault(); e.stopImmediatePropagation(); a.focus(); }
+      else if (e.shiftKey && ae === a) { e.preventDefault(); e.stopImmediatePropagation(); z.focus(); }
+      else if (!e.shiftKey && ae === z) { e.preventDefault(); e.stopImmediatePropagation(); a.focus(); }
+    }
+  });
+  window.addEventListener('hashchange', closeDrawer);
 
   // ---- Print: one topic, or a pack ----
   let reopen = [];
@@ -133,17 +145,35 @@
   }
   function topicPrintHTML(t) {
     const b = window.TOPIC_BASIC && Object.prototype.hasOwnProperty.call(window.TOPIC_BASIC, t.id) ? window.TOPIC_BASIC[t.id] : null;
+    // Figures for this topic (pack-figs.js): each follows the notes section named in its "at".
+    const figs = (window.PACK_FIGS && window.PACK_FIGS[t.id]) || [], used = new Set();
+    let fno = 0;
+    const figAt = test => figs.filter(f => !used.has(f) && test(f)).map(f => { used.add(f); const x = figHTML(t, f, fno + 1); if (x) fno++; return x; }).join('');
     let h = '<article class="pp-topic"><h2>' + esc(num(t.id) + t.title) + (t.hl ? ' (HL)' : '') + '</h2>';
+    h += figAt(f => f.at === 'top');
     if (b) h += '<div class="basic-box"><p><b>In plain English:</b> ' + esc(b.tldr) + '</p><ul>' + (b.pts || []).map(p => '<li><b>' + esc(p[0]) + ':</b> ' + esc(p[1]) + '</li>').join('') + '</ul></div>';
-    if (Array.isArray(t.notes)) h += t.notes.map(n => '<h3>' + n.h + '</h3>' + n.html).join('');
+    if (Array.isArray(t.notes)) h += t.notes.map(n => '<h3>' + n.h + '</h3>' + n.html + figAt(f => f.at !== 'top' && String(n.h).indexOf(f.at) >= 0)).join('');
     else {
       if (t.what) h += '<h3>Summary</h3><p>' + t.what + '</p>';
       if (t.meaning) h += '<h3>Key idea</h3><p>' + t.meaning + '</p>';
       if (Array.isArray(t.draw)) h += '<h3>Constructing the diagram</h3><ol>' + t.draw.map(x => '<li>' + x + '</li>').join('') + '</ol>';
       if (Array.isArray(t.tips)) h += '<h3>Examiner tips</h3><ul>' + t.tips.map(x => '<li>' + x + '</li>').join('') + '</ul>';
     }
+    h += figAt(() => true);
     if (t.q) h += '<h3>Exam practice</h3><p><b>Question:</b> ' + t.q + '</p>' + (t.a ? '<p><b>Model answer:</b> ' + t.a + '</p>' : '');
     return h + '</article>';
+  }
+  function figHTML(t, f, n) {
+    let body = '', cap = f.cap || '';
+    if (f.kind === 'svg') body = '<div class="pp-svgwrap">' + f.svg + '</div>';
+    else if (f.kind === 'slide') body = '<img src="' + esc(f.src) + '" alt="' + esc(f.alt || '') + '" width="1280" height="720">';
+    else if (f.kind === 'photo') {
+      const p = window.TOPIC_PHOTOS && window.TOPIC_PHOTOS[t.id] && window.TOPIC_PHOTOS[t.id][0];
+      if (!p) return '';
+      body = '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || '') + '">'; cap = esc(p.caption || '');
+    }
+    if (!body) return '';
+    return '<figure class="pp-fig' + (f.kind === 'svg' ? ' pp-fig-svg' : '') + '">' + body + '<figcaption><b>Figure ' + n + '.</b> ' + cap + '</figcaption></figure>';
   }
   function printPack() {
     const ids = Array.from(document.querySelectorAll('[data-ppt]:checked')).map(c => c.getAttribute('data-ppt'));
@@ -151,7 +181,10 @@
     const ts = topics().filter(t => ids.includes(t.id)), main = document.getElementById('main');
     main.innerHTML = '<div class="card notes pp-out"><p class="pp-acts no-print"><button type="button" class="reset" data-pp="back">Back to topic choice</button></p><h1>Revision pack</h1><p class="what">' + ts.length + ' topic' + (ts.length === 1 ? '' : 's') + '</p>' + ts.map(topicPrintHTML).join('') + '</div>';
     lang(main);
-    setTimeout(() => window.print(), 150);
+    // Wait for pictures (slides, photos) to load so they appear in the printout; give up after 5 s.
+    const imgs = Array.from(main.querySelectorAll('img')).filter(i => !i.complete);
+    const loaded = Promise.all(imgs.map(i => new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
+    Promise.race([loaded, new Promise(r => setTimeout(r, 5000))]).then(() => setTimeout(() => window.print(), 150));
   }
 
   // ---- Theme: both themes are token sets in src/css/01-tokens.css; this only flips data-theme ----

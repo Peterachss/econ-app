@@ -9,7 +9,7 @@
   const stu = () => { try { return typeof STU !== 'undefined' ? STU : null; } catch (e) { return null; } };
   const allTopics = () => { try { return typeof ALLT !== 'undefined' ? ALLT : []; } catch (e) { return []; } };
   const lang = el => { if (el && window.applyLang) applyLang(el); };
-  let root = null, pinned = null, tab = 'slide', topicFor = '';
+  let root = null, pinned = null, topicOpen = false, topicFor = '';
 
   // ---- Flashcards made from slides ----
   function loadCards() { try { const a = JSON.parse(localStorage.getItem(K_CARDS) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
@@ -31,14 +31,23 @@
     }
     return h;
   }
-  function setTab(which) {
-    tab = which;
-    const aside = root.querySelector('.sst-notes'), panel = root.querySelector('#stp-topic');
-    aside.classList.toggle('stp-topic-on', which === 'topic'); panel.hidden = which !== 'topic';
-    root.querySelectorAll('[data-stp^="tab-"]').forEach(b => { const on = b.getAttribute('data-stp') === 'tab-' + which; b.setAttribute('aria-selected', on); b.classList.toggle('on', on); b.tabIndex = on ? 0 : -1; });
-    if (which === 'topic') fillTopic();
+  function fillTopic() { const S = stu(), p = root && root.querySelector('#stp-topic'); if (!S || !p || topicFor === S.tid) return; topicFor = S.tid; p.innerHTML = topicHTML(S.tid); p.scrollTop = 0; lang(p); }
+  function setTopicOpen(on) {
+    if (!root) return;
+    topicOpen = !!on;
+    const aside = root.querySelector('#sst-notes'), btn = root.querySelector('[data-stp="topic"]');
+    if (aside) {
+      if (topicOpen && !aside.firstElementChild) {
+        const ico = typeof sico === 'function' ? sico('close') : 'Close';
+        aside.innerHTML = '<div class="stp-thd"><b>Topic notes</b><button type="button" class="sst-ib sst-ico" data-stp="topic-x" aria-label="Close topic notes" title="Close">' + ico + '</button></div><div class="stp-topic" id="stp-topic" role="region" aria-label="Topic notes"></div>';
+        lang(aside);
+      }
+      aside.hidden = !topicOpen;
+    }
+    root.classList.toggle('sst-nonotes', !topicOpen);
+    if (btn) { btn.setAttribute('aria-pressed', topicOpen ? 'true' : 'false'); btn.textContent = topicOpen ? 'Hide topic notes' : 'Topic notes'; lang(btn); }
+    if (topicOpen) fillTopic();
   }
-  function fillTopic() { const S = stu(); if (!S || topicFor === S.tid) return; topicFor = S.tid; const p = root.querySelector('#stp-topic'); p.innerHTML = topicHTML(S.tid); p.scrollTop = 0; lang(p); }
 
   // ---- Compare ----
   function cur() { const S = stu(); return S && S.list ? S.list[S.i] : null; }
@@ -103,21 +112,14 @@
 
   function init(el) {
     root = el;
-    const br = el.querySelector('.sst-br'), menu = el.querySelector('.sst-menu');
+    const menu = el.querySelector('.sst-menu');
     if (menu) {
-      menu.insertAdjacentHTML('afterbegin', '<button type="button" data-stp="cmp" aria-pressed="false">Compare</button>');
+      menu.insertAdjacentHTML('afterbegin', '<button type="button" data-stp="cmp" aria-pressed="false">Compare</button><button type="button" data-stp="topic" aria-pressed="false">Topic notes</button>');
       if (document.fullscreenEnabled) menu.insertAdjacentHTML('beforeend', '<button type="button" data-stp="fs" aria-pressed="false">Full screen</button>');
     }
-    const aside = el.querySelector('.sst-notes');
-    aside.insertAdjacentHTML('afterbegin', '<div class="stp-tabs" role="tablist" aria-label="Notes"><button type="button" role="tab" data-stp="tab-slide" aria-selected="true" class="on">Slide notes</button><button type="button" role="tab" data-stp="tab-topic" aria-selected="false" tabindex="-1">Topic notes</button></div>');
-    aside.insertAdjacentHTML('beforeend', '<div class="stp-topic" id="stp-topic" role="tabpanel" aria-label="Topic notes" hidden></div>');
-    const tools = el.querySelector('.sst-tools');
-    tools.insertAdjacentHTML('afterbegin', '<button type="button" class="sst-tb" data-stp="card" title="Make a flashcard from this slide">' + (typeof sico === 'function' ? sico('card') : '') + 'Flashcard</button>');
-    tools.insertAdjacentHTML('afterend', '<form class="stp-card" hidden><label>Question<textarea name="front" rows="2" maxlength="200"></textarea></label><label>Answer<textarea name="back" rows="3" maxlength="1000" placeholder="Your answer, in your own words"></textarea></label><div><button type="submit">Save flashcard</button><button type="button" data-stp="card-x">Cancel</button></div></form>');
     const dl = el.querySelector('#sst-help dl');
     if (dl) dl.insertAdjacentHTML('beforeend', '<div><dt data-nolang="1">C</dt><dd>Compare: pin this slide next to another</dd></div>');
     lang(el);
-    el.querySelector('.stp-card').addEventListener('submit', saveCard);
     el.addEventListener('click', e => {
       // "Open the topic page" for the topic already behind the studio changes no hash, so close the studio here.
       const tl = e.target.closest && e.target.closest('#stp-topic a[href^="#"]');
@@ -125,36 +127,24 @@
       const b = e.target.closest && e.target.closest('[data-stp]'); if (!b) return;
       const a = b.getAttribute('data-stp');
       if (a === 'cmp') setCompare(!pinned); else if (a === 'swap') swap(); else if (a === 'fs') toggleFull();
-      else if (a === 'tab-slide' || a === 'tab-topic') setTab(a.slice(4));
-      else if (a === 'card') openCard(); else if (a === 'card-x') el.querySelector('.stp-card').hidden = true;
+      else if (a === 'topic') setTopicOpen(!topicOpen); else if (a === 'topic-x') setTopicOpen(false);
     });
-    el.querySelector('.stp-tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); e.stopPropagation(); setTab(tab === 'slide' ? 'topic' : 'slide'); const on = el.querySelector('.stp-tabs [aria-selected="true"]'); if (on) on.focus(); });
     document.addEventListener('fullscreenchange', syncFull);
-    // When the studio closes: leave full screen and end compare.
-    new MutationObserver(() => { if (!el.hidden) return; if (fsOn()) { try { document.exitFullscreen(); } catch (e) { /* already out */ } } if (pinned) setCompare(false); topicFor = ''; }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+    // When the studio closes: leave full screen, close topic notes, and end compare.
+    new MutationObserver(() => { if (!el.hidden) return; if (fsOn()) { try { document.exitFullscreen(); } catch (e) { /* already out */ } } if (topicOpen) setTopicOpen(false); if (pinned) setCompare(false); topicFor = ''; }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   function onShow(s) {
     if (!root) return;
     const S = stu();
     if (pinned && S && (pinned.tid !== S.tid || pinned.sb !== S.sb)) setCompare(false);
-    const card = root.querySelector('.stp-card'); if (card) card.hidden = true;
-    if (tab === 'topic') fillTopic();
-    const stx = document.getElementById('sst-stx'), q = S && S.find;
-    if (s && stx && q && !/^\d+$/.test(q) && s[2]) { stx.innerHTML = markText(s[2], q); const d = stx.closest('details'); if (d) d.open = true; }
+    if (topicOpen) fillTopic();
   }
 
   const overlayOpen = () => typeof window.rvOverlayOpen === 'function' && window.rvOverlayOpen();
   document.addEventListener('keydown', e => {
     const S = stu(); if (!S || !S.open || !root || e.ctrlKey || e.metaKey || e.altKey) return;
     if (overlayOpen()) return;
-    // Escape closes the flashcard form first; the studio stays open until the next Escape.
-    const card = root.querySelector('.stp-card');
-    if (e.key === 'Escape' && card && !card.hidden) {
-      e.preventDefault(); e.stopImmediatePropagation(); card.hidden = true;
-      const fb = root.querySelector('[data-stp="card"]'); if (fb) fb.focus({ preventScroll: true });
-      return;
-    }
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if ((e.key || '').toLowerCase() === 'c') { e.preventDefault(); setCompare(!pinned); }
   });

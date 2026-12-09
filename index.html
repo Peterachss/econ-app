@@ -269,7 +269,9 @@
     --ink:#032254;--ink-2:#2e4871;--ink-3:#596d8e;--ink-muted:#acb6c7;
     --rule:#e8e8e8;--rule-faint:#edf0f4;--control-border:#d4dae2;--control-border-strong:#596d8e;--card-border:#e5e7eb;
   }
-  :root[data-theme="dark"]{--surface-tint:#f4f4f4;--link:#032254}
+  :root[data-theme="dark"],:root[data-theme="dark"][data-subj="biz"],:root[data-theme="dark"][data-subj="ess"]{
+    --hero-bg:#ffffff;--strip-bg:#f4f4f4;--rv-plum-bg:#f8f5fc;--rv-amber-bg:#fef8ec;--surface-tint:#f4f4f4;--link:#032254;
+  }
 }
 /* Base: reset, Revision Village typography, tables, stacked maths, print, reduced motion. */
 *{box-sizing:border-box}
@@ -350,7 +352,7 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
 .rv-links a.on{color:var(--ink);border-bottom-color:var(--subj)}
 .tr{display:flex;align-items:center;gap:10px;flex:none}
 .srch-wrap{position:relative}
-.tr input{width:132px;height:36px;border:1px solid var(--rule);border-radius:var(--r-pill);padding:0 14px;font:13.5px var(--sans);color:var(--ink);background:var(--canvas);caret-color:var(--subj)}
+.tr input{width:152px;height:36px;border:1px solid var(--rule);border-radius:var(--r-pill);padding:0 14px;font:13.5px var(--sans);color:var(--ink);background:var(--canvas);caret-color:var(--subj)}
 .tr input:focus{border-color:var(--control-border-strong);background:var(--bg);outline:none}
 .tools{position:relative}
 .tools summary{list-style:none;cursor:pointer;color:var(--ink-2);font:600 13.5px/1 var(--sans);padding:8px 10px;border-radius:var(--r-control);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
@@ -380,13 +382,18 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
 .mobmenu-links a{padding:13px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font:600 15px var(--sans)}
 
 /* Search suggestions */
-#sugg{position:absolute;top:calc(100% + 6px);right:0;width:360px;max-width:92vw;background:var(--surface-elevated);border:1px solid var(--rule);border-radius:var(--r-control);box-shadow:var(--shadow-float);z-index:var(--z-drawer);font:13.5px var(--sans);max-height:70dvh;overflow:auto}
+#sugg{position:absolute;top:calc(100% + 6px);right:0;width:440px;max-width:92vw;background:var(--surface-elevated);border:1px solid var(--rule);border-radius:var(--r-control);box-shadow:var(--shadow-float);z-index:var(--z-drawer);font:13.5px var(--sans);max-height:70dvh;overflow:auto}
 #sugg .sg{display:block;padding:10px 14px;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--rule-faint);text-decoration:none}
 #sugg .sg:last-child{border-bottom:0}
-#sugg .sg b{font-weight:700;color:var(--subj)}
-#sugg .sg small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+#sugg .sg-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#sugg .sg-t{font:600 13.5px/1.35 var(--sans);color:var(--ink);min-width:0}
+#sugg .sg-meta{flex:none;background:var(--surface-subtle);color:var(--ink-2);border-radius:var(--r-tag);padding:2px 7px;font:600 11px/1.3 var(--sans);white-space:nowrap}
+#sugg .sg-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink-3);font:400 12px/1.4 var(--sans);margin-top:3px}
+#sugg .sg mark{background:var(--highlight);color:var(--highlight-ink);border-radius:var(--r-tag);padding:0 2px}
+#sugg .sg.sg-foot{font:600 12.5px/1.3 var(--sans);color:var(--subj);background:var(--canvas)}
 #sugg .sg.on,#sugg .sg:hover{background:var(--hero-bg)}
-#sugg .sgh{padding:8px 14px;font:600 12px var(--sans);color:var(--ink-3);background:var(--canvas)}
+#sugg .sgh{padding:8px 14px;font:600 12px var(--sans);color:var(--ink-3);background:var(--canvas);display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sugg .sg-clr{background:none;border:0;color:var(--subj);font:600 12px var(--sans);cursor:pointer;padding:2px 4px;border-radius:var(--r-tag)}
 
 /* Full-width page container & alternating RV bands */
 .rv-main{min-height:calc(100dvh - var(--bar-h));padding-bottom:72px}
@@ -496,7 +503,7 @@ mark.sh{background:var(--highlight);color:var(--highlight-ink)!important;font-we
 
 /* Responsive Breakpoints */
 @media (min-width:1380px){
-  .tr input{width:136px}
+  .tr input{width:152px}
 }
 @media (max-width:1360px){
   .rv-cta-nav{display:none}
@@ -1263,6 +1270,24 @@ html.fd-open{overflow:hidden}
 .pp-list label{display:flex;gap:8px;align-items:flex-start;font-size:15px}
 .pp-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pp-topic{margin-top:28px}
+/* revision pack figures: drawn diagrams (pf-*) and slide or topic pictures */
+.pp-fig{margin:var(--sp-4) 0 var(--sp-5);break-inside:avoid;page-break-inside:avoid}
+.pp-fig svg,.pp-fig img{display:block;width:100%;max-width:680px;height:auto}
+.pp-fig img{border:1px solid var(--rule);border-radius:var(--r-control);background:var(--surface)}
+.pp-fig figcaption{max-width:680px;margin-top:var(--sp-2);font:400 13.5px/1.45 var(--sans);color:var(--ink-2)}
+.pp-fig figcaption b{color:var(--ink)}
+/* on phones, keep diagram text readable: the diagram scrolls sideways instead of shrinking */
+@media (max-width:600px){.pp-svgwrap{overflow-x:auto}.pp-svgwrap svg{min-width:560px}}
+.pf text{font-family:var(--sans);font-size:13.5px;stroke:none;paint-order:normal}
+.pf .pf-t{fill:var(--ink)}
+.pf .pf-s{fill:var(--ink);font-size:13px}
+.pf .pf-h{fill:var(--ink);font-weight:700;font-size:14px}
+.pf .pf-kt{fill:var(--on-subj);font-weight:700;font-size:14px}
+.pf .pf-b{fill:var(--surface);stroke:var(--rule);stroke-width:1.5}
+.pf .pf-a{fill:var(--surface-tint);stroke:var(--subj);stroke-width:1.5}
+.pf .pf-k{fill:var(--subj);stroke:none}
+.pf .pf-l{stroke:var(--ink-2);stroke-width:1.75}
+.pf .pf-ah{fill:var(--ink-2)}
 .bk-file{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
 .bk-st{font-size:14px;color:var(--ink-2)}
 .bk-hint{margin:6px 0 14px;font-size:15px;color:var(--ink-2)}
@@ -2110,8 +2135,10 @@ article .ex-sec:has(> p:only-of-type) p{margin:0;font:400 15px/1.55 var(--sans);
 .sst .sst-menu button{justify-content:flex-start;min-height:var(--tap);padding:0 var(--sp-3);text-align:left;font:500 14px/1.2 var(--sans);border-radius:var(--r-tag)}
 /* stage, edge click zones and counter pill */
 .sst-frame{position:relative}
-.sst .sdk-hit{padding:0 var(--sp-3);border:0;border-radius:0;background:none;color:var(--on-scrim)}
-.sst .sdk-hit:hover{background:none}
+.sst .sdk-hit,.sst button.sdk-hit,.sst button.sdk-hit:hover,.sst button.sdk-hit:focus,.sst button.sdk-hit:focus-visible{padding:0 var(--sp-3);border:0;border-radius:0;background:none;border-color:transparent;color:var(--on-scrim);outline:none}
+.sst button.sdk-hit:focus-visible .sico{outline:2px solid var(--focus);outline-offset:2px}
+.sst .stp-thd{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--rule-faint);background:var(--canvas)}
+.sst .stp-thd b{font:600 14px/1.2 var(--sans);color:var(--ink)}
 /* beats the generic .sst button hover, which painted an opaque box over the slide edge */
 .sst button.sdk-hit:not(:disabled):hover{background:none;border-color:transparent}
 .sst-frame.zoomed .sdk-hit{display:none}
@@ -2139,6 +2166,7 @@ article .ex-sec:has(> p:only-of-type) p{margin:0;font:400 15px/1.55 var(--sans);
 .sst .sst-ta:focus{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
 @media (max-width:900px){
   .sst-bar{padding:var(--sp-2) var(--sp-3)}
+  .sst-findw{min-height:44px;height:auto}
   .sst .sst-find{width:120px}
   .sst-lbl{display:none}
   .sst .sst-ib{padding:0}
@@ -2336,11 +2364,12 @@ details.rv-fold[open]{padding-bottom:var(--sp-4)}
 <script src="./assets/data/calc.js?v=6cb5cae1"></script>
 <script src="./assets/data/study.js?v=87561988"></script>
 <script src="./assets/data/progress.js?v=952a51c0"></script>
-<script src="./assets/data/palette.js?v=48f22390"></script>
-<script src="./assets/data/studio-plus.js?v=aa0da72a"></script>
+<script src="./assets/data/palette.js?v=89b17d73"></script>
+<script src="./assets/data/studio-plus.js?v=5f65af6e"></script>
 <script src="./assets/data/examples.js?v=da4f42fd"></script>
 <script src="./assets/data/videos.js?v=80fd44d6"></script>
-<script src="./assets/data/reading.js?v=0fad4b9b"></script>
+<script src="./assets/data/pack-figs.js?v=9fbf83b6"></script>
+<script src="./assets/data/reading.js?v=ac36bc36"></script>
 <script src="./assets/data/offline.js?v=fc78ffe9"></script>
 <script>
 
@@ -4000,7 +4029,7 @@ if(document.addEventListener){
 function diagDeckHTML(tid,embedArch=true){const slides=ESSDIAGS[tid]||[];const ad=ESSARCH[tid];if(!slides.length&&!ad)return '';const arch=(typeof ESSNATIVE!=='undefined'&&ESSNATIVE[tid])?picWrap(tid,ESSNATIVE[tid],embedArch):ad?(embedArch?'<div class="arch-wrap"><div class="arch-bar"><b>Interactive ESS symbol diagram · '+escH(ad[0])+'</b><a href="'+escH(ad[1])+'" target="_blank" rel="noopener noreferrer">Open full screen</a></div><iframe src="'+escH(ad[1])+'" title="'+escH(ad[0])+' (Interactive ESS diagram)" loading="lazy"></iframe></div>':'<div class="arch-wrap"><div class="arch-bar" style="border-bottom:0"><b>Interactive ESS symbol diagram · '+escH(ad[0])+'</b><a href="'+escH(ad[1])+'" target="_blank" rel="noopener noreferrer">Open interactive map</a></div></div>'):'';const deck=slides.length?'<div class="idiag" data-tid="'+tid+'" data-si="0" data-pi="0"><div class="idiag-tabs" role="tablist">'+slides.map((s,i)=>'<button type="button" class="'+(i===0?'on':'')+'" data-dslide="'+i+'">'+escH(s.label)+'</button>').join('')+'</div><div class="idiag-body">'+renderDiagBody(tid,0,0)+'</div></div>':'';
 return '<section class="diag-sec"><h3>Interactive '+(slides.length?'ESS &amp; slide diagrams':'ESS symbol diagram')+'</h3>'+arch+deck+'</section>'}
 function updateDiag(box,si,pi){const tid=box.getAttribute('data-tid');const slides=ESSDIAGS[tid];if(!slides)return;si=(si+slides.length)%slides.length;const pins=slides[si].pins||[];pi=(pi+pins.length)%Math.max(1,pins.length);box.setAttribute('data-si',si);box.setAttribute('data-pi',pi);box.classList.remove('pins-off');box.querySelectorAll('[data-dslide]').forEach((b,i)=>b.classList.toggle('on',i===si));box.querySelector('.idiag-body').innerHTML=renderDiagBody(tid,si,pi);const pm=slides[si].src.match(/_p(\d+)\./);if(pm&&typeof syncSideQuiz==='function')syncSideQuiz(tid,+pm[1]);}
-function openZoom(src,cap){let lb=document.getElementById('d-lb');if(!lb){lb=document.createElement('div');lb.id='d-lb';lb.className='dlb';lb.innerHTML='<div class="dlb-in"><button type="button" class="dlb-x" aria-label="Close">Close</button><img id="dlb-img" alt=""><p id="dlb-cap"></p></div>';document.body.appendChild(lb);lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.dlb-x'))lb.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lb.hidden=true})}document.getElementById('dlb-img').src=src;document.getElementById('dlb-cap').textContent=cap||'';lb.hidden=false;}
+function openZoom(src,cap){let lb=document.getElementById('d-lb');if(!lb){lb=document.createElement('div');lb.id='d-lb';lb.className='dlb';lb.innerHTML='<div class="dlb-in"><button type="button" class="dlb-x" aria-label="Close">Close</button><img id="dlb-img" alt=""><p id="dlb-cap"></p></div>';document.body.appendChild(lb);lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.dlb-x'))lb.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden){e.preventDefault();e.stopImmediatePropagation();lb.hidden=true}});window.addEventListener('hashchange',()=>{if(!lb.hidden)lb.hidden=true})}document.getElementById('dlb-img').src=src;document.getElementById('dlb-cap').textContent=cap||'';lb.hidden=false;}
 const SLIDE_CFG={
  ess:{get:()=>window.ESS_SLIDES||{},dir:'ess-slides',page:'essslides',crumb:()=>essCrumb,title:'ESS class slides',stateU:'_essSlideUnit',stateQ:'_essSlideQ',ex:'e.g. doughnut, lincoln, biome, succession'},
  econ:{get:()=>window.ECON_SLIDES||{},dir:'econ-slides',page:'econslides',crumb:()=>econCrumb,title:'Economics class slides',stateU:'_econSlideUnit',stateQ:'_econSlideQ',ex:'e.g. elasticity, monopoly, equilibrium, lorenz'},
@@ -4038,7 +4067,7 @@ function updateSlideDeck(box){const sb=box.getAttribute('data-ssubj')||'ess',tid
 const SNOTES_KEY='econ-slide-notes-v1',SFLAGS_KEY='econ-slide-flags-v1',SVIEW_KEY='econ-slide-view-v1',SLAST_KEY='econ-slide-last-v1';
 const STU={open:false,sb:'',tid:'',deck:null,box:null,chap:-1,sq:'',find:'',filt:'all',list:[],i:0,ret:null,zoom:1,dirty:false};
 const SMARK={t:0,n:{},f:{}},MN={ret:null},STU_Z=[1,1.5,2];
-const STU_HELP=[['← →','Previous or next slide'],['Home / End','First or last slide'],['N','Write a note'],['H','Hide or show notes'],['F','Flag the slide for review'],['/','Jump to a slide or search'],['Z','Zoom 100%, 150%, 200%'],['?','Show this list'],['Esc','Leave the notes box, then close']];
+const STU_HELP=[['← →','Previous or next slide'],['Home / End','First or last slide'],['/','Find a slide or jump to #'],['C','Compare slides side by side'],['Z','Zoom 100%, 150%, 200%'],['?','Show this list'],['Esc','Clear search, or close']];
 function lsObj(key){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}}
 let snWarned=false;
 function lsPut(key,m){SMARK.t=0;try{localStorage.setItem(key,JSON.stringify(m));return true}catch(e){if(!snWarned){snWarned=true;toast('Notes could not be saved in this browser.')}return false}}
@@ -4067,19 +4096,20 @@ function slideThumb(tid,pno,sb){return slidePath(tid,pno,sb).replace(/\.webp$/,'
 function stuTx(ref,text){const el=typeof ref==='string'?document.getElementById(ref):ref;if(!el)return;el.textContent=text;applyLang(el)}
 function stuReduced(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}
 function stuEl(){let el=document.getElementById('s-studio');if(el)return el;
- el=document.createElement('div');el.id='s-studio';el.className='sst';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','sst-dt');
- el.innerHTML='<div class="sst-bar"><div class="sst-bl"><b class="sst-dt" id="sst-dt"></b><select class="sdeck-sel" id="sst-chap" aria-label="Chapter"></select><div class="ui-seg sdk-seg sst-filt" role="group" aria-label="Show slides"><button type="button" class="ui-seg-b on" data-sstf="all" aria-pressed="true">All</button><button type="button" class="ui-seg-b" data-sstf="flag" aria-pressed="false">Flagged</button><button type="button" class="ui-seg-b" data-sstf="note" aria-pressed="false">Noted</button></div></div>'
-  +'<div class="sst-br"><label class="sst-findw">'+sico('search')+'<input type="search" class="sst-find" id="sst-find" placeholder="Find a slide" data-vipl="Số slide hoặc từ khóa" aria-label="Jump to a slide number, or filter slides by keyword" autocomplete="off"></label><button type="button" class="sst-ib" data-sst="flag" aria-pressed="false" title="Flag for review (F)">'+sico('flag')+'<span class="sst-lbl">Flag</span></button><button type="button" class="sst-ib" data-sst="zoom" aria-label="Zoom level" title="Zoom (Z)">'+sico('zoom')+'<span class="sst-lbl">100%</span></button><button type="button" class="sst-ib sst-ico" data-sst="notes" aria-expanded="true" aria-controls="sst-notes" aria-label="Hide notes" title="Notes panel (H)">'+sico('panel')+'</button><details class="sst-more"><summary class="sst-ib sst-ico" aria-label="More actions" title="More actions">'+sico('more')+'</summary><div class="sst-menu" role="group" aria-label="More actions"><button type="button" data-sst="mynotes">My notes</button><button type="button" data-sst="link">Copy link</button><button type="button" data-sst="help" aria-expanded="false" aria-controls="sst-help">Keyboard shortcuts</button></div></details><button type="button" class="sst-ib sst-ico sst-x" data-sst="close" aria-label="Close (Esc)" title="Close (Esc)">'+sico('close')+'</button></div></div>'
+ el=document.createElement('div');el.id='s-studio';el.className='sst sst-nonotes';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','sst-dt');
+ el.innerHTML='<div class="sst-bar"><div class="sst-bl"><b class="sst-dt" id="sst-dt"></b><select class="sdeck-sel" id="sst-chap" aria-label="Chapter"></select></div>'
+  +'<div class="sst-br"><label class="sst-findw">'+sico('search')+'<input type="search" class="sst-find" id="sst-find" placeholder="Find a slide" data-vipl="Số slide hoặc từ khóa" aria-label="Jump to a slide number, or filter slides by keyword" autocomplete="off"></label><button type="button" class="sst-ib" data-sst="copy" title="Copy slide text">'+sico('copy')+'<span class="sst-lbl">Copy</span></button><button type="button" class="sst-ib" data-sst="zoom" aria-label="Zoom level" title="Zoom (Z)">'+sico('zoom')+'<span class="sst-lbl">100%</span></button><details class="sst-more"><summary class="sst-ib sst-ico" aria-label="More actions" title="More actions">'+sico('more')+'</summary><div class="sst-menu" role="group" aria-label="More actions"><button type="button" data-sst="link">Copy link</button><button type="button" data-sst="help" aria-expanded="false" aria-controls="sst-help">Keyboard shortcuts</button></div></details><button type="button" class="sst-ib sst-ico sst-x" data-sst="close" aria-label="Close (Esc)" title="Close (Esc)">'+sico('close')+'</button></div></div>'
   +'<div class="sst-help" id="sst-help" hidden><b>Keyboard shortcuts</b><dl>'+STU_HELP.map(r=>'<div><dt data-nolang="1">'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl></div>'
   +'<div class="sst-main"><div class="sst-left"><div class="sst-stage"><div class="sst-frame" id="sst-frame"><img id="sst-img" alt="" decoding="async" draggable="false"><button type="button" class="sdk-hit sdk-hit-p" data-sst="prev" tabindex="-1" aria-hidden="true">'+sico('prev')+'</button><button type="button" class="sdk-hit sdk-hit-n" data-sst="next" tabindex="-1" aria-hidden="true">'+sico('next')+'</button></div><div class="sst-cap"><p class="sst-st" id="sst-st" data-nolang="1"></p><p class="sst-chn" id="sst-chn" data-nolang="1"></p></div><div class="sst-bc"><button type="button" class="sst-ib sst-ico" data-sst="prev" aria-label="Previous slide" title="Previous slide (Left arrow)">'+sico('prev')+'</button><span class="sst-ctr" id="sst-ctr" aria-live="polite"></span><button type="button" class="sst-ib sst-ico" data-sst="next" aria-label="Next slide" title="Next slide (Right arrow)">'+sico('next')+'</button></div></div><div class="sst-film" id="sst-film" role="group" aria-label="Slides"></div></div>'
-  +'<aside class="sst-notes" id="sst-notes" aria-label="Slide notes"><div class="sst-nh"><span class="sst-nc" id="sst-nc"></span><button type="button" class="sst-nb" data-sst="copy" title="Copy all notes">'+sico('copy')+'<span class="vh">Copy</span></button><button type="button" class="sst-nb" data-sst="export" title="Export notes as a Markdown file">'+sico('download')+'<span class="vh">Export .md</span></button><button type="button" class="sst-nb sst-nb-del" data-sst="clear" title="Clear note for this slide">'+sico('trash')+'<span class="vh">Clear</span></button></div><p class="sst-ns" id="sst-ns" data-nolang="1"></p><div class="sst-tools"><button type="button" class="sst-tb" data-sst="insert" title="Insert a heading for this slide">'+sico('heading')+'Heading</button><details class="sst-stx"><summary class="sst-tb">'+sico('text')+'Slide text</summary><p id="sst-stx" data-nolang="1"></p></details></div><textarea class="sst-ta" id="sst-ta" placeholder="Write your notes for this slide" data-vipl="Ghi chú cho slide này..." aria-label="Notes for this slide"></textarea></aside></div>';
+  +'<aside class="sst-notes" id="sst-notes" aria-label="Topic notes" hidden></aside></div>';
  document.body.appendChild(el);
  el.addEventListener('click',stuClick);
  // The "More" menu closes after a choice or a click anywhere else in the studio.
  const more=el.querySelector('.sst-more');
- el.addEventListener('click',e=>{if(!more.open)return;if(e.target.closest('.sst-menu button')||!e.target.closest('.sst-more'))more.open=false});
- el.querySelector('#sst-chap').addEventListener('change',e=>{STU.chap=+e.target.value;STU.sq='';STU.i=0;stuBuildList();stuBuildFilm();stuShow(true)});
- el.querySelector('#sst-ta').addEventListener('input',stuNoteInput);
+ el.addEventListener('click',e=>{if(!more||!more.open)return;if(e.target.closest('.sst-menu button')||!e.target.closest('.sst-more'))more.open=false});
+ const chap=el.querySelector('#sst-chap');
+ if(chap)chap.addEventListener('change',e=>{STU.chap=+e.target.value;STU.sq='';STU.i=0;stuBuildList();stuBuildFilm();stuShow(true)});
+ const ta=el.querySelector('#sst-ta');if(ta)ta.addEventListener('input',stuNoteInput);
  el.querySelector('#sst-film').addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.getAttribute('data-full')&&im.src.indexOf('.t.webp')>-1)im.src=im.getAttribute('data-full')},true);
  const fi=el.querySelector('#sst-find');
  fi.addEventListener('input',()=>{const v=fi.value.trim();if(/^\d+$/.test(v)||v===STU.find)return;STU.find=v;stuRefilter()});
@@ -4098,14 +4128,14 @@ function stuBuildList(){const f=STU.filt==='all'?'':STU.filt;STU.list=getFiltere
 function stuBuildFilm(){const f=document.getElementById('sst-film'),mk=marksNow();
  if(!STU.list.length){f.innerHTML='<p class="sst-empty">'+(STU.filt==='flag'?'No flagged slides yet. Press Flag (or F) on a slide to add one.':(STU.filt==='note'?'No noted slides yet.':'No slides match.'))+'</p>';applyLang(f);return}
  f.innerHTML=STU.list.map((s,idx)=>{const k=snKey(STU.sb,STU.tid,s[0]);return '<button type="button" tabindex="-1" class="sst-th'+(mk.n[k]?' has':'')+(mk.f[k]?' fl':'')+'" data-sti="'+idx+'" aria-label="Slide '+s[0]+'"><img src="'+escH(slideThumb(STU.tid,s[0],STU.sb))+'" data-full="'+escH(slidePath(STU.tid,s[0],STU.sb))+'" alt="" loading="lazy" decoding="async"><span class="sst-tn">'+s[0]+'</span><span class="sst-dot"></span><span class="sst-flm" aria-hidden="true"></span></button>'}).join('');f.scrollLeft=0}
-function stuCount(m){const notes=m||snLoad(),pre=STU.sb+':'+STU.tid+':';let n=0;for(const k in notes)if(k.indexOf(pre)===0)n++;stuTx('sst-nc',n?n+(n===1?' slide noted':' slides noted'):'No notes yet')}
+function stuCount(m){if(!document.getElementById('sst-nc'))return;const notes=m||snLoad(),pre=STU.sb+':'+STU.tid+':';let n=0;for(const k in notes)if(k.indexOf(pre)===0)n++;stuTx('sst-nc',n?n+(n===1?' slide noted':' slides noted'):'No notes yet')}
 function stuSyncFilt(){document.querySelectorAll('#s-studio [data-sstf]').forEach(b=>{const on=b.getAttribute('data-sstf')===STU.filt;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
-function stuShow(first){const s=STU.list[STU.i],deck=STU.deck,sb=STU.sb,n=STU.list.length,img=document.getElementById('sst-img'),ta=document.getElementById('sst-ta'),fb=document.querySelector('#s-studio [data-sst="flag"]');stuSetZoom(1);
- if(!s){img.removeAttribute('src');img.alt='';stuTx('sst-ctr','No slides match');['sst-st','sst-chn','sst-ns','sst-stx'].forEach(id=>stuTx(id,''));ta.value='';ta.disabled=true;if(fb)fb.disabled=true;return}
- ta.disabled=false;if(fb)fb.disabled=false;
+function stuShow(first){const s=STU.list[STU.i],deck=STU.deck,sb=STU.sb,n=STU.list.length,img=document.getElementById('sst-img'),ta=document.getElementById('sst-ta'),fb=document.querySelector('#s-studio [data-sst="flag"]'),cp=document.querySelector('#s-studio [data-sst="copy"]');stuSetZoom(1);
+ if(!s){img.removeAttribute('src');img.alt='';stuTx('sst-ctr','No slides match');['sst-st','sst-chn','sst-ns','sst-stx'].forEach(id=>stuTx(id,''));if(ta){ta.value='';ta.disabled=true}if(fb)fb.disabled=true;if(cp)cp.disabled=true;return}
+ if(ta)ta.disabled=false;if(fb)fb.disabled=false;if(cp)cp.disabled=false;
  img.src=slidePath(STU.tid,s[0],sb);img.alt=deck.title+', slide '+s[0]+': '+s[1];
  stuTx('sst-ctr',n===deck.count?s[0]+' / '+deck.count:(STU.i+1)+' / '+n+' · slide '+s[0]);stuTx('sst-st',s[1]);stuTx('sst-chn',chapLabel(chapterOfSlide(deck,s[0]),s[1]));stuTx('sst-ns','Slide '+s[0]+': '+s[1]);stuTx('sst-stx',s[2]||'No text was found on this slide.');
- const k=snKey(sb,STU.tid,s[0]),mk=marksNow();ta.value=mk.n[k]||'';
+ const k=snKey(sb,STU.tid,s[0]),mk=marksNow();if(ta)ta.value=mk.n[k]||'';
  if(fb){const fl=!!mk.f[k];fb.setAttribute('aria-pressed',fl?'true':'false');fb.classList.toggle('on',fl);stuTx(fb.querySelector('.sst-lbl'),fl?'Flagged':'Flag')}
  const film=document.getElementById('sst-film'),old=film.querySelector('.sst-th.on');if(old){old.classList.remove('on');old.removeAttribute('aria-current');old.tabIndex=-1}
  const th=film.querySelector('[data-sti="'+STU.i+'"]');if(th){th.classList.add('on');th.setAttribute('aria-current','true');th.tabIndex=0;const left=th.offsetLeft-(film.clientWidth-th.offsetWidth)/2;if(film.scrollTo)film.scrollTo({left:Math.max(0,left),behavior:first||stuReduced()?'auto':'smooth'});else film.scrollLeft=Math.max(0,left)}
@@ -4124,11 +4154,11 @@ function stuNoteInput(e){const s=STU.list[STU.i];if(!s)return;const m=snLoad(),k
 function stuSetNote(k,v){const m=snLoad();if(v&&v.trim())m[k]=v;else delete m[k];snSave(m);STU.dirty=true;if(!STU.open)return;const idx=STU.list.findIndex(s=>snKey(STU.sb,STU.tid,s[0])===k);if(idx<0)return;const th=document.querySelector('#sst-film [data-sti="'+idx+'"]');if(th)th.classList.toggle('has',!!m[k]);if(idx===STU.i)document.getElementById('sst-ta').value=m[k]||'';stuCount(m)}
 function stuClear(){const s=STU.list[STU.i];if(!s)return;const k=snKey(STU.sb,STU.tid,s[0]),old=snLoad()[k];if(!old)return;stuSetNote(k,'');toast('Note cleared.',()=>stuSetNote(k,old))}
 function stuToggleFlag(){const s=STU.list[STU.i];if(!s)return;const m=sfLoad(),k=snKey(STU.sb,STU.tid,s[0]),on=!m[k];if(on)m[k]=1;else delete m[k];sfSave(m);STU.dirty=true;const th=document.querySelector('#sst-film [data-sti="'+STU.i+'"]');if(th)th.classList.toggle('fl',on);const fb=document.querySelector('#s-studio [data-sst="flag"]');if(fb){fb.setAttribute('aria-pressed',on?'true':'false');fb.classList.toggle('on',on);stuTx(fb.querySelector('.sst-lbl'),on?'Flagged':'Flag')}}
-function stuToggleNotes(force){const el=document.getElementById('s-studio'),b=el.querySelector('[data-sst="notes"]'),off=force==null?!el.classList.contains('sst-nonotes'):!force;el.classList.toggle('sst-nonotes',off);b.setAttribute('aria-expanded',off?'false':'true');b.setAttribute('aria-label',off?'Show notes':'Hide notes')}
+function stuToggleNotes(force){const el=document.getElementById('s-studio'),b=el&&el.querySelector('[data-sst="notes"]'),off=force==null?!el.classList.contains('sst-nonotes'):!force;if(!el)return;el.classList.toggle('sst-nonotes',off);if(b){b.setAttribute('aria-expanded',off?'false':'true');b.setAttribute('aria-label',off?'Show notes':'Hide notes')}}
 function stuHelp(force){const h=document.getElementById('sst-help'),b=document.querySelector('#s-studio [data-sst="help"]');if(!h)return;const open=force==null?h.hidden:force;h.hidden=!open;if(b)b.setAttribute('aria-expanded',open?'true':'false')}
-function stuInsertHeading(){const s=STU.list[STU.i];if(!s)return;stuToggleNotes(true);const ta=document.getElementById('sst-ta'),txt='Slide '+s[0]+': '+s[1]+'\n',a=ta.selectionStart==null?ta.value.length:ta.selectionStart,b=ta.selectionEnd==null?a:ta.selectionEnd,pre=ta.value.slice(0,a),lead=pre&&!pre.endsWith('\n')?'\n':'';ta.value=pre+lead+txt+ta.value.slice(b);const p=(pre+lead+txt).length;ta.focus();ta.setSelectionRange(p,p);ta.dispatchEvent(new Event('input',{bubbles:true}))}
+function stuInsertHeading(){const s=STU.list[STU.i],ta=document.getElementById('sst-ta');if(!s||!ta)return;stuToggleNotes(true);const txt='Slide '+s[0]+': '+s[1]+'\n',a=ta.selectionStart==null?ta.value.length:ta.selectionStart,b=ta.selectionEnd==null?a:ta.selectionEnd,pre=ta.value.slice(0,a),lead=pre&&!pre.endsWith('\n')?'\n':'';ta.value=pre+lead+txt+ta.value.slice(b);const p=(pre+lead+txt).length;ta.focus();ta.setSelectionRange(p,p);ta.dispatchEvent(new Event('input',{bubbles:true}))}
 function stuNotesMD(){const m=snLoad(),d=STU.deck,rows=d.slides.filter(s=>m[snKey(STU.sb,STU.tid,s[0])]);if(!rows.length)return '';return '# '+d.title+': slide notes\n\n'+rows.map(s=>'## Slide '+s[0]+': '+s[1]+'\n\n'+m[snKey(STU.sb,STU.tid,s[0])].trim()+'\n').join('\n')}
-function stuCopy(){const md=stuNotesMD();if(!md){toast('No notes for this deck yet.');return}copyText(md,'Notes copied.','Could not copy. Use Export .md instead.')}
+function stuCopy(){const s=STU.list[STU.i];if(!s)return;const body=(s[2]||'').trim();const txt='Slide '+s[0]+': '+(s[1]||'')+(body?'\n\n'+body:'\n'+slideLink(STU.sb,STU.tid,s[0]));copyText(txt,'Slide copied.','Could not copy slide text.')}
 function stuExport(){const md=stuNotesMD();if(!md){toast('No notes for this deck yet.');return}downloadText(STU.tid+'-notes.md',md,'text/markdown')}
 function stuClick(e){const t=e.target;if(!t.closest)return;const th=t.closest('[data-sti]');if(th){STU.i=+th.getAttribute('data-sti');stuShow(false);return}
  const fc=t.closest('[data-sstf]');if(fc){STU.filt=fc.getAttribute('data-sstf');stuSyncFilt();stuRefilter();return}
@@ -4146,7 +4176,7 @@ function openSlideStudio(subj,tid,pno,box){const sb=slideSubjOf(tid,subj),deck=d
  // Hide the previous deck's slide until the new one has loaded, and start .sst-main scrolled to the top once visible.
  const im=document.getElementById('sst-img'),shown=()=>{im.style.visibility=''};im.removeAttribute('src');im.style.visibility='hidden';im.addEventListener('load',shown,{once:true});im.addEventListener('error',shown,{once:true});
  el.classList.add('sst-in');el.hidden=false;applyLang(el);const mainEl=el.querySelector('.sst-main');if(mainEl)mainEl.scrollTop=0;stuShow(true);stuCount();void el.offsetWidth;el.classList.remove('sst-in');
- const nb=el.querySelector('[data-sst="next"]');if(nb)nb.focus({preventScroll:true})}
+ const nb=el.querySelector('.sst-bc [data-sst="next"]');if(nb)nb.focus({preventScroll:true})}
 function closeSlideStudio(){const el=document.getElementById('s-studio');if(!el||!STU.open)return;STU.open=false;el.hidden=true;stuHelp(false);if(!mnOpen())document.documentElement.classList.remove('sst-lock');
  const box=STU.box,cur=STU.list[STU.i];let target=STU.ret;
  if(box&&document.contains(box)){const grid=box.getAttribute('data-view')==='grid',filt=String(STU.chap)!==box.getAttribute('data-chap')||STU.sq!==(box.getAttribute('data-sq')||''),usable=cur&&!STU.find&&STU.filt==='all'&&(box.getAttribute('data-sf')||'all')==='all',chg=filt||(!grid&&usable&&String(STU.i)!==box.getAttribute('data-pos'));
@@ -5777,10 +5807,25 @@ if(document.addEventListener){
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && anyRVModalOpen()) {
+    if (!anyRVModalOpen()) return;
+    if (e.key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();
       closeAllRVModals();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const dlg = document.querySelector('.rv-modal-wrap:not([hidden])');
+      if (!dlg) return;
+      const focusable = Array.prototype.filter.call(
+        dlg.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),
+        x => !x.disabled && x.offsetParent !== null
+      );
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1], ae = document.activeElement;
+      if (!dlg.contains(ae)) { e.preventDefault(); e.stopImmediatePropagation(); first.focus(); }
+      else if (e.shiftKey && ae === first) { e.preventDefault(); e.stopImmediatePropagation(); last.focus(); }
+      else if (!e.shiftKey && ae === last) { e.preventDefault(); e.stopImmediatePropagation(); first.focus(); }
     }
   });
   // A route change (back button, links inside a modal) leaves the topic, so its modals go too.
@@ -6022,44 +6067,46 @@ function hilite(scroll){const m=document.getElementById('main');if(!m)return;
  if(first){const sc=first.closest('[data-stage]'),art=first.closest('article.art');if(sc&&art)setStage(art,+sc.getAttribute('data-stage'),false);let d=first.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}if(scroll)setTimeout(()=>first.scrollIntoView({block:'center',behavior:'smooth'}),60)}}
 let sgItems=[],sgAct=-1;
 const sgEsc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-function sgMark(txt,qq){const i=txt.toLowerCase().indexOf(qq);return i<0?sgEsc(txt):sgEsc(txt.slice(0,i))+'<b>'+sgEsc(txt.slice(i,i+qq.length))+'</b>'+sgEsc(txt.slice(i+qq.length))}
+const SG_SUBJ={econ:'Econ',biz:'Biz',ess:'ESS'};
+function sgMark(txt,qq){if(window.PALETTE&&PALETTE.hl)return PALETTE.hl(txt,qq);const i=txt.toLowerCase().indexOf(qq);return i<0?sgEsc(txt):sgEsc(txt.slice(0,i))+'<b>'+sgEsc(txt.slice(i,i+qq.length))+'</b>'+sgEsc(txt.slice(i+qq.length))}
 function buildSugg(){const box=document.getElementById('sugg');if(!box)return;const raw=($('#q').value||'').trim(),qq=raw.toLowerCase();
- if(qq.length<1){box.hidden=true;sgItems=[];return}
- const top=[],terms=[],body=[],slides=[];
- const sDecks=SLIDE_CFG[MODE]?SLIDE_CFG[MODE].get():{};
- const sCfg=SLIDE_CFG[MODE];
- T.forEach(t=>{const nm=((NUM[t.id]||'')+' '+t.title+' '+tv(t.title)).toLowerCase();const sub=(t.unit||'').replace(/^B?\d+ · /,'');
-  const dk=sDecks[t.id];const sHit=dk&&dk.slides&&dk.slides.find(s=>(s[1]+' '+(s[2]||'')).toLowerCase().includes(qq));
-  if(nm.includes(qq))top.push({k:nm.indexOf(qq)===0||nm.indexOf(' '+qq)>=0?0:1,label:t.title,pre:NUM[t.id],sub:'Topic'+(sub?' · '+sub:''),id:t.id,txt:t.title});
-  else if((t.what+' '+(t.meaning||'')+' '+noteTxt(t)).toLowerCase().includes(qq))body.push({label:t.title,pre:NUM[t.id],sub:'Found in the notes',id:t.id,txt:t.title});
-  else if(sHit)slides.push({label:t.title,pre:NUM[t.id],sub:'Class slides · Slide '+sHit[0],id:t.id,txt:t.title,subj:MODE,tid:t.id,pno:sHit[0]})});
- if(sCfg){if((sCfg.title+' slides').toLowerCase().includes(qq))top.push({k:1,label:sCfg.title,sub:'Reference',id:sCfg.page,txt:sCfg.title});
-  Object.keys(sDecks).forEach(k=>{if(T.some(t=>t.id===k))return;const dk=sDecks[k];const sHit=dk&&dk.slides&&dk.slides.find(s=>(dk.title+' '+s[1]+' '+(s[2]||'')).toLowerCase().includes(qq));
-   if(sHit)slides.push({label:dk.title,sub:'Class slides · Slide '+sHit[0],slidePage:sCfg.page,subj:MODE,slideU:k,txt:dk.title,tid:k,pno:sHit[0]})})}
- (MODE==='biz'?BIZTERMS:(MODE==='ess'?ESSTERMS:GLOSS)).forEach(g=>{const n=g[0].toLowerCase();if(n.includes(qq))terms.push({k:n.indexOf(qq)===0?0:1,label:g[0],sub:'Key term',term:g[0],txt:g[0]})});
- top.sort((a,b)=>a.k-b.k);terms.sort((a,b)=>a.k-b.k);
- sgItems=[...top.slice(0,4),...terms.slice(0,3),...body.slice(0,2),...slides.slice(0,3)].slice(0,9);sgAct=-1;
- if(!sgItems.length){box.innerHTML='<div class="sgh">No suggestions. Press Enter to search the text.</div>';box.hidden=false;return}
- box.innerHTML=sgItems.map((x,i)=>'<a class="sg" role="option" data-i="'+i+'"><span>'+(x.pre?sgEsc(x.pre)+' · ':'')+sgMark(x.txt,qq)+'</span><small>'+sgEsc(x.sub)+'</small></a>').join('');box.hidden=false}
-function pickSugg(i){const x=sgItems[i];if(!x)return;const box=document.getElementById('sugg');box.hidden=true;
+ if(!raw){
+  const rec=window.PALETTE&&PALETTE.recent?PALETTE.recent():[];
+  if(!rec.length){box.hidden=true;sgItems=[];return}
+  sgItems=rec;sgAct=-1;
+  box.innerHTML='<div class="sgh sg-rec-hd"><span>Recent searches</span><button type="button" class="sg-clr" data-clear-rec="1">Clear</button></div>'
+   +rec.map((it,i)=>'<a class="sg" role="option" data-i="'+i+'"><div class="sg-top"><span class="sg-t">'+sgEsc(it.label)+'</span><span class="sg-meta">'+(it.s?SG_SUBJ[it.s]+' · ':'')+sgEsc(it.kind)+'</span></div>'+(it.sub?'<small class="sg-sub">'+sgEsc(it.sub)+'</small>':'')+'</a>').join('');
+  box.hidden=false;return;
+ }
+ if(window.PALETTE&&PALETTE.search){
+  const hits=PALETTE.search(raw,8);sgItems=hits;sgAct=-1;
+  if(!hits.length){box.innerHTML='<div class="sgh">No quick matches. Press Enter to open full search.</div>';box.hidden=false;return}
+  box.innerHTML=hits.map((it,i)=>'<a class="sg" role="option" data-i="'+i+'"><div class="sg-top"><span class="sg-t">'+sgMark(it.label,raw)+'</span><span class="sg-meta">'+(it.s?SG_SUBJ[it.s]+' · ':'')+sgEsc(it.kind)+'</span></div>'+(it.sub?'<small class="sg-sub">'+sgEsc(it.sub)+'</small>':'')+'</a>').join('')
+   +'<a class="sg sg-foot" role="option" data-i="all">All results for "'+sgEsc(raw)+'" (Ctrl+K)</a>';
+  box.hidden=false;return;
+ }
+ box.hidden=true;sgItems=[];}
+function pickSugg(i){const box=document.getElementById('sugg');if(box)box.hidden=true;
+ if(i==='all'){if(window.PALETTE)PALETTE.open(($('#q').value||'').trim());return}
+ const x=sgItems[+i];if(!x)return;
+ if(window.PALETTE&&PALETTE.pick){PALETTE.pick(x);return}
  if(x.term){$('#q').value=x.term;applySearch(x.term);go(MODE==='biz'?'bizterms':(MODE==='ess'?'essterms':'glossary'))}
- else if(x.pno){if(x.slidePage){const c=SLIDE_CFG[x.subj];window[c.stateU]=x.slideU||'';window[c.stateQ]='';go(x.slidePage)}else go(x.id);openSlideAt(x.subj,x.tid,x.pno)}
- else go(x.id)}
+ else if(x.href){location.hash=x.href.slice(1)}else if(x.id)go(x.id)}
 // Top tab bar on phones: fade only the side that still has hidden tabs.
 function topFade(el){if(!el||!el.classList)return;el.classList.toggle('mid',el.scrollLeft>4);el.classList.toggle('end',el.scrollLeft+el.clientWidth>=el.scrollWidth-4)}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('top2'))topFade(t)},true);
 window.addEventListener('resize',()=>document.querySelectorAll('.top2').forEach(topFade));
 // Open the studio on one slide once the page that holds its deck has rendered (used by search and deep links).
 function openSlideAt(subj,tid,pno){const tryOpen=n=>{const box=document.querySelector('.sdeck[data-stid="'+tid+'"]');if(box||n>=10){openSlideStudio(subj,tid,pno,box);return}setTimeout(()=>tryOpen(n+1),40)};setTimeout(()=>tryOpen(0),0)}
-function moveSugg(d){const box=document.getElementById('sugg');if(box.hidden||!sgItems.length)return;sgAct=(sgAct+d+sgItems.length)%sgItems.length;box.querySelectorAll('.sg').forEach((a,i)=>a.classList.toggle('on',i===sgAct));const on=box.querySelector('.sg.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
+function moveSugg(d){const box=document.getElementById('sugg');const opts=box?box.querySelectorAll('.sg'):[];if(!box||box.hidden||!opts.length)return;sgAct=(sgAct+d+opts.length)%opts.length;opts.forEach((a,i)=>a.classList.toggle('on',i===sgAct));const on=opts[sgAct];if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
 function applySearch(val){
   filter=val.trim().toLowerCase();
   buildNav();
   if($('#nav'))applyLang($('#nav'));
   if(current==='glossary'||current==='bizterms'||current==='essterms')show(current);else hilite(true);
 }
-// True while a dialog sits over the page (command palette, formula drawer or a workbench modal), so page shortcuts stay quiet.
-function rvOverlayOpen(){const pal=!!(window.PALETTE&&PALETTE.isOpen&&PALETTE.isOpen()),fd=document.querySelector('.fd-wrap');return pal||!!(fd&&!fd.hidden)||!!(window.rvAnyModalOpen&&rvAnyModalOpen())}
+// True while a dialog sits over the page (command palette, formula drawer, image lightbox or a workbench modal), so page shortcuts stay quiet.
+function rvOverlayOpen(){const pal=!!(window.PALETTE&&PALETTE.isOpen&&PALETTE.isOpen()),fd=document.querySelector('.fd-wrap'),lb=document.getElementById('d-lb');return pal||!!(fd&&!fd.hidden)||!!(lb&&!lb.hidden)||!!(window.rvAnyModalOpen&&rvAnyModalOpen())}
 document.addEventListener('input',e=>{if(!e.target)return;const sb=e.target.getAttribute&&e.target.getAttribute('data-srefq');if(sb){const cfg=SLIDE_CFG[sb];if(cfg)window[cfg.stateQ]=e.target.value;renderAllSlidesSearch(e.target.value,sb);return}if(e.target.hasAttribute&&e.target.hasAttribute('data-ssearch')){const box=e.target.closest('.sdeck');if(box){box.setAttribute('data-sq',e.target.value);box.setAttribute('data-pos','0');updateSlideDeck(box)}}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('sdeck-card')){e.preventDefault();e.target.click()}});
 // Arrow keys step the inline slide player while focus is inside it (capture phase, so topic paging does not also fire).
@@ -6067,27 +6114,25 @@ document.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRi
 $('#q').addEventListener('input',e=>{applySearch(e.target.value);buildSugg()});
 $('#q').addEventListener('focus',buildSugg);
 $('#q').addEventListener('blur',()=>setTimeout(()=>{const b=document.getElementById('sugg');if(b)b.hidden=true},150));
-document.getElementById('sugg').addEventListener('mousedown',e=>{e.preventDefault();const a=e.target.closest('.sg');if(a)pickSugg(+a.getAttribute('data-i'))});
+document.getElementById('sugg').addEventListener('mousedown',e=>{e.preventDefault();const clr=e.target.closest('[data-clear-rec]');if(clr){if(window.PALETTE&&PALETTE.clearRecent)PALETTE.clearRecent();buildSugg();return}const a=e.target.closest('.sg');if(a)pickSugg(a.getAttribute('data-i'))});
 $('#q').addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'){e.preventDefault();moveSugg(1)}
   else if(e.key==='ArrowUp'){e.preventDefault();moveSugg(-1)}
-  else if(e.key==='Enter'&&sgAct>=0&&!document.getElementById('sugg').hidden){e.preventDefault();e.stopPropagation();pickSugg(sgAct)}
+  else if(e.key==='Enter'&&sgAct>=0&&!document.getElementById('sugg').hidden){const opts=document.getElementById('sugg').querySelectorAll('.sg');const pickEl=opts[sgAct];if(pickEl){e.preventDefault();e.stopPropagation();pickSugg(pickEl.getAttribute('data-i'))}}
   else if(e.key==='Escape'&&!document.getElementById('sugg').hidden){document.getElementById('sugg').hidden=true}
   else if(e.key==='Enter'){e.stopPropagation();document.getElementById('sugg').hidden=true;if(sgItems.length){e.preventDefault();pickSugg(0)}else if(window.PALETTE){e.preventDefault();PALETTE.open(e.target.value)}}
   else if(e.key==='Escape'&&e.target.value){e.target.value='';applySearch('')}
 });
 if(document.addEventListener){
- // Tab stays inside My notes or the phone study sheet while either is open (both are modal).
- document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const dlg=mnOpen()?document.getElementById('s-mynotes'):null;if(!dlg)return;const f=Array.prototype.filter.call(dlg.querySelectorAll('button,a[href],input,summary'),x=>!x.disabled&&(x.offsetParent!==null||x.type==='file'));if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!dlg.contains(ae)){e.preventDefault();e.stopPropagation();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();e.stopPropagation();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();e.stopPropagation();a.focus()}});
- document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mnOpen()){e.preventDefault();e.stopPropagation();closeMyNotes();return}});
+ // Tab stays inside My notes or the studio while either is open (both are modal).
+ document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const dlg=mnOpen()?document.getElementById('s-mynotes'):null;if(!dlg)return;const f=Array.prototype.filter.call(dlg.querySelectorAll('button,a[href],input,summary'),x=>!x.disabled&&(x.offsetParent!==null||x.type==='file'));if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!dlg.contains(ae)){e.preventDefault();e.stopImmediatePropagation();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();e.stopImmediatePropagation();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();e.stopImmediatePropagation();a.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mnOpen()){e.preventDefault();e.stopImmediatePropagation();closeMyNotes();return}});
  document.addEventListener('keydown',e=>{if(!STU.open||mnOpen()||rvOverlayOpen())return;const el=document.getElementById('s-studio');if(!el)return;const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const help=document.getElementById('sst-help');if(typing){e.target.blur();const nb=el.querySelector('[data-sst="next"]');if(nb)nb.focus({preventScroll:true});return}if(help&&!help.hidden){stuHelp(false);return}closeSlideStudio();return}
-  if(e.key==='Tab'){const f=Array.prototype.filter.call(el.querySelectorAll('button,select,textarea,input,summary'),x=>!x.disabled&&x.tabIndex>=0&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!el.contains(ae)){e.preventDefault();e.stopPropagation();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();e.stopPropagation();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();e.stopPropagation();a.focus()}return}
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const help=document.getElementById('sst-help');if(typing){e.target.blur();const nb=el.querySelector('.sst-bc [data-sst="next"]');if(nb)nb.focus({preventScroll:true});return}if(help&&!help.hidden){stuHelp(false);return}closeSlideStudio();return}
+  if(e.key==='Tab'){const f=Array.prototype.filter.call(el.querySelectorAll('button,a[href],select,textarea,input,summary'),x=>!x.disabled&&x.tabIndex>=0&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1],ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#toast'))return;if(!el.contains(ae)){e.preventDefault();e.stopImmediatePropagation();a.focus()}else if(e.shiftKey&&ae===a){e.preventDefault();e.stopImmediatePropagation();z.focus()}else if(!e.shiftKey&&ae===z){e.preventDefault();e.stopImmediatePropagation();a.focus()}return}
   if(e.altKey||e.ctrlKey||e.metaKey||typing)return;const k=e.key;
   if(k==='ArrowRight'){e.preventDefault();stuStep(1)}else if(k==='ArrowLeft'){e.preventDefault();stuStep(-1)}
   else if(k==='Home'){e.preventDefault();stuGo(0)}else if(k==='End'){e.preventDefault();stuGo(STU.list.length-1)}
-  else if(k==='n'||k==='N'){e.preventDefault();if(window.STUPLUS&&STUPLUS.setTab)STUPLUS.setTab('slide');stuToggleNotes(true);const ta=document.getElementById('sst-ta');if(!ta.disabled)ta.focus()}
-  else if(k==='h'||k==='H'){e.preventDefault();stuToggleNotes()}else if(k==='f'||k==='F'){e.preventDefault();stuToggleFlag()}
   else if(k==='/'){e.preventDefault();document.getElementById('sst-find').focus()}else if(k==='z'||k==='Z'){e.preventDefault();stuCycleZoom()}
   else if(k==='?'){e.preventDefault();stuHelp()}});
  document.addEventListener('keydown',e=>{if(STU.open||mnOpen()||rvOverlayOpen())return;if(e.altKey||e.ctrlKey||e.metaKey)return;if(/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName))return;const i=T.findIndex(t=>t.id===current);if(i<0)return;if(e.key==='ArrowRight'&&i<T.length-1)go(T[i+1].id);if(e.key==='ArrowLeft'&&i>0)go(T[i-1].id)});
