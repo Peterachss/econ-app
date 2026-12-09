@@ -108,7 +108,7 @@
       drawer.innerHTML = '<aside class="fd" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="fd-top"><h2 id="fd-h">Formulas</h2><button type="button" class="reset" data-fd="close">Close</button></div><div class="fd-body"></div></aside>';
       document.body.appendChild(drawer);
       drawer.addEventListener('mousedown', e => { if (e.target === drawer) closeDrawer(); });
-      drawer.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); } if (e.key === 'Tab') { const f = drawer.querySelectorAll('button,a[href]'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+      drawer.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeDrawer(); } if (e.key === 'Tab') { e.stopPropagation(); const f = drawer.querySelectorAll('button,a[href]'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
     }
     drawerFrom = document.activeElement;
     drawer.querySelector('.fd-body').innerHTML = drawerRows() + '<p><a href="#' + (mode() === 'biz' ? 'bizformulas' : mode() === 'ess' ? 'essformulas' : 'formulas') + '" data-fd="close">Open the full formula sheet</a></p>';
@@ -149,7 +149,7 @@
     const ids = Array.from(document.querySelectorAll('[data-ppt]:checked')).map(c => c.getAttribute('data-ppt'));
     if (!ids.length) { say('Tick at least one topic first.'); return; }
     const ts = topics().filter(t => ids.includes(t.id)), main = document.getElementById('main');
-    main.innerHTML = '<div class="card notes pp-out"><p class="pp-acts no-print"><a href="#printpack">Back to topic choice</a></p><h1>Revision pack</h1><p class="what">' + ts.length + ' topic' + (ts.length === 1 ? '' : 's') + '</p>' + ts.map(topicPrintHTML).join('') + '</div>';
+    main.innerHTML = '<div class="card notes pp-out"><p class="pp-acts no-print"><button type="button" class="reset" data-pp="back">Back to topic choice</button></p><h1>Revision pack</h1><p class="what">' + ts.length + ' topic' + (ts.length === 1 ? '' : 's') + '</p>' + ts.map(topicPrintHTML).join('') + '</div>';
     lang(main);
     setTimeout(() => window.print(), 150);
   }
@@ -185,7 +185,8 @@
     const h = t.closest('#main article.art > section > h3.rd-h'); if (h) { const s = h.parentElement; setSection(s, s.classList.contains('rd-closed')); return; }
     const fd = t.closest('[data-fd="close"]'); if (fd) { closeDrawer(); return; }
     const pp = t.closest('[data-pp]');
-    if (pp) { const a = pp.getAttribute('data-pp'); if (a === 'print') printPack(); else document.querySelectorAll('[data-ppt]').forEach(c => { c.checked = a === 'all'; }); }
+    // The pack replaces #main while the hash stays #printpack, so a link back would not fire hashchange.
+    if (pp) { const a = pp.getAttribute('data-pp'); if (a === 'print') printPack(); else if (a === 'back') { if (typeof show === 'function') show('printpack'); } else document.querySelectorAll('[data-ppt]').forEach(c => { c.checked = a === 'all'; }); }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && pop && !pop.hidden) { const f = popFor; hidePop(); if (f) f.focus(); return; }

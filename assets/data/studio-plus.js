@@ -119,6 +119,9 @@
     lang(el);
     el.querySelector('.stp-card').addEventListener('submit', saveCard);
     el.addEventListener('click', e => {
+      // "Open the topic page" for the topic already behind the studio changes no hash, so close the studio here.
+      const tl = e.target.closest && e.target.closest('#stp-topic a[href^="#"]');
+      if (tl && tl.getAttribute('href') === location.hash && typeof closeSlideStudio === 'function') { e.preventDefault(); closeSlideStudio(); return; }
       const b = e.target.closest && e.target.closest('[data-stp]'); if (!b) return;
       const a = b.getAttribute('data-stp');
       if (a === 'cmp') setCompare(!pinned); else if (a === 'swap') swap(); else if (a === 'fs') toggleFull();
@@ -141,11 +144,20 @@
     if (s && stx && q && !/^\d+$/.test(q) && s[2]) { stx.innerHTML = markText(s[2], q); const d = stx.closest('details'); if (d) d.open = true; }
   }
 
+  const overlayOpen = () => typeof window.rvOverlayOpen === 'function' && window.rvOverlayOpen();
   document.addEventListener('keydown', e => {
     const S = stu(); if (!S || !S.open || !root || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (overlayOpen()) return;
+    // Escape closes the flashcard form first; the studio stays open until the next Escape.
+    const card = root.querySelector('.stp-card');
+    if (e.key === 'Escape' && card && !card.hidden) {
+      e.preventDefault(); e.stopImmediatePropagation(); card.hidden = true;
+      const fb = root.querySelector('[data-stp="card"]'); if (fb) fb.focus({ preventScroll: true });
+      return;
+    }
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if ((e.key || '').toLowerCase() === 'c') { e.preventDefault(); setCompare(!pinned); }
   });
 
-  window.STUPLUS = { init, onShow, cards: loadCards };
+  window.STUPLUS = { init, onShow, cards: loadCards, setTab: which => { if (root && tab !== which) setTab(which); } };
 })();

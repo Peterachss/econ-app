@@ -157,6 +157,9 @@
   function choose(i) {
     const it = items[i]; if (!it) return;
     close(false);
+    // A leftover header search would keep filtering and highlighting the page we are about to open.
+    const q = document.getElementById('q');
+    if (q && q.value) { q.value = ''; if (typeof applySearch === 'function') applySearch(''); }
     if (location.hash === it.href) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = it.href.slice(1);
     if (it.kind === 'Term') setTimeout(() => {
       const want = norm(it.label), b = Array.from(document.querySelectorAll('#main td b')).find(x => norm(x.textContent) === want);
@@ -170,11 +173,12 @@
     inp = box.querySelector('.pal-in'); list = box.querySelector('.pal-list');
     inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { timer = 0; render(); }, 60); });
     box.addEventListener('keydown', e => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Enter') { e.preventDefault(); if (timer) { clearTimeout(timer); timer = 0; render(); } choose(active); }
-      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
-      else if (e.key === 'Tab') e.preventDefault();
+      // Keys the palette handles stop here, so page shortcuts (topic arrows, the studio, modals) do not also run.
+      if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); setActive(active - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (timer) { clearTimeout(timer); timer = 0; render(); } choose(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); }
     });
     box.addEventListener('mousedown', e => { if (e.target === box) { close(true); return; } if (e.target !== inp) e.preventDefault(); });
     list.addEventListener('click', e => { const li = e.target.closest('[data-pal]'); if (li) choose(+li.getAttribute('data-pal')); });
@@ -197,9 +201,10 @@
 
   document.addEventListener('keydown', e => {
     const k = (e.key || '').toLowerCase(), tgt = e.target, typing = !!tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
+    if (k === 'escape' && isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); close(true); return; }
     if ((e.ctrlKey || e.metaKey) && !e.altKey && k === 'k') { e.preventDefault(); if (isOpen()) close(true); else open(tgt && tgt.id === 'q' ? tgt.value : ''); return; }
     if (k === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !isOpen() && !studioOpen()) { e.preventDefault(); open(''); return; }
-    if (k === 'enter' && tgt && tgt.id === 'q' && tgt.value.trim()) { e.preventDefault(); open(tgt.value); }
+    if (k === 'enter' && !e.defaultPrevented && tgt && tgt.id === 'q' && tgt.value.trim()) { e.preventDefault(); open(tgt.value); }
   });
 
   window.PALETTE = { open, close, isOpen, search, norm, textMatch, variants };

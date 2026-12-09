@@ -18,7 +18,7 @@
   function word(w) {
     if (w.length === 1) return mi(w);
     if (/^[A-Z][A-Z0-9]*$/.test(w)) return mi(w, true);
-    if (/^[a-z][A-Z]$/.test(w)) return mi(w[0]) + mi(w[1]);
+    if (/^[a-z][A-Z]$/.test(w)) return '<mrow>' + mi(w[0]) + mi(w[1]) + '</mrow>';
     return mtext(w);
   }
   const SUBS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', 'ₙ': 'n' };
@@ -85,8 +85,8 @@
         if (p >= ts.length || (end && ts[p].v === end)) break;
         if (ts[p].v === '_' || ts[p].v === '^') {
           const base = out.pop() || '<mrow></mrow>'; let sub = null, sup = null;
-          while (ts[p] && (ts[p].v === '_' || ts[p].v === '^')) { const k = ts[p++].v; const g = row(group()); if (k === '_') sub = g; else sup = g; skip(); }
-          out.push(sub && sup ? '<msubsup>' + base + sub + sup + '</msubsup>' : sub ? '<msub>' + base + sub + '</msub>' : '<msup>' + base + sup + '</msup>');
+          while (ts[p] && (ts[p].v === '_' || ts[p].v === '^')) { const k = ts[p++].v; const g = row(group()) || '<mrow></mrow>'; if (k === '_') sub = g; else sup = g; skip(); }
+          out.push(sub !== null && sup !== null ? '<msubsup>' + base + sub + sup + '</msubsup>' : sub !== null ? '<msub>' + base + sub + '</msub>' : '<msup>' + base + sup + '</msup>');
           continue;
         }
         out.push(atom());
@@ -123,7 +123,7 @@
       if (!t) return [];
       if (t.k === 'o' && t.v === '(') { p++; const inner = sum(); if (isOp(')')) p++; return [OPEN, ...inner, CLOSE]; }
       if (t.k === 'o' && t.v === '−') { p++; return [mo('−'), ...factor()]; }
-      if (t.k === 'n') { p++; return [mn(t.v) + (t.pct ? mo('%') : '')]; }
+      if (t.k === 'n') { p++; return t.pct ? [mn(t.v), mo('%')] : [mn(t.v)]; }
       if (t.k === 'w') {
         p++;
         const sub = /([₀₁₂₃₄ₙ])$/.exec(t.v);
@@ -158,7 +158,7 @@
       while (p < ts.length) {
         const before = p; out.push(...sum());
         if (ts[p] && ts[p].k === 'o' && '=,:;)'.includes(ts[p].v)) { const v = ts[p++].v; out.push(v === ',' || v === ';' ? mo(v, ' separator="true"') : mo(v)); }
-        if (p === before) { out.push(factor()[0] || ''); if (p === before) p++; }
+        if (p === before) { out.push(...factor()); if (p === before) p++; }
       }
       return wrap(row(out), display);
     } catch (e) { return '<span class="mth-fallback">' + esc(src) + '</span>'; }

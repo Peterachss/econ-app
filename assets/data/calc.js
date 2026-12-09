@@ -19,6 +19,7 @@
         const kind = String(v.kind).trim().toUpperCase(), x1 = num(v.x1), x2 = num(v.x2), q1 = num(v.q1), q2 = num(v.q2);
         if (!['PED', 'YED', 'PES', 'XED'].includes(kind)) return bad('Type must be PED, YED, PES or XED.');
         if ([x1, x2, q1, q2].some(isNaN) || x1 === 0 || q1 === 0) return bad('Enter numbers, and the original values cannot be 0.');
+        if (x1 === x2) return bad('The new value must differ from the original, or there is no change to measure.', 'x2');
         const dq = (q2 - q1) / q1 * 100, dx = (x2 - x1) / x1 * 100, e = dq / dx;
         const cause = kind === 'YED' ? 'income' : (kind === 'XED' ? 'price of the other good' : 'price');
         let read = '';
@@ -105,6 +106,7 @@
       calc(v) {
         const n1 = num(v.n1), i1 = num(v.i1), n2 = num(v.n2), i2 = num(v.i2);
         if ([n1, i1, n2, i2].some(isNaN) || i1 <= 0 || i2 <= 0) return bad('Enter numbers, with price indices above 0.');
+        if (n1 <= 0) return bad('Nominal GDP in year 1 must be above 0.', 'n1');
         const r1 = n1 / i1 * 100, r2 = n2 / i2 * 100, g = (r2 - r1) / r1 * 100, gn = (n2 - n1) / n1 * 100;
         return { steps: [
           ['Real GDP, year 1', f(n1) + ' / ' + f(i1) + ' x 100', f(r1)],
@@ -122,6 +124,7 @@
       calc(v) {
         const s = list(v.q);
         if (s.length < 2 || s.some(isNaN) || s.some(x => x < 0)) return bad('Enter at least two shares, poorest group first.');
+        if (s.some((x, i) => i > 0 && x < s[i - 1])) return bad('List the shares from the poorest group to the richest, so each share is at least as big as the one before.', 'q');
         const tot = s.reduce((a, b) => a + b, 0);
         if (Math.abs(tot - 100) > 0.5) return bad('The shares should add up to 100 (they add up to ' + f(tot) + ').');
         let cy = 0; const pts = [[0, 0]]; s.forEach((x, i) => { cy += x; pts.push([(i + 1) / s.length * 100, cy]); });
@@ -145,10 +148,12 @@
       calc(v) {
         const fc = num(v.fc), p = num(v.p), vc = num(v.vc), q = num(v.q), tp = num(v.tp) || 0;
         if ([fc, p, vc, q].some(isNaN)) return bad('Enter numbers.');
+        if (fc < 0) return bad('Fixed costs cannot be negative.', 'fc');
+        if (q < 0) return bad('Expected sales cannot be negative.', 'q');
         const c = p - vc;
         if (c <= 0) return bad('Price must be above variable cost, or the business can never break even.');
         const be = fc / c, mos = q - be, profit = c * q - fc, tq = (fc + tp) / c;
-        const W = 300, H = 200, maxQ = Math.max(q, be) * 1.3, maxY = Math.max(p * maxQ, fc + vc * maxQ) * 1.05;
+        const W = 300, H = 200, maxQ = Math.max(q, be, 1) * 1.3, maxY = Math.max(p * maxQ, fc + vc * maxQ, 1) * 1.05;
         const X = x => 34 + x / maxQ * (W - 44), Y = y => H - 22 - y / maxY * (H - 34);
         const svg = '<svg class="calc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Break-even chart"><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(maxQ) + '" y2="' + Y(0) + '" class="calc-ax"/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(maxY) + '" class="calc-ax"/>' +
           '<line x1="' + X(0) + '" y1="' + Y(fc) + '" x2="' + X(maxQ) + '" y2="' + Y(fc) + '" class="calc-ln3"/><line x1="' + X(0) + '" y1="' + Y(fc) + '" x2="' + X(maxQ) + '" y2="' + Y(fc + vc * maxQ) + '" class="calc-ln2"/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(maxQ) + '" y2="' + Y(p * maxQ) + '" class="calc-ln"/>' +
@@ -172,6 +177,7 @@
       calc(v) {
         const cost = num(v.cost), cf = list(v.cf), r = num(v.r);
         if (isNaN(cost) || cost <= 0 || !cf.length || cf.some(isNaN) || isNaN(r)) return bad('Enter the cost, a list of yearly cash flows and a rate.');
+        if (r <= -100) return bad('The discount rate must be above -100%.', 'r');
         let cum = -cost, pb = null; const steps = [];
         cf.forEach((x, i) => { const prev = cum; cum += x; if (pb === null && cum >= 0) pb = i + (-prev) / x; steps.push(['Cumulative cash flow, year ' + (i + 1), f(prev) + ' + ' + f(x), f(cum)]); });
         const total = cf.reduce((a, b) => a + b, 0), arr = (total - cost) / cf.length / cost * 100;
@@ -228,6 +234,7 @@
       calc(v) {
         const c = num(v.cogs), s1 = num(v.s1), s2 = num(v.s2), rev = num(v.rev), deb = num(v.deb), cred = num(v.cred), ncl = num(v.ncl), ce = num(v.ce);
         if ([c, s1, s2, rev, deb, cred, ncl, ce].some(isNaN) || c <= 0 || rev <= 0 || ce <= 0) return bad('Enter numbers above 0.');
+        if (s1 < 0 || s2 < 0 || s1 + s2 <= 0) return bad('Stock cannot be negative, and opening plus closing stock must be above 0.', s1 < 0 ? 's1' : 's2');
         const avg = (s1 + s2) / 2, times = c / avg;
         return { steps: [
           ['Average stock', '(' + f(s1) + ' + ' + f(s2) + ') / 2', f(avg)],
@@ -311,6 +318,7 @@
       calc(v) {
         const g = num(v.gpp), rp = num(v.rp), food = num(v.food), fa = num(v.faeces), rc = num(v.rc);
         if ([g, rp, food, fa, rc].some(isNaN)) return bad('Enter numbers.');
+        if (food <= 0) return bad('Food eaten by consumers must be above 0.', 'food');
         const npp = g - rp, gsp = food - fa, nsp = gsp - rc;
         return { steps: [
           ['NPP', f(g) + ' minus ' + f(rp), f(npp)],
@@ -410,7 +418,7 @@
     const out = box.querySelector('.calc-out'); let r;
     if ([...box.querySelectorAll('[data-k]')].some(i => !i.value.trim() && i.getAttribute('data-k') !== 'tp')) {
       clearErrs(box);
-      out.classList.remove('is-stale'); out.innerHTML = '<p class="calc-empty">Fill in every box to see the working.</p>';
+      out.classList.remove('is-stale'); out.hidden = false; out.innerHTML = '<p class="calc-empty">Fill in every box to see the working.</p>';
       if (window.applyLang) applyLang(out); return;
     }
     try { r = c.calc(v); } catch (e) { r = bad('Those numbers could not be worked out. Check each box.'); }
@@ -418,18 +426,13 @@
     if (r.error) {
       const inp = r.field && box.querySelector('[data-k="' + r.field + '"]');
       if (inp) { inp.setAttribute('aria-invalid', 'true'); const e = box.querySelector('#' + inp.id + '-e'); if (e) { e.textContent = r.error; e.hidden = false; } }
-      const hasResult = !!out.firstChild && !out.querySelector('.calc-empty');
-      if (hasResult) {
-        out.classList.add('is-stale');
-        if (!inp) { const bn = document.createElement('div'); bn.className = 'ui-banner is-error calc-err'; bn.setAttribute('role', 'alert'); bn.textContent = r.error; out.before(bn); }
-      } else {
-        out.classList.remove('is-stale');
-        out.innerHTML = '<p class="calc-empty" role="alert">' + esc(inp ? 'Fix the highlighted box to see the working.' : r.error) + '</p>';
-      }
+      // Never leave the previous answer on screen next to an error: replace it with the message.
+      out.classList.remove('is-stale'); out.hidden = false;
+      out.innerHTML = '<p class="calc-empty" role="alert">' + esc(inp ? 'Fix the highlighted box to see the working.' : r.error) + '</p>';
       if (window.applyLang) applyLang(box);
       return;
     }
-    out.classList.remove('is-stale');
+    out.classList.remove('is-stale'); out.hidden = false;
     const warn = box.querySelector('.calc-warn');
     if (c.checks && warn) {
       const broken = [...box.querySelectorAll('[data-chk]')].filter(x => !x.checked).map(x => c.checks[+x.getAttribute('data-chk')]);
@@ -449,7 +452,7 @@
     const act = b.getAttribute('data-calc-act');
     box.querySelectorAll('[data-k]').forEach(i => { i.value = act === 'example' ? i.getAttribute('data-def') : ''; });
     box.querySelectorAll('[data-chk]').forEach(x => { x.checked = true; });
-    if (act === 'reset') { clearErrs(box); const out = box.querySelector('.calc-out'); out.innerHTML = '<p class="calc-empty">Fill in the boxes to see the working.</p>'; out.classList.remove('is-stale'); const w = box.querySelector('.calc-warn'); if (w) w.hidden = true; const first = box.querySelector('[data-k]'); if (first) first.focus(); return; }
+    if (act === 'reset') { clearErrs(box); const out = box.querySelector('.calc-out'); out.innerHTML = '<p class="calc-empty">Fill in the boxes to see the working.</p>'; out.classList.remove('is-stale'); out.hidden = false; const w = box.querySelector('.calc-warn'); if (w) w.hidden = true; const first = box.querySelector('[data-k]'); if (first) first.focus(); return; }
     run(box);
   });
 

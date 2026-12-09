@@ -10,11 +10,15 @@
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const subj = () => (typeof MODE !== 'undefined' ? MODE : 'econ');
   // Flashcards you made from slides (studio-plus.js) come first, then the subject's key terms.
-  const myCards = () => { try { const a = JSON.parse(localStorage.getItem('econ-cards-v1') || '[]'); return Array.isArray(a) ? a.filter(c => c && c.s === subj() && c.f && c.b).map(c => [esc(c.f), esc(c.b), 'Your card']) : []; } catch (e) { return []; } };
+  const myCards = () => { try { const a = JSON.parse(localStorage.getItem('econ-cards-v1') || '[]'); return Array.isArray(a) ? a.filter(c => c && c.s === subj() && c.f && c.b).map(c => [String(c.f), String(c.b), 'Your card', true]) : []; } catch (e) { return []; } };
   const terms = () => { let base = []; try { base = subj() === 'biz' ? BIZTERMS : (subj() === 'ess' ? ESSTERMS : GLOSS); } catch (e) { base = []; } return myCards().concat(base); };
-  const tid = t => subj() + ':term:' + t[0];
+  // Own cards keep the escaped front in their key, as older versions stored it, so saved review progress still matches.
+  const tid = t => subj() + ':term:' + (t[3] === true ? esc(t[0]) : t[0]);
   const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  let srsCur = null, srsShow = false, clzCur = null, clzRes = null, bankQ = null;
+  // Your own cards (x[3] true) hold raw text: never run them through plain() or insert them unescaped.
+  const defText = x => x[3] ? String(x[1]).replace(/\s+/g, ' ').trim() : plain(x[1]);
+  const count = v => Math.max(0, parseInt(v, 10) || 0);
+  let srsCur = null, srsShow = false, clzCur = null, clzSubj = null, clzRes = null, bankQ = null;
 
   // SM-2: grade 0-5. Below 3 restarts the interval; otherwise the interval grows by the ease factor.
   function sm2(c, g) {
@@ -45,7 +49,7 @@
     const x = srsCur, c = load(KEY_SRS)[tid(x)];
     return head + '<p class="obj">' + list.length + ' cards due today. Say the definition in your head, then check.</p>' +
       '<div class="sr-card"><p class="sr-tag">' + (c ? 'Review' : 'New card') + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</p><p class="sr-term">' + esc(x[0]) + '</p>' +
-      (srsShow ? '<p class="sr-def">' + plain(x[1]) + '</p><p class="sr-ask">How well did you know it?</p><div class="sr-grades"><button type="button" data-sr="1">Again</button><button type="button" data-sr="3">Hard</button><button type="button" data-sr="4">Good</button><button type="button" data-sr="5">Easy</button></div>'
+      (srsShow ? '<p class="sr-def">' + (x[3] ? esc(defText(x)) : plain(x[1])) + '</p><p class="sr-ask">How well did you know it?</p><div class="sr-grades"><button type="button" data-sr="1">Again</button><button type="button" data-sr="3">Hard</button><button type="button" data-sr="4">Good</button><button type="button" data-sr="5">Easy</button></div>'
         : '<button type="button" class="sr-show" data-sr="show">Show definition</button>') + '</div>';
   }
 
@@ -53,7 +57,7 @@
     const m = load(KEY_MIS), pre = subj() + ':', keys = Object.keys(m).filter(k => k.indexOf(pre) === 0);
     if (!keys.length) return head + '<p class="obj">No mistakes saved. Missed multiple-choice answers and recall questions you mark "To review" appear here until you get them right twice in a row.</p>';
     const rows = keys.map(k => {
-      const p = k.split(':'), kind = p[1], id = p.slice(2).join(':'), streak = m[k].s || 0;
+      const p = k.split(':'), kind = p[1], id = p.slice(2).join(':'), streak = count(m[k] && m[k].s);
       if (kind === 'mcq' && typeof ESSMCQ !== 'undefined' && ESSMCQ[+id]) {
         const it = ESSMCQ[+id];
         return '<div class="mis-item"><p class="mis-q">' + esc(it.q) + '</p><div class="mis-opts">' + it.opts.map((o, i) => '<button type="button" data-mis="' + esc(k) + '" data-mis-opt="' + i + '">' + esc(o) + '</button>').join('') + '</div><p class="mis-st">Right ' + streak + ' of 2 times in a row</p></div>';
@@ -66,19 +70,19 @@
   }
 
   function makeCloze() {
-    const all = terms().filter(x => plain(x[1]).split(' ').length >= 6);
+    const all = terms().filter(x => defText(x).split(' ').length >= 6);
     if (!all.length) return null;
-    const x = all[Math.floor(Math.random() * all.length)], words = plain(x[1]).split(' ');
+    const x = all[Math.floor(Math.random() * all.length)], words = defText(x).split(' ');
     const stop = /^(which|where|there|their|these|those|about|other|being|would|could|should|because|between|through)$/i;
-    const cand = words.map((w, i) => [w.replace(/[^A-Za-z-]/g, ''), i]).filter(([w]) => w.length >= 6 && !stop.test(w));
+    const cand = words.map((w, i) => [w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ''), i]).filter(([w]) => /^[A-Za-z-]+$/.test(w) && w.length >= 6 && !stop.test(w));
     if (!cand.length) return null;
     const [ans, i] = cand.sort((a, b) => b[0].length - a[0].length)[Math.floor(Math.random() * Math.min(3, cand.length))];
     const shown = words.map((w, j) => j === i ? w.replace(ans, '_____') : w).join(' ');
-    return { term: x[0], text: shown, ans, full: plain(x[1]) };
+    return { term: x[0], text: shown, ans, full: defText(x) };
   }
   function clozePage(head) {
-    if (!clzCur) { clzCur = makeCloze(); clzRes = null; }
-    const st = load(KEY_CLZ), score = (st.right || 0) + ' / ' + (st.total || 0);
+    if (!clzCur || clzSubj !== subj()) { clzCur = makeCloze(); clzSubj = subj(); clzRes = null; }
+    const st = load(KEY_CLZ), score = count(st.right) + ' / ' + count(st.total);
     if (!clzCur) return head + '<p class="obj">No definitions available for this subject.</p>';
     return head + '<p class="obj">Type the missing word, exactly as the IB definition says it. Score: ' + score + '</p><div class="sr-card"><p class="sr-term">' + esc(clzCur.term) + '</p><p class="sr-def">' + esc(clzCur.text) + '</p>' +
       '<form class="clz-form" data-clz="1"><label class="clz-l"><span>Missing word</span><input type="text" id="clz-in" autocomplete="off" autocapitalize="off" spellcheck="false"' + (clzRes ? ' disabled' : '') + '></label>' + (clzRes ? '' : '<button type="submit">Check</button>') + '</form>' +
@@ -130,7 +134,7 @@
     if (mi) { const k = mi.getAttribute('data-mis'), m = load(KEY_MIS); if (!has(m, k)) return; let ok;
       if (mi.hasAttribute('data-mis-opt')) { const id = +k.split(':')[2]; ok = typeof ESSMCQ !== 'undefined' && ESSMCQ[id] && ESSMCQ[id].a === +mi.getAttribute('data-mis-opt'); if (window.toast) toast(ok ? 'Correct.' : 'Not quite. Try it again later.'); }
       else ok = mi.getAttribute('data-mis-ok') === '1';
-      m[k].s = ok ? (m[k].s || 0) + 1 : 0; if (m[k].s >= 2) { delete m[k]; if (window.toast) toast('Fixed: removed from your mistakes.'); } save(KEY_MIS, m); rerender(); return; }
+      m[k].s = ok ? count(m[k].s) + 1 : 0; if (m[k].s >= 2) { delete m[k]; if (window.toast) toast('Fixed: removed from your mistakes.'); } save(KEY_MIS, m); rerender(); return; }
     if (t.closest('[data-clz-next]')) { clzCur = null; clzRes = null; rerender(); return; }
     if (t.closest('[data-bank]')) { const qs = bankPool(); if (qs.length) bankQ = qs[Math.floor(Math.random() * qs.length)].id; rerender(); return; }
   });
@@ -138,7 +142,7 @@
     const f = e.target; if (!f.matches || !f.matches('[data-clz]')) return; e.preventDefault();
     const inp = document.getElementById('clz-in'); if (!inp || !clzCur) return;
     const ok = inp.value.trim().toLowerCase().replace(/[^a-z-]/g, '') === clzCur.ans.toLowerCase();
-    const st = load(KEY_CLZ); st.total = (st.total || 0) + 1; if (ok) st.right = (st.right || 0) + 1; save(KEY_CLZ, st); clzRes = { ok }; rerender();
+    const st = load(KEY_CLZ); st.total = count(st.total) + 1; st.right = count(st.right) + (ok ? 1 : 0); save(KEY_CLZ, st); clzRes = { ok }; rerender();
   });
 
   window.STUDY = {
@@ -146,7 +150,7 @@
     modesExtra, page, dueCount, misCount,
     // Called by the existing quiz handlers so missed answers land in the mistake notebook.
     recordMcq(gi, ok) { const m = load(KEY_MIS), k = subj() + ':mcq:' + gi; if (!ok) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } },
-    recordRecall(id, got) { const m = load(KEY_MIS), k = subj() + ':recall:' + id; if (!got) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } else if (has(m, k)) { m[k].s = (m[k].s || 0) + 1; if (m[k].s >= 2) delete m[k]; save(KEY_MIS, m); } },
+    recordRecall(id, got) { const m = load(KEY_MIS), k = subj() + ':recall:' + id; if (!got) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } else if (has(m, k) && m[k] && typeof m[k] === 'object') { m[k].s = count(m[k].s) + 1; if (m[k].s >= 2) delete m[k]; save(KEY_MIS, m); } },
     // Adds a command-term hint under exam practice questions on topic pages.
     decorate() { document.querySelectorAll('#main .practice').forEach(sec => { if (sec.querySelector('.cmd-hint')) return; const q = sec.querySelector('p'); const c = q && cmdOf(q.textContent); if (c) q.insertAdjacentHTML('afterend', '<p class="cmd-hint"><b>' + c[0] + ':</b> ' + esc(c[1]) + '</p>'); }); },
     COMMAND

@@ -2,7 +2,7 @@
 // Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
 // Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
 // econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
-const CACHE = 'econ-app-c1c4517d';
+const CACHE = 'econ-app-2ab9f476';
 const OFFLINE = 'econ-slides-offline';
 const ASSETS = [
  "./",
@@ -12,24 +12,23 @@ const ASSETS = [
  "./assets/econ-slides/manifest.js?v=21c4f6e2",
  "./assets/biz-slides/manifest.js?v=55c2a555",
  "./assets/photos/manifest.js?v=2c5e751d",
- "./assets/data/basic-econ.js?v=ee44938e",
- "./assets/data/basic-biz.js?v=ac9d375f",
- "./assets/data/basic-ess.js?v=8544d8f5",
  "./assets/data/stage1.js?v=4b3fba42",
- "./assets/data/math.js?v=4a66cb76",
- "./assets/data/calc.js?v=6f28a997",
- "./assets/data/study.js?v=3b65062e",
+ "./assets/data/math.js?v=29136f42",
+ "./assets/data/calc.js?v=6cb5cae1",
+ "./assets/data/study.js?v=87561988",
  "./assets/data/progress.js?v=952a51c0",
- "./assets/data/palette.js?v=34e84151",
- "./assets/data/studio-plus.js?v=95712668",
+ "./assets/data/palette.js?v=48f22390",
+ "./assets/data/studio-plus.js?v=aa0da72a",
  "./assets/data/examples.js?v=da4f42fd",
  "./assets/data/videos.js?v=80fd44d6",
- "./assets/data/reading.js?v=de670315",
- "./assets/data/offline.js?v=1147cf66",
+ "./assets/data/reading.js?v=0fad4b9b",
+ "./assets/data/offline.js?v=fc78ffe9",
  "./assets/archify/ess-viewer.css",
  "./assets/archify/ess-viewer.js",
  "./assets/icons/icon-192.png",
- "./assets/icons/icon-512.png"
+ "./assets/icons/icon-512.png",
+ "./assets/icons/icon-maskable-512.png",
+ "./assets/icons/apple-touch-icon.png"
 ];
 const NETWORK_TIMEOUT_MS = 5000;
 
@@ -67,7 +66,8 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  const network = fetch(req).then((res) => keep(req, res));
+  // A server error (5xx) counts as a failed network: use the cached copy when there is one.
+  const network = fetch(req).then((res) => (res.status >= 500 ? fromCache(req).then((hit) => hit || res) : keep(req, res)));
   const timeout = new Promise((resolve) => setTimeout(() => resolve(null), NETWORK_TIMEOUT_MS));
   e.respondWith(
     Promise.race([network.catch(() => null), timeout])

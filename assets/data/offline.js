@@ -1,7 +1,7 @@
 // Backup and restore of everything this app saves in the browser, in one file, and "Save slides offline"
 // for a whole subject (stored in its own cache, which the service worker serves when there is no connection).
 (function () {
-  const PREFIX = /^(econ-|ess-und$)/;
+  const PREFIX = /^(econ-|ess-und$|rv-qstate-v1$)/;
   const OFFLINE_CACHE = 'econ-slides-offline';
   const MB_PER_SLIDE = { econ: 0.14, biz: 0.18, ess: 0.24 };
   const SUBJ = { econ: ['Economics', 'ECON_SLIDES', 'econslides'], biz: ['Business', 'BIZ_SLIDES', 'bizslides'], ess: ['ESS', 'ESS_SLIDES', 'essslides'] };
@@ -12,7 +12,7 @@
 
   // ---- Backup ----
   function savedKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && PREFIX.test(k)) out.push(k); } } catch (e) { /* storage blocked */ } return out.sort(); }
-  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress' };
+  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress', 'rv-qstate-v1': 'Question bank progress' };
   const ICO = {
     down: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/>',
     up: '<path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14"/>',
@@ -20,7 +20,7 @@
     file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>'
   };
   const ico = k => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
-  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1'];
+  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1', 'rv-qstate-v1'];
   function itemCount(k) {
     let raw = null; try { raw = localStorage.getItem(k); } catch (e) { return 0; }
     try { const v = JSON.parse(raw); if (Array.isArray(v)) return v.length; if (v && typeof v === 'object') return Object.keys(v).length; } catch (e) { /* plain value */ }
@@ -46,8 +46,10 @@
     return '<div class="bk-page">' + backupCard() + restoreCard() + offlineSection() + '</div>';
   }
   // Each saved key has a known shape; a backup value of the wrong shape is skipped so no page breaks.
-  const PLAIN = { 'econ-mode': /^(econ|biz|ess)$/, 'econ-lang': /^(en|vi)$/, 'econ-last': /^[\w-]{1,40}$/, 'econ-theme-v1': /^(light|dark)$/ };
-  const OBJ_OF_OBJ = /^(econ-bizund-v1|econ-concepts-v1|econ-srs-v1|econ-mistakes-v1|ess-und)$/;
+  const PLAIN = { 'econ-mode': /^(econ|biz|ess)$/, 'econ-lang': /^(en|vi)$/, 'econ-last': /^[\w-]{1,40}$/, 'econ-theme-v1': /^(light|dark)$/, 'econ-slide-view-v1': /^(grid|player)$/ };
+  const OBJ_OF_OBJ = /^(econ-bizund-v1|econ-concepts-v1|econ-srs-v1|econ-mistakes-v1|ess-und|rv-qstate-v1)$/;
+  const fin = x => typeof x === 'number' && Number.isFinite(x);
+  const optBool = (o, f) => !Object.prototype.hasOwnProperty.call(o, f) || typeof o[f] === 'boolean';
   const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
   function shapeOK(k, raw) {
     if (typeof raw !== 'string' || raw.length > 5e6) return false;
@@ -55,7 +57,11 @@
     let v; try { v = JSON.parse(raw); } catch (e) { return false; }
     if (k === 'econ-cards-v1') return Array.isArray(v) && v.every(isObj);
     if (k === 'econ-level-v1') return v === 'all' || v === 'sl' || v === 'hl';
-    if (OBJ_OF_OBJ.test(k)) return isObj(v) && Object.values(v).every(isObj);
+    if (k === 'econ-cloze-v1') return isObj(v) && (v.right === undefined || fin(v.right)) && (v.total === undefined || fin(v.total));
+    if (OBJ_OF_OBJ.test(k) && !(isObj(v) && Object.values(v).every(isObj))) return false;
+    if (k === 'econ-mistakes-v1') return Object.values(v).every(x => fin(x.s));
+    if (k === 'rv-qstate-v1') return Object.values(v).every(x => optBool(x, 'd') && optBool(x, 'm'));
+    if (OBJ_OF_OBJ.test(k)) return true;
     if (k === 'econ-slide-notes-v1' || k === 'econ-quiz') return isObj(v) && Object.values(v).every(x => typeof x === 'string');
     if (isObj(v)) return Object.values(v).every(x => x === null || ['string', 'number', 'boolean'].includes(typeof x) || isObj(x));
     return ['string', 'number', 'boolean'].includes(typeof v);
@@ -99,7 +105,8 @@
     if (!pending) return;
     const { obj, keys } = pending; pending = null;
     const before = {}; savedKeys().forEach(k => { before[k] = localStorage.getItem(k); });
-    try { Object.keys(before).forEach(k => localStorage.removeItem(k)); keys.forEach(k => localStorage.setItem(k, obj.data[k])); }
+    // Older backups have no question-bank progress (rv-qstate-v1): keep the current copy instead of wiping it.
+    try { Object.keys(before).filter(k => k !== 'rv-qstate-v1' || keys.includes(k)).forEach(k => localStorage.removeItem(k)); keys.forEach(k => localStorage.setItem(k, obj.data[k])); }
     catch (e) {
       // Put back exactly what was there, so a full storage never leaves a half-restored app.
       try { savedKeys().forEach(k => localStorage.removeItem(k)); Object.keys(before).forEach(k => localStorage.setItem(k, before[k])); } catch (x) { /* nothing more can be done */ }
