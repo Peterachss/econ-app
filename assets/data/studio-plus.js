@@ -112,7 +112,7 @@
     aside.insertAdjacentHTML('afterbegin', '<div class="stp-tabs" role="tablist" aria-label="Notes"><button type="button" role="tab" data-stp="tab-slide" aria-selected="true" class="on">Slide notes</button><button type="button" role="tab" data-stp="tab-topic" aria-selected="false" tabindex="-1">Topic notes</button></div>');
     aside.insertAdjacentHTML('beforeend', '<div class="stp-topic" id="stp-topic" role="tabpanel" aria-label="Topic notes" hidden></div>');
     const tools = el.querySelector('.sst-tools');
-    tools.insertAdjacentHTML('afterbegin', '<button type="button" data-stp="card">Make flashcard</button>');
+    tools.insertAdjacentHTML('afterbegin', '<button type="button" class="sst-tb" data-stp="card" title="Make a flashcard from this slide">' + (typeof sico === 'function' ? sico('card') : '') + 'Flashcard</button>');
     tools.insertAdjacentHTML('afterend', '<form class="stp-card" hidden><label>Question<textarea name="front" rows="2" maxlength="200"></textarea></label><label>Answer<textarea name="back" rows="3" maxlength="1000" placeholder="Your answer, in your own words"></textarea></label><div><button type="submit">Save flashcard</button><button type="button" data-stp="card-x">Cancel</button></div></form>');
     const dl = el.querySelector('#sst-help dl');
     if (dl) dl.insertAdjacentHTML('beforeend', '<div><dt data-nolang="1">C</dt><dd>Compare: pin this slide next to another</dd></div>');
