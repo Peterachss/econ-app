@@ -11,7 +11,10 @@
 (function () {
   'use strict';
   const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const svg = (w, h, label, body) => '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + e(label) + '" class="pf">' + body + '</svg>';
+  // The viewBox has a small margin on every side: a box drawn at x=0 would lose half its stroke, and a long line of text
+  // at the right edge would be cut off. Width and height come from the page CSS, so the figure scales to its container.
+  const PAD = 6;
+  const svg = (w, h, label, body) => '<svg viewBox="' + (-PAD) + ' ' + (-PAD) + ' ' + (w + 2 * PAD) + ' ' + (h + 2 * PAD) + '" role="img" aria-label="' + e(label) + '" class="pf" style="overflow:visible;width:100%;height:auto">' + body + '</svg>';
   // One line of text; anchor start (default), middle or end.
   const T = (x, y, s, cls, anchor) => '<text x="' + x + '" y="' + y + '" class="' + (cls || 'pf-t') + '"' + (anchor && anchor !== 'start' ? ' text-anchor="' + anchor + '"' : '') + ' dominant-baseline="middle">' + e(s) + '</text>';
   // Several lines, the first at y.

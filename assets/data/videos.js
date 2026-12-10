@@ -554,7 +554,20 @@ window.TOPIC_VIDEOS = {
    "note": "Covers 5.9: Management information systems."
   }
  ],
- "nine": [],
+ "nine": [
+  {
+   "url": "https://www.youtube.com/watch?v=OgVU9z8Chek",
+   "title": "The Nine Central Themes and Concepts | New IB Economics Syllabus for May 2022 |  bradcartwright.com",
+   "channel": "Brad Cartwright",
+   "note": "Walkthrough of the nine economic concepts."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=hTrYUnOyqWA",
+   "title": "IB Economics 1.1.2: The Problem of Choice | Scarcity, Opportunity Cost, & Factors of Production",
+   "channel": "Kevin Means Business",
+   "note": "Covers 1.1: Scarcity, choice and opportunity cost."
+  }
+ ],
  "method": [
   {
    "url": "https://www.youtube.com/watch?v=OkIr3Mfx-o0",

@@ -26,6 +26,8 @@
     if (!id) return;
     const c = confAll(); delete c.null; if (v === 1) c[id] = 1; else delete c[id]; save(K_CONF, c);
     try { if (typeof setStudied === 'function') setStudied(id, v === 2); } catch (e) { /* studied list is optional */ }
+    // The hero "At a glance" panel counts studied topics, so redraw it (exported by 10a-workbench.js) once the list changed.
+    try { if (typeof window.rvRefreshGlance === 'function') window.rvRefreshGlance(); } catch (e) { /* panel is optional */ }
   }
   const CONF_LABEL = ['Not started', 'Reviewing', 'Confident'];
   function decorateConfidence(id) {

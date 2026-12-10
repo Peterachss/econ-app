@@ -56,6 +56,8 @@
     if (Object.prototype.hasOwnProperty.call(PLAIN, k)) return PLAIN[k].test(raw);
     let v; try { v = JSON.parse(raw); } catch (e) { return false; }
     if (k === 'econ-cards-v1') return Array.isArray(v) && v.every(isObj);
+    // Command palette history: a short list of small objects with text fields only.
+    if (k === 'econ-recent-search-v1') return Array.isArray(v) && v.length <= 20 && v.every(x => isObj(x) && Object.keys(x).length <= 12 && Object.values(x).every(f => typeof f === 'string' && f.length <= 400));
     if (k === 'econ-level-v1') return v === 'all' || v === 'sl' || v === 'hl';
     if (k === 'econ-cloze-v1') return isObj(v) && (v.right === undefined || fin(v.right)) && (v.total === undefined || fin(v.total));
     if (OBJ_OF_OBJ.test(k) && !(isObj(v) && Object.values(v).every(isObj))) return false;

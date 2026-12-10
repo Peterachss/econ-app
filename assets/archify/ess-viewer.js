@@ -132,11 +132,14 @@
       if (t.closest('#z-fit')) { resetView(); return; }
 
       var tipEl = t.closest('[data-tip]');
+      // a drag-pan ends in a click on whatever is under the pointer: ignore it
+      if (tipEl && Date.now() - dragEndedAt < 350) return;
       if (tipEl) { showTip(tipEl.getAttribute('data-tip')); return; }
     });
 
     var stage = document.getElementById('stage');
     var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, moved = false;
+    var dragEndedAt = 0;
     if (stage) {
       stage.addEventListener('pointerdown', function (e) {
         if (e.target.closest('button,input,select')) return;
@@ -151,11 +154,14 @@
         tx = stx + dx; ty = sty + dy;
         applyTransform();
       });
-      window.addEventListener('pointerup', function () {
+      function endDrag(e) {
         if (!dragging) return;
         dragging = false;
+        if (moved && e.type === 'pointerup') dragEndedAt = Date.now();
         stage.classList.remove('grabbing');
-      });
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
       stage.addEventListener('wheel', function (e) {
         if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();

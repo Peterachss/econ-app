@@ -23,9 +23,10 @@
         const dq = (q2 - q1) / q1 * 100, dx = (x2 - x1) / x1 * 100, e = dq / dx;
         const cause = kind === 'YED' ? 'income' : (kind === 'XED' ? 'price of the other good' : 'price');
         let read = '';
-        if (kind === 'PED') { const a = Math.abs(e); read = a > 1 ? 'Elastic: buyers react strongly.' : a < 1 ? 'Inelastic: buyers hardly react.' : 'Unit elastic.'; }
-        if (kind === 'YED') read = e < 0 ? 'Inferior good: demand falls as income rises.' : e > 1 ? 'Normal luxury good: demand grows faster than income.' : 'Normal necessity: demand rises less than income.';
-        if (kind === 'PES') read = e > 1 ? 'Elastic supply.' : e < 1 ? 'Inelastic supply.' : 'Unit elastic supply.';
+        const unit = Math.abs(Math.abs(e) - 1) < 1e-9; // exactly 1 (allowing for rounding) is the boundary, not either side
+        if (kind === 'PED') { const a = Math.abs(e); read = unit ? 'Unit elastic.' : a > 1 ? 'Elastic: buyers react strongly.' : 'Inelastic: buyers hardly react.'; }
+        if (kind === 'YED') read = e < 0 ? 'Inferior good: demand falls as income rises.' : Math.abs(e - 1) < 1e-9 ? 'Unit income elastic: demand grows at the same rate as income, the boundary between a necessity and a luxury.' : e > 1 ? 'Normal luxury good: demand grows faster than income.' : 'Normal necessity: demand rises less than income.';
+        if (kind === 'PES') read = unit ? 'Unit elastic supply.' : e > 1 ? 'Elastic supply.' : 'Inelastic supply.';
         if (kind === 'XED') read = e > 0 ? 'Substitutes: positive XED.' : e < 0 ? 'Complements: negative XED.' : 'Unrelated goods.';
         return { steps: [
           ['% change in quantity', '(' + f(q2) + ' minus ' + f(q1) + ') / ' + f(q1) + ' x 100', pct(dq)],
@@ -51,11 +52,12 @@
           ['Free market price', 'a minus bP = c + dP, so P = (a minus c) / (b + d) = (' + f(a) + ' minus ' + f(c) + ') / (' + f(b) + ' + ' + f(d) + ')', f(p0)],
           ['Free market quantity', f(a) + ' minus ' + f(b) + ' x ' + f(p0), f(q0)],
           ['Price consumers pay', 'a minus bP = c + d(P minus t), so P = (a minus c + dt) / (b + d)', f(pc)],
-          ['Price producers keep', f(pc) + ' minus ' + f(t), f(pp)],
+          [sub ? 'Price producers receive (with the subsidy)' : 'Price producers keep', sub ? f(pc) + ' + ' + f(Math.abs(t)) : f(pc) + ' minus ' + f(t), f(pp)],
           ['New quantity', f(a) + ' minus ' + f(b) + ' x ' + f(pc), f(q1)],
           [sub ? 'Government spending on the subsidy' : 'Government tax revenue', f(Math.abs(t)) + ' x ' + f(q1), f(Math.abs(rev))],
-          [sub ? 'Gain to consumers' : 'Paid by consumers', '(' + f(pc) + ' minus ' + f(p0) + ') x ' + f(q1), f(Math.abs(cons))],
-          [sub ? 'Gain to producers' : 'Paid by producers', '(' + f(p0) + ' minus ' + f(pp) + ') x ' + f(q1), f(Math.abs(prod))],
+          // With a subsidy the consumer price falls and the producer price rises, so the working is written the other way round to stay positive.
+          [sub ? 'Gain to consumers' : 'Paid by consumers', sub ? '(' + f(p0) + ' minus ' + f(pc) + ') x ' + f(q1) : '(' + f(pc) + ' minus ' + f(p0) + ') x ' + f(q1), f(Math.abs(cons))],
+          [sub ? 'Gain to producers' : 'Paid by producers', sub ? '(' + f(pp) + ' minus ' + f(p0) + ') x ' + f(q1) : '(' + f(p0) + ' minus ' + f(pp) + ') x ' + f(q1), f(Math.abs(prod))],
           ['Welfare loss (triangle)', '0.5 x ' + f(Math.abs(t)) + ' x (' + f(Math.max(q0, q1)) + ' minus ' + f(Math.min(q0, q1)) + ')', f(dwl)]],
           answer: (sub ? 'Subsidy' : 'Tax') + ': price to consumers ' + f(pc) + ', quantity ' + f(q1), note: sub ? 'Consumers and producers share the subsidy; the split depends on the slopes (elasticities).' : 'The side with the steeper (less elastic) curve pays more of the tax.' };
       }
@@ -68,6 +70,9 @@
       calc(v) {
         const s = num(v.mps), t = num(v.mpt), m = num(v.mpm), inj = num(v.inj);
         if ([s, t, m, inj].some(isNaN)) return bad('Enter numbers.');
+        if (s < 0) return bad('MPS cannot be negative.', 'mps');
+        if (t < 0) return bad('MPT cannot be negative.', 'mpt');
+        if (m < 0) return bad('MPM cannot be negative.', 'mpm');
         const mpw = s + t + m;
         if (mpw <= 0 || mpw > 1) return bad('MPS + MPT + MPM must be above 0 and no more than 1.');
         const k = 1 / mpw;
@@ -438,6 +443,7 @@
       const broken = [...box.querySelectorAll('[data-chk]')].filter(x => !x.checked).map(x => c.checks[+x.getAttribute('data-chk')]);
       warn.hidden = !broken.length;
       warn.innerHTML = broken.length ? '<b>This estimate is unreliable.</b> Broken assumption' + (broken.length > 1 ? 's' : '') + ': ' + broken.map(b => esc(b.charAt(0).toLowerCase() + b.slice(1))).join('; ') + '.' : '';
+      if (broken.length && window.applyLang) applyLang(warn);
     }
     out.innerHTML = resultHTML(c, r);
     if (window.applyLang) applyLang(box);
@@ -452,7 +458,7 @@
     const act = b.getAttribute('data-calc-act');
     box.querySelectorAll('[data-k]').forEach(i => { i.value = act === 'example' ? i.getAttribute('data-def') : ''; });
     box.querySelectorAll('[data-chk]').forEach(x => { x.checked = true; });
-    if (act === 'reset') { clearErrs(box); const out = box.querySelector('.calc-out'); out.innerHTML = '<p class="calc-empty">Fill in the boxes to see the working.</p>'; out.classList.remove('is-stale'); out.hidden = false; const w = box.querySelector('.calc-warn'); if (w) w.hidden = true; const first = box.querySelector('[data-k]'); if (first) first.focus(); return; }
+    if (act === 'reset') { clearErrs(box); const out = box.querySelector('.calc-out'); out.innerHTML = '<p class="calc-empty">Fill in the boxes to see the working.</p>'; out.classList.remove('is-stale'); out.hidden = false; if (window.applyLang) applyLang(out); const w = box.querySelector('.calc-warn'); if (w) w.hidden = true; const first = box.querySelector('[data-k]'); if (first) first.focus(); return; }
     run(box);
   });
 
@@ -470,6 +476,7 @@
     // Topic pages are built from full-width bands: give the calculators their own band and container.
     const placed = art.classList.contains('rv-topic') ? '<section class="rv-band calc-band"><div class="rv-wrap">' + html + '</div></section>' : html;
     if (sum) sum.insertAdjacentHTML('afterend', placed); else art.insertAdjacentHTML('beforeend', placed);
+    if (window.applyLang) applyLang(main.querySelector('.calc-sec'));
     main.querySelectorAll('.calc[data-calc]').forEach(run);
   };
 })();

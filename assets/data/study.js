@@ -5,8 +5,10 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const load = k => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { if (window.toast) toast('Progress could not be saved in this browser.'); return false; } };
-  const today = () => new Date().toISOString().slice(0, 10);
-  const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  // Local calendar dates (not UTC), so "today" rolls over at local midnight; toISOString() is a day behind early morning in UTC+7.
+  const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = () => ymd(new Date());
+  const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const subj = () => (typeof MODE !== 'undefined' ? MODE : 'econ');
   // Flashcards you made from slides (studio-plus.js) come first, then the subject's key terms.
@@ -14,11 +16,11 @@
   const terms = () => { let base = []; try { base = subj() === 'biz' ? BIZTERMS : (subj() === 'ess' ? ESSTERMS : GLOSS); } catch (e) { base = []; } return myCards().concat(base); };
   // Own cards keep the escaped front in their key, as older versions stored it, so saved review progress still matches.
   const tid = t => subj() + ':term:' + (t[3] === true ? esc(t[0]) : t[0]);
-  const plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const plain = h => String(h || '').replace(/<\/?[a-zA-Z][^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   // Your own cards (x[3] true) hold raw text: never run them through plain() or insert them unescaped.
   const defText = x => x[3] ? String(x[1]).replace(/\s+/g, ' ').trim() : plain(x[1]);
   const count = v => Math.max(0, parseInt(v, 10) || 0);
-  let srsCur = null, srsShow = false, clzCur = null, clzSubj = null, clzRes = null, bankQ = null;
+  let srsCur = null, srsSubj = null, srsShow = false, clzCur = null, clzSubj = null, clzRes = null, bankQ = null;
 
   // SM-2: grade 0-5. Below 3 restarts the interval; otherwise the interval grows by the ease factor.
   function sm2(c, g) {
@@ -30,7 +32,8 @@
   }
   function dueList() {
     const s = load(KEY_SRS), all = terms(), t = today(), due = [], fresh = [];
-    let newToday = Object.values(s).filter(c => c.first === t).length;
+    // The daily new-card limit is per subject, so ten Economics cards do not lock Business or ESS.
+    const pre = subj() + ':'; let newToday = Object.keys(s).filter(k => k.indexOf(pre) === 0 && s[k] && s[k].first === t).length;
     all.forEach(x => { const k = tid(x); if (has(s, k)) { if (s[k].due <= t) due.push(x); } else fresh.push(x); });
     return due.concat(fresh.slice(0, Math.max(0, NEW_PER_DAY - newToday)));
   }
@@ -45,7 +48,8 @@
   function duePage(head) {
     const list = dueList();
     if (!list.length) return head + '<p class="obj">Nothing is due today. Come back tomorrow, or try Fill the blank.</p>';
-    if (!srsCur || !list.some(x => x[0] === srsCur[0])) { srsCur = list[0]; srsShow = false; }
+    // The current card must also belong to this subject: terms such as 'Economies of scale' exist in more than one.
+    if (!srsCur || srsSubj !== subj() || !list.some(x => tid(x) === tid(srsCur))) { srsCur = list[0]; srsSubj = subj(); srsShow = false; }
     const x = srsCur, c = load(KEY_SRS)[tid(x)];
     return head + '<p class="obj">' + list.length + ' cards due today. Say the definition in your head, then check.</p>' +
       '<div class="sr-card"><p class="sr-tag">' + (c ? 'Review' : 'New card') + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</p><p class="sr-term">' + esc(x[0]) + '</p>' +

@@ -2,29 +2,30 @@
 // Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
 // Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
 // econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
-const CACHE = 'econ-app-571c0830';
+const CACHE = 'econ-app-3c857691';
 const OFFLINE = 'econ-slides-offline';
 const ASSETS = [
  "./",
  "./index.html",
  "./manifest.webmanifest",
  "./assets/ess-slides/manifest.js?v=c63aee3d",
+ "./assets/data/ess-und.js?v=30d54343",
  "./assets/econ-slides/manifest.js?v=21c4f6e2",
  "./assets/biz-slides/manifest.js?v=55c2a555",
  "./assets/photos/manifest.js?v=2c5e751d",
  "./assets/data/stage1.js?v=4b3fba42",
  "./assets/data/math.js?v=29136f42",
- "./assets/data/calc.js?v=6cb5cae1",
- "./assets/data/study.js?v=87561988",
- "./assets/data/progress.js?v=952a51c0",
- "./assets/data/palette.js?v=89b17d73",
- "./assets/data/studio-plus.js?v=5f65af6e",
+ "./assets/data/calc.js?v=0a560fb2",
+ "./assets/data/study.js?v=1d1d1310",
+ "./assets/data/progress.js?v=ae69da5a",
+ "./assets/data/palette.js?v=754f9b30",
+ "./assets/data/studio-plus.js?v=55c6c420",
  "./assets/data/examples.js?v=da4f42fd",
- "./assets/data/videos.js?v=80fd44d6",
+ "./assets/data/videos.js?v=af26b1ff",
  "./assets/data/videos-teacher.js?v=5f93f8ff",
- "./assets/data/pack-figs.js?v=90404431",
- "./assets/data/reading.js?v=b389cfb2",
- "./assets/data/offline.js?v=fc78ffe9",
+ "./assets/data/pack-figs.js?v=8c3ec4d7",
+ "./assets/data/reading.js?v=7e7e41e4",
+ "./assets/data/offline.js?v=aae8f9b0",
  "./assets/data/pack-b1.js?v=074ea7e5",
  "./assets/data/pack-b2.js?v=e4e60c82",
  "./assets/data/pack-b3.js?v=ed34f888",
@@ -38,6 +39,14 @@ const ASSETS = [
  "./assets/data/pack-ess.js?v=415e64e6",
  "./assets/archify/ess-viewer.css",
  "./assets/archify/ess-viewer.js",
+ "./assets/archify/carbon-cycle.html",
+ "./assets/archify/climate-biomes.html",
+ "./assets/archify/ecosystems-sampling.html",
+ "./assets/archify/energy-biomass.html",
+ "./assets/archify/evs-model.html",
+ "./assets/archify/sustainability-models.html",
+ "./assets/archify/systems-feedback.html",
+ "./assets/archify/zonation-succession.html",
  "./assets/icons/icon-192.png",
  "./assets/icons/icon-512.png",
  "./assets/icons/icon-maskable-512.png",
@@ -87,7 +96,8 @@ self.addEventListener('fetch', (e) => {
       .then((res) => res || fromCache(req).then((hit) => hit || network))
       .catch(() => fromCache(req).then((hit) => {
         if (hit) return hit;
-        if (req.mode === 'navigate') return caches.match('./index.html');
+        // Only a top-level page falls back to the app shell; an iframe (the ESS diagrams) must not load the app inside itself.
+        if (req.mode === 'navigate' && req.destination === 'document') return caches.match('./index.html');
         return new Response('', { status: 503, statusText: 'Offline' });
       }))
   );

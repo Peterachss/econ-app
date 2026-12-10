@@ -8,7 +8,12 @@
   const DECKS = { econ: 'ECON_SLIDES', biz: 'BIZ_SLIDES', ess: 'ESS_SLIDES' };
   const K_REC = 'econ-recent-search-v1';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
+  // Tags out, then entities decoded (the data holds &nbsp; and friends), so results show real text. &amp; goes last.
+  const ENT = { nbsp: ' ', lt: '<', gt: '>', quot: '"', apos: "'", times: '\u00d7', minus: '\u2212', ndash: '-', mdash: '-', hellip: '...', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', larr: '\u2190', rarr: '\u2192', rsaquo: '\u203a', divide: '\u00f7' };
+  const strip = s => String(s == null ? '' : s).replace(/<\/?[a-zA-Z][^>]*>/g, ' ')
+    .replace(/&#(x[0-9a-f]+|\d+);/gi, (m, n) => { const c = n[0] === 'x' || n[0] === 'X' ? parseInt(n.slice(1), 16) : +n; return c > 0 && c < 0x110000 ? String.fromCodePoint(c) : ' '; })
+    .replace(/&([a-z]+);/gi, (m, n) => has(ENT, n.toLowerCase()) ? ENT[n.toLowerCase()] : m)
+    .replace(/&amp;/g, '&');
   const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
   // Globals from the main page script (top-level let/const are shared between classic scripts).
   const G = {
@@ -38,6 +43,7 @@
     SPELL.forEach(p => { x = x.replace(p[0], p[1]); });
     return x.replace(/z/g, 's').replace(/ll/g, 'l').replace(/\b([a-z]{3,})our\b/g, '$1or').replace(/\b([a-z]{2,}[^aeiou\s])re\b/g, '$1er').replace(/\s+/g, ' ').trim();
   }
+  const MAXQ = 100, MAXWORDS = 8; // longest query we search, and most words we highlight
   const cleanTok = t => t.replace(/^\.+|\.+$/g, '');
 
   const ALIASES = {
@@ -96,7 +102,7 @@
   }
   // Query forms to try: as typed, and with any Vietnamese phrase swapped for its English meaning.
   function variants(q) {
-    const n = norm(q); if (!n) return [];
+    const n = norm(String(q == null ? '' : q).slice(0, MAXQ)); if (!n) return [];
     const out = [n]; let t = ' ' + n + ' ', hit = false;
     vi().forEach(([k, en]) => { if (t.includes(' ' + k + ' ')) { t = t.split(' ' + k + ' ').join(' ' + en + ' '); hit = true; } });
     if (hit) out.push(t.trim());
@@ -298,18 +304,18 @@
   function hl(label, q) {
     const pq = parseQuery(q);
     const rawWords = pq ? pq.finalToks.concat(pq.forms.join(' ').split(' ')) : variants(q).join(' ').split(' ');
-    const words = Array.from(new Set(rawWords.map(cleanTok))).filter(w => w.length > 1);
+    const words = Array.from(new Set(rawWords.map(cleanTok))).filter(w => w.length > 1).slice(0, MAXWORDS).map(w => w.slice(0, MAXQ));
     const h = esc(label);
     if (!words.length) return h;
-    const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s/g, '[sz]').replace(/l/g, 'l{1,2}').replace(/or$/, 'ou?r')).join('|') + ')', 'gi');
+    const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s/g, '[sz]').replace(/l+/g, 'l{1,2}').replace(/or$/, 'ou?r')).join('|') + ')', 'gi');
     return h.replace(/(&[a-z#0-9]+;)|([^&]+)/gi, (m, ent, txt) => ent || txt.replace(re, '<mark>$1</mark>'));
   }
   function render() {
     const q = inp.value;
     items = q.trim() ? search(q, 40) : [];
     active = 0;
-    if (!q.trim()) { list.innerHTML = '<li class="pal-empty">Type a topic, formula, acronym (PED, NPV, NPP), key term, example, or slide. Searches Economics, Business, and ESS together.</li>'; inp.removeAttribute('aria-activedescendant'); return; }
-    if (!items.length) { list.innerHTML = '<li class="pal-empty">Nothing matches "' + esc(q) + '". Try a shorter keyword or acronym.</li>'; inp.removeAttribute('aria-activedescendant'); return; }
+    if (!q.trim()) { list.innerHTML = '<li class="pal-empty">Type a topic, formula, acronym (PED, NPV, NPP), key term, example, or slide. Searches Economics, Business, and ESS together.</li>'; inp.removeAttribute('aria-activedescendant'); if (window.applyLang) applyLang(list); return; }
+    if (!items.length) { list.innerHTML = '<li class="pal-empty"><span>Nothing matches</span> "' + esc(q) + '". <span>Try a shorter keyword or acronym.</span></li>'; inp.removeAttribute('aria-activedescendant'); if (window.applyLang) applyLang(list); return; }
     list.innerHTML = items.map((it, i) => '<li role="option" id="pal-o' + i + '" aria-selected="' + (i === 0) + '" data-pal="' + i + '" class="' + (i === 0 ? 'on' : '') + '"><span class="pal-t">' + hl(it.label, q) + '</span><span class="pal-m">' + esc(it.kind) + (it.s ? ', ' + (SHORT_SUBJ[it.s] || SUBJ[it.s]) : '') + (it.sub ? ': ' + esc(it.sub) : '') + '</span></li>').join('');
     inp.setAttribute('aria-activedescendant', 'pal-o0');
   }
@@ -334,7 +340,7 @@
       if (!b) return; const tr = b.closest('tr'); tr.classList.add('pal-hit'); tr.scrollIntoView({ block: 'center' }); setTimeout(() => tr.classList.remove('pal-hit'), 2400);
     }, 250);
     else if (it.calcKey) setTimeout(() => {
-      const cEl = document.querySelector('#main .calc[data-calc="' + it.calcKey + '"]');
+      const cEl = Array.from(document.querySelectorAll('#main .calc[data-calc]')).find(x => x.getAttribute('data-calc') === it.calcKey);
       if (cEl) cEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }, 120);
   }
@@ -369,14 +375,15 @@
     if (restore && lastFocus && lastFocus.focus) lastFocus.focus();
   }
   const isOpen = () => !!box && !box.hidden;
-  const studioOpen = () => { try { return typeof STU !== 'undefined' && !!STU.open; } catch (e) { return false; } };
+  // The slide studio, My notes and the page overlays (formula drawer, lightbox, workbench modals) own the keyboard.
+  const overlayOpen = () => { try { return (typeof STU !== 'undefined' && !!STU.open) || (typeof mnOpen === 'function' && mnOpen()) || (typeof rvOverlayOpen === 'function' && rvOverlayOpen()); } catch (e) { return false; } };
 
   window.addEventListener('hashchange', () => close(false));
   document.addEventListener('keydown', e => {
     const k = (e.key || '').toLowerCase(), tgt = e.target, typing = !!tgt && (tgt.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName));
     if (k === 'escape' && isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); close(true); return; }
     if ((e.ctrlKey || e.metaKey) && !e.altKey && k === 'k') { e.preventDefault(); if (isOpen()) close(true); else open(tgt && tgt.id === 'q' ? tgt.value : ''); return; }
-    if (k === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !isOpen() && !studioOpen()) { e.preventDefault(); open(''); return; }
+    if (k === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !isOpen() && !overlayOpen()) { e.preventDefault(); open(''); return; }
     if (k === 'enter' && !e.defaultPrevented && tgt && tgt.id === 'q' && tgt.value.trim()) { e.preventDefault(); open(tgt.value); }
   });
 

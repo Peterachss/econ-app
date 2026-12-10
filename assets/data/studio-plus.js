@@ -1,8 +1,6 @@
-// Slide studio extras: a Topic notes tab beside Slide notes, Compare (pin one slide next to another),
-// Make flashcard (saved cards join Self-test > Due today), true full screen, and highlighted search
-// matches in the slide text. The studio calls STUPLUS.init(el) once and STUPLUS.onShow(slide) per slide.
+// Slide studio extras: a Topic notes panel, Compare (pin one slide next to another), true full screen, and
+// highlighted search matches in the slide text. The studio calls STUPLUS.init(el) once and STUPLUS.onShow(slide) per slide.
 (function () {
-  const K_CARDS = 'econ-cards-v1';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
   const say = m => { if (window.toast) toast(m); };
@@ -10,10 +8,6 @@
   const allTopics = () => { try { return typeof ALLT !== 'undefined' ? ALLT : []; } catch (e) { return []; } };
   const lang = el => { if (el && window.applyLang) applyLang(el); };
   let root = null, pinned = null, topicOpen = false, topicFor = '';
-
-  // ---- Flashcards made from slides ----
-  function loadCards() { try { const a = JSON.parse(localStorage.getItem(K_CARDS) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function saveCards(a) { try { localStorage.setItem(K_CARDS, JSON.stringify(a)); return true; } catch (e) { say('The flashcard could not be saved in this browser.'); return false; } }
 
   // ---- Topic notes tab ----
   function topicHTML(tid) {
@@ -46,7 +40,7 @@
     }
     root.classList.toggle('sst-nonotes', !topicOpen);
     if (btn) { btn.setAttribute('aria-pressed', topicOpen ? 'true' : 'false'); btn.textContent = topicOpen ? 'Hide topic notes' : 'Topic notes'; lang(btn); }
-    if (topicOpen) fillTopic();
+    if (topicOpen) { fillTopic(); if (window.innerWidth < 900 && aside && aside.scrollIntoView) aside.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   }
 
   // ---- Compare ----
@@ -82,25 +76,6 @@
     try { if (fsOn()) document.exitFullscreen(); else root.requestFullscreen().catch(() => say('Full screen is not available here.')); } catch (e) { say('Full screen is not available here.'); }
   }
   function syncFull() { const b = root && root.querySelector('[data-stp="fs"]'); if (!b) return; b.setAttribute('aria-pressed', fsOn()); b.textContent = fsOn() ? 'Exit full screen' : 'Full screen'; lang(b); }
-
-  // ---- Flashcard form ----
-  function openCard() {
-    const S = stu(), s = cur(); if (!S || !s) return;
-    const f = root.querySelector('.stp-card'), note = (document.getElementById('sst-ta') || {}).value || '';
-    f.hidden = false;
-    f.querySelector('[name="front"]').value = s[1] || ('Slide ' + s[0]);
-    f.querySelector('[name="back"]').value = note.trim() || '';
-    f.querySelector('[name="back"]').focus();
-  }
-  function saveCard(e) {
-    e.preventDefault();
-    const S = stu(), s = cur(), f = root.querySelector('.stp-card'); if (!S || !s) return;
-    const front = f.querySelector('[name="front"]').value.trim().slice(0, 200), back = f.querySelector('[name="back"]').value.trim().slice(0, 1000);
-    if (!front || !back) { say('Write both a question and an answer.'); (front ? f.querySelector('[name="back"]') : f.querySelector('[name="front"]')).focus(); return; }
-    const a = loadCards();
-    a.push({ id: Date.now().toString(36), s: S.sb, tid: S.tid, pno: s[0], f: front, b: back, t: new Date().toISOString().slice(0, 10) });
-    if (saveCards(a)) { f.hidden = true; say('Flashcard saved. It will come up in Self-test, Due today.'); }
-  }
 
   // ---- Search highlight in the slide text ----
   function markText(text, q) {
@@ -149,5 +124,5 @@
     if ((e.key || '').toLowerCase() === 'c') { e.preventDefault(); setCompare(!pinned); }
   });
 
-  window.STUPLUS = { init, onShow, cards: loadCards, setTab: which => { if (root && tab !== which) setTab(which); } };
+  window.STUPLUS = { init, onShow };
 })();

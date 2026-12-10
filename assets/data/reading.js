@@ -56,7 +56,7 @@
   let pop = null, popFor = null;
   function termList() {
     const src = mode() === 'biz' ? glob('BIZTERMS') : mode() === 'ess' ? glob('ESSTERMS') : glob('GLOSS'), seen = new Set(), out = [];
-    src.forEach((r, i) => { const base = String(r[0]).replace(/<[^>]+>/g, '').replace(/\s*\(.*$/, '').trim(); const k = base.toLowerCase(), single = !/\s/.test(base);
+    src.forEach((r, i) => { const base = String(r[0]).replace(/<\/?[a-zA-Z][^>]*>/g, '').replace(/\s*\(.*$/, '').trim(); const k = base.toLowerCase(), single = !/\s/.test(base);
       // Only real specialist terms: phrases, or single words of 9+ letters that are not everyday subject words.
       if (base.length < 5 || seen.has(k) || (single && (base.length < 9 || /^(business|management|marketing|operations|organization|organisation|economics|production|consumers?|producers?)$/.test(k)))) return; seen.add(k); out.push([base, i]); });
     return out.sort((a, b) => b[0].length - a[0].length);
@@ -73,14 +73,16 @@
     let count = 0;
     for (const n of nodes) {
       if (count >= 40) break;
-      let node = n, m;
-      while (node && (m = re.exec(node.nodeValue)) && count < 40) {
-        const key = m[1].toLowerCase();
-        if (done.has(key)) { const rest = node.splitText(m.index + m[1].length); node = rest; continue; }
+      // A term already linked earlier is skipped by moving pos, not by splitting the node: every split then sits
+      // next to a .gl-t button, which is what 10-app.js glossaryLangFix relies on to keep translations intact.
+      let node = n, pos = 0, m;
+      while (node && count < 40 && (m = re.exec(node.nodeValue.slice(pos)))) {
+        const key = m[1].toLowerCase(), at = pos + m.index;
+        if (done.has(key)) { pos = at + m[1].length; continue; }
         done.add(key); count++;
-        const mid = node.splitText(m.index), after = mid.splitText(m[1].length);
+        const mid = node.splitText(at), after = mid.splitText(m[1].length);
         const b = document.createElement('button'); b.type = 'button'; b.className = 'gl-t'; b.setAttribute('data-gl', idx.get(key)); b.textContent = mid.nodeValue; b.setAttribute('aria-describedby', 'gl-pop');
-        mid.parentNode.replaceChild(b, mid); node = after;
+        mid.parentNode.replaceChild(b, mid); node = after; pos = 0;
       }
     }
   }
@@ -100,7 +102,7 @@
   let drawer = null, drawerFrom = null;
   function drawerRows() {
     const m = mode(), rows = m === 'biz' ? glob('BIZFORM') : m === 'ess' ? glob('ESSFORM') : glob('FORMULAS');
-    return rows.map(r => r[1] === '' && r[2] === '' ? '<h4>' + esc(r[0]) + '</h4>' : '<div class="fd-row"><b>' + esc(String(r[0]).replace(/<[^>]+>/g, '')) + '</b><div>' + formula(r[1]) + '</div>' + (r[2] ? '<p>' + r[2] + '</p>' : '') + '</div>').join('');
+    return rows.map(r => r[1] === '' && r[2] === '' ? '<h4>' + esc(r[0]) + '</h4>' : '<div class="fd-row"><b>' + esc(String(r[0]).replace(/<\/?[a-zA-Z][^>]*>/g, '')) + '</b><div>' + formula(r[1]) + '</div>' + (r[2] ? '<p>' + r[2] + '</p>' : '') + '</div>').join('');
   }
   function openDrawer() {
     if (!drawer) {
