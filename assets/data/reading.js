@@ -146,16 +146,17 @@
   function topicPrintHTML(t) {
     const b = window.TOPIC_BASIC && Object.prototype.hasOwnProperty.call(window.TOPIC_BASIC, t.id) ? window.TOPIC_BASIC[t.id] : null;
     // Figures for this topic (pack-figs.js): each follows the notes section named in its "at".
-    const figs = (window.PACK_FIGS && window.PACK_FIGS[t.id]) || [], used = new Set();
+    const figs = autoFigs(t, (window.PACK_FIGS && window.PACK_FIGS[t.id]) || []), used = new Set();
     let fno = 0;
     const figAt = test => figs.filter(f => !used.has(f) && test(f)).map(f => { used.add(f); const x = figHTML(t, f, fno + 1); if (x) fno++; return x; }).join('');
     let h = '<article class="pp-topic"><h2>' + esc(num(t.id) + t.title) + (t.hl ? ' (HL)' : '') + '</h2>';
     h += figAt(f => f.at === 'top');
     if (b) h += '<div class="basic-box"><p><b>In plain English:</b> ' + esc(b.tldr) + '</p><ul>' + (b.pts || []).map(p => '<li><b>' + esc(p[0]) + ':</b> ' + esc(p[1]) + '</li>').join('') + '</ul></div>';
-    if (Array.isArray(t.notes)) h += t.notes.map(n => '<h3>' + n.h + '</h3>' + n.html + figAt(f => f.at !== 'top' && String(n.h).indexOf(f.at) >= 0)).join('');
+    if (Array.isArray(t.notes)) h += t.notes.map((n, i) => '<h3>' + n.h + '</h3>' + n.html + figAt(f => (f.at === 'first' && i === 0) || (f.at && f.at !== 'top' && f.at !== 'first' && String(n.h).indexOf(f.at) >= 0))).join('');
     else {
       if (t.what) h += '<h3>Summary</h3><p>' + t.what + '</p>';
       if (t.meaning) h += '<h3>Key idea</h3><p>' + t.meaning + '</p>';
+      h += figAt(f => f.at === 'first' || f.at === 'Key idea' || f.at === 'Summary');
       if (Array.isArray(t.draw)) h += '<h3>Constructing the diagram</h3><ol>' + t.draw.map(x => '<li>' + x + '</li>').join('') + '</ol>';
       if (Array.isArray(t.tips)) h += '<h3>Examiner tips</h3><ul>' + t.tips.map(x => '<li>' + x + '</li>').join('') + '</ul>';
     }
@@ -163,9 +164,35 @@
     if (t.q) h += '<h3>Exam practice</h3><p><b>Question:</b> ' + t.q + '</p>' + (t.a ? '<p><b>Model answer:</b> ' + t.a + '</p>' : '');
     return h + '</article>';
   }
+  // Figures every topic gets without a pack file: its photo at the top, its Econ graph (default slider
+  // values) and its ESS labelled diagrams after the first section. Hand-made figures come after these.
+  function autoFigs(t, own) {
+    const out = [];
+    if (!own.some(f => f.kind === 'photo')) out.push({ at: 'top', kind: 'photo' });
+    if (t.f && Array.isArray(t.ctrl)) out.push({ at: 'first', kind: 'graph' });
+    const ed = (typeof ESSDIAGS !== 'undefined' && ESSDIAGS[t.id]) || [];
+    ed.forEach(d => out.push({ at: 'first', kind: 'essdiag', d: d }));
+    return out.concat(own);
+  }
+  function graphHTML(t) {
+    try {
+      const vals = {};
+      t.ctrl.forEach(c => { vals[c.id] = c.val; });
+      const s = t.f(vals), uid = 'pp' + t.id.replace(/[^a-z0-9]/gi, '');
+      s.alt = t.title + ' graph';
+      return '<div class="pp-graph">' + render(s, uid) + '</div>';
+    } catch (e) { return ''; }
+  }
+  function essDiagHTML(d) {
+    const pins = d.pins || [];
+    return '<div class="pp-pins"><img src="' + esc(d.src) + '" alt="' + esc(d.label || '') + '">' + pins.map((p, i) => '<span class="pp-pin" style="left:' + (+p[0]) + '%;top:' + (+p[1]) + '%">' + (i + 1) + '</span>').join('') + '</div>'
+      + (pins.length ? '<ol class="pp-pinkey">' + pins.map(p => '<li><b>' + esc(p[2]) + ':</b> ' + esc(p[3]) + '</li>').join('') + '</ol>' : '');
+  }
   function figHTML(t, f, n) {
     let body = '', cap = f.cap || '';
     if (f.kind === 'svg') body = '<div class="pp-svgwrap">' + f.svg + '</div>';
+    else if (f.kind === 'graph') { body = graphHTML(t); cap = esc(t.title) + ': the graph as drawn in the app. Practise drawing it from memory with every label.'; }
+    else if (f.kind === 'essdiag') { body = essDiagHTML(f.d); cap = esc(f.d.cap || f.d.label || ''); }
     else if (f.kind === 'slide') body = '<img src="' + esc(f.src) + '" alt="' + esc(f.alt || '') + '" width="1280" height="720">';
     else if (f.kind === 'photo') {
       const p = window.TOPIC_PHOTOS && window.TOPIC_PHOTOS[t.id] && window.TOPIC_PHOTOS[t.id][0];
@@ -175,17 +202,62 @@
     if (!body) return '';
     return '<figure class="pp-fig' + (f.kind === 'svg' ? ' pp-fig-svg' : '') + '">' + body + '<figcaption><b>Figure ' + n + '.</b> ' + cap + '</figcaption></figure>';
   }
+  // Load the figure files (pack-*.js, see build.js PACK_SRC) for the chosen topics; never wait more than 8 s.
+  // One request per file: a retry reuses a load still in flight, and a failed load can be tried again later.
+  const packLoads = {};
+  function loadPackFile(u) {
+    if (!packLoads[u]) packLoads[u] = new Promise(r => {
+      const sc = document.createElement('script');
+      sc.src = u;
+      sc.onload = () => r();
+      sc.onerror = () => { sc.remove(); delete packLoads[u]; r(); };
+      document.head.appendChild(sc);
+    });
+    return packLoads[u];
+  }
+  function loadPackFiles(ids) {
+    const src = window.PACK_SRC || {}, have = window.PACK_FIGS || {};
+    const need = Array.from(new Set(ids.filter(id => !have[id] && src[id]).map(id => src[id])));
+    const all = Promise.all(need.map(loadPackFile));
+    return Promise.race([all, new Promise(r => setTimeout(r, 8000))]).then(() => {
+      const figs = window.PACK_FIGS || {}, missing = ids.filter(id => src[id] && !figs[id]);
+      if (missing.length) say('Diagrams could not load for ' + missing.length + ' topic' + (missing.length === 1 ? '' : 's') + ' (are you offline?), so those print with text only.');
+    });
+  }
+  // packBusy stays true until the pack prints or is abandoned; packRun cancels a pending print when the user goes Back.
+  let packBusy = false, packRun = 0;
   function printPack() {
     const ids = Array.from(document.querySelectorAll('[data-ppt]:checked')).map(c => c.getAttribute('data-ppt'));
     if (!ids.length) { say('Tick at least one topic first.'); return; }
-    const ts = topics().filter(t => ids.includes(t.id)), main = document.getElementById('main');
+    if (packBusy) return;
+    packBusy = true;
+    const main = document.getElementById('main');
+    main.setAttribute('aria-busy', 'true');
+    const run = ++packRun;
+    loadPackFiles(ids).then(() => {
+      main.removeAttribute('aria-busy');
+      if (run !== packRun || location.hash !== '#printpack') { packBusy = false; return; }
+      buildPack(ids, main, run);
+    });
+  }
+  function buildPack(ids, main, run) {
+    const ts = topics().filter(t => ids.includes(t.id));
     main.innerHTML = '<div class="card notes pp-out"><p class="pp-acts no-print"><button type="button" class="reset" data-pp="back">Back to topic choice</button></p><h1>Revision pack</h1><p class="what">' + ts.length + ' topic' + (ts.length === 1 ? '' : 's') + '</p>' + ts.map(topicPrintHTML).join('') + '</div>';
     lang(main);
-    // Wait for pictures (slides, photos) to load so they appear in the printout; give up after 5 s.
+    // Wait for pictures (slides, photos) to load so they appear in the printout: 5 s plus a little per
+    // picture, so a whole-subject pack on a slow connection still prints complete; never more than 30 s.
     const imgs = Array.from(main.querySelectorAll('img')).filter(i => !i.complete);
     const loaded = Promise.all(imgs.map(i => new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
-    Promise.race([loaded, new Promise(r => setTimeout(r, 5000))]).then(() => setTimeout(() => window.print(), 150));
+    const wait = Math.min(PACK_WAIT_MAX, PACK_WAIT_BASE + PACK_WAIT_PER_IMG * imgs.length);
+    if (imgs.length) say('Loading ' + imgs.length + ' picture' + (imgs.length === 1 ? '' : 's') + ' for the pack…');
+    const out = main.querySelector('.pp-out');
+    Promise.race([loaded, new Promise(r => setTimeout(r, wait))]).then(() => setTimeout(() => {
+      const still = run === packRun && out && out.isConnected && location.hash === '#printpack';
+      packBusy = false;
+      if (still) window.print();
+    }, 150));
   }
+  const PACK_WAIT_BASE = 5000, PACK_WAIT_PER_IMG = 250, PACK_WAIT_MAX = 30000;
 
   // ---- Theme: both themes are token sets in src/css/01-tokens.css; this only flips data-theme ----
   const SVG_OPEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
@@ -219,7 +291,7 @@
     const fd = t.closest('[data-fd="close"]'); if (fd) { closeDrawer(); return; }
     const pp = t.closest('[data-pp]');
     // The pack replaces #main while the hash stays #printpack, so a link back would not fire hashchange.
-    if (pp) { const a = pp.getAttribute('data-pp'); if (a === 'print') printPack(); else if (a === 'back') { if (typeof show === 'function') show('printpack'); } else document.querySelectorAll('[data-ppt]').forEach(c => { c.checked = a === 'all'; }); }
+    if (pp) { const a = pp.getAttribute('data-pp'); if (a === 'print') printPack(); else if (a === 'back') { packRun++; packBusy = false; if (typeof show === 'function') show('printpack'); } else document.querySelectorAll('[data-ppt]').forEach(c => { c.checked = a === 'all'; }); }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && pop && !pop.hidden) { const f = popFor; hidePop(); if (f) f.focus(); return; }
