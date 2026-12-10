@@ -48,7 +48,7 @@
     cycle: [['Covid-19 recession', 'United Kingdom, 2020', 'GDP fell by about a fifth in the second quarter of 2020, the largest fall on record, then recovered quickly.', 'Recession and recovery phases of the business cycle.']],
     phillips: [['Stagflation', 'Many economies, 1970s', 'Oil price shocks brought high inflation and high unemployment at the same time.', 'Evidence against a stable short-run trade-off; supports the vertical long-run Phillips curve.']],
     lorenz: [['Low inequality in the Nordic countries', 'Denmark, Norway, Sweden, Finland', 'Gini coefficients of about 0.25 to 0.28 after taxes and transfers.', 'A Lorenz curve close to the line of equality.'], ['Inequality in Vietnam', 'Vietnam', 'The Gini coefficient is around 0.36.', 'Compare with other countries; link to progressive taxation and public services.']],
-    fiscal: [['Pandemic stimulus', 'United States, 2020', 'The CARES Act of about 2.2 trillion dollars sent cash payments to households and loans to small firms.', 'Expansionary fiscal policy and the multiplier; the budget deficit rose sharply.'], ['VAT cut', 'Vietnam, from 2022', 'The standard VAT rate was cut from 10% to 8% on many goods and services to support spending after COVID-19.', 'Lower indirect tax raises disposable income and consumption, shifting AD right.'], ['Austerity', 'United Kingdom, from 2010', 'Spending cuts and a VAT rise to 20% aimed to reduce a large budget deficit after the financial crisis.', 'Contractionary fiscal policy; debate over slower growth.']],
+    fiscal: [['Pandemic stimulus', 'United States, 2020', 'The CARES Act of about 2.2 trillion dollars sent cash payments to households and loans to small firms.', 'Expansionary fiscal policy and the multiplier; the budget deficit rose sharply.'], ['VAT cut', 'Vietnam, from 2022', 'The standard VAT rate was cut from 10% to 8% on many goods and services to support spending after COVID-19.', 'Lower indirect tax cuts prices, so the same income buys more (higher real income); consumption rises, shifting AD right.'], ['Austerity', 'United Kingdom, from 2010', 'Spending cuts and a VAT rise to 20% aimed to reduce a large budget deficit after the financial crisis.', 'Contractionary fiscal policy; debate over slower growth.']],
     monetary: [['Fastest rate rises in decades', 'United States, 2022 to 2023', 'The Federal Reserve raised its policy rate from near zero to 5.25 to 5.5% to bring inflation down from about 9%.', 'Contractionary monetary policy: higher borrowing costs shift AD left.'], ['Quantitative easing', 'United Kingdom, from 2009', 'With rates near zero, the Bank of England bought government bonds with new money, reaching 375 billion pounds by 2012.', 'QE as a tool when the policy rate is at its lower bound.']],
     supplyside: [['Doi Moi reforms', 'Vietnam, from 1986', 'Market reforms let private firms and foreign investment grow and opened the economy to trade.', 'Market-based supply-side policy: LRAS shifts right and growth speeds up.'], ['Privatisation', 'United Kingdom, 1980s', 'State firms such as British Telecom (1984) and British Gas (1986) were sold to private owners.', 'Market-based policy aimed at efficiency; evaluate effects on prices and jobs.']],
     tariff: [['Steel tariffs', 'United States, 2018', 'A 25% tariff on imported steel and 10% on aluminium protected US producers but raised costs for firms that use steel.', 'Tariff diagram: domestic output rises, imports fall, consumers lose, government gains revenue.'], ['Tariffs on Chinese goods', 'United States, from 2018', 'Tariffs on hundreds of billions of dollars of Chinese imports led China to retaliate.', 'Trade war and retaliation.']],
@@ -93,14 +93,16 @@
 
   function econPage() {
     const ts = topics().filter(t => has(ECON, t.id));
-    return '<div class="card notes">' + crumb() + '<h1>Real-world examples</h1><p class="what">At least one real example for every topic, ready for Paper 1 answers. Each says where and when, what happened, and how to use it.</p>' + note
+    return '<div class="card notes">' + crumb() + '<p class="what">At least one real example for every topic, ready for Paper 1 answers. Each says where and when, what happened, and how to use it.</p>' + note
       + ts.map(t => '<section><h3><a href="#' + esc(t.id) + '">' + esc(num(t.id) + t.title) + '</a></h3>' + exHTML(ECON[t.id]) + '</section>').join('') + '</div>';
   }
   function essPage() {
     const ts = topics().filter(t => ESS.some(c => c.t === t.id));
-    return '<div class="card notes">' + crumb() + '<h1>Case studies vault</h1><p class="what">Named, located case studies for each topic. Examiners reward a specific place, date and fact more than a general example.</p>' + note
+    return '<div class="card notes">' + crumb() + '<p class="what">Named, located case studies for each topic. Examiners reward a specific place, date and fact more than a general example.</p>' + note
       + ts.map(t => '<section><h3><a href="#' + esc(t.id) + '">' + esc(num(t.id) + t.title) + '</a></h3><div class="ex-list">' + ESS.filter(c => c.t === t.id).map(caseHTML).join('') + '</div></section>').join('') + '</div>';
   }
+  const startedCount = p => Object.keys(p).filter(k => p[k] && Object.values(p[k]).some(x => String(x).trim())).length;
+  const startedText = n => n + ' plan' + (n === 1 ? '' : 's') + ' started';
   function loadPlans() { try { const v = JSON.parse(localStorage.getItem(K_PLAN) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
   let planTopic = '', planConcept = 'Change';
   function bizPage() {
@@ -109,11 +111,11 @@
     const opts = ts.map(t => '<option value="' + esc(t.id) + '"' + (t.id === planTopic ? ' selected' : '') + '>' + esc(num(t.id) + t.title) + '</option>').join('');
     const tabs = Object.keys(CONCEPTS).map(k => '<button type="button" data-cpt="' + k + '" class="' + (k === planConcept ? 'on' : '') + '" aria-pressed="' + (k === planConcept) + '">' + k + '</button>').join('');
     const field = (f, label, ph) => '<label class="cp-f">' + label + '<textarea data-cpf="' + f + '" rows="3" placeholder="' + esc(ph) + '">' + esc(v[f] || '') + '</textarea></label>';
-    const done = Object.keys(p).filter(k => p[k] && Object.values(p[k]).some(x => String(x).trim())).length;
-    return '<div class="card notes">' + crumb() + '<h1>Key concept planner</h1><p class="what">IB Business Management is built around four key concepts: change, creativity, ethics and sustainability. Your business research project (the internal assessment) looks at a real organization through one of them, and strong essay answers use them too. Plan one topic through one concept here; it saves in this browser.</p>'
+    const done = startedCount(p);
+    return '<div class="card notes">' + crumb() + '<p class="what">IB Business Management is built around four key concepts: change, creativity, ethics and sustainability. Your business research project (the internal assessment) looks at a real organization through one of them, and strong essay answers use them too. Plan one topic through one concept here; it saves in this browser.</p>'
       + '<p class="cp-row"><label>Topic <select id="cp-topic">' + opts + '</select></label></p><div class="lvl" role="group" aria-label="Key concept">' + tabs + '</div>'
       + '<section><h3>' + esc(planConcept) + '</h3><p>' + esc(c.d) + '</p><ul>' + c.q.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>'
-      + '<section class="cp-form"><h3>Your plan</h3>' + field('org', 'Real organization', 'For example: VinFast, Grab, a local cafe') + field('ev', 'Evidence and data', 'Facts, figures and sources you will use') + field('an', 'Business tools and analysis', 'For example: SWOT, break-even, Ansoff, stakeholder mapping') + field('ev2', 'Judgement', 'Your conclusion, and what it depends on') + '<p class="cp-stat">' + done + ' plan' + (done === 1 ? '' : 's') + ' started</p></section></div>';
+      + '<section class="cp-form"><h3>Your plan</h3>' + field('org', 'Real organization', 'For example: VinFast, Grab, a local cafe') + field('ev', 'Evidence and data', 'Facts, figures and sources you will use') + field('an', 'Business tools and analysis', 'For example: SWOT, break-even, Ansoff, stakeholder mapping') + field('ev2', 'Judgement', 'Your conclusion, and what it depends on') + '<p class="cp-stat" aria-live="polite">' + startedText(done) + '</p></section></div>';
   }
 
   function decorate(id) {
@@ -141,6 +143,8 @@
     if (e.target.value.trim()) p[key][f] = e.target.value; else delete p[key][f];
     if (!Object.keys(p[key]).length) delete p[key];
     try { localStorage.setItem(K_PLAN, JSON.stringify(p)); } catch (x) { if (window.toast) toast('Your plan could not be saved in this browser.'); }
+    // The count under the form changes as a plan is started or emptied; the form itself is not redrawn while typing.
+    const st = document.querySelector('.cp-stat'), txt = startedText(startedCount(p)); if (st && st.textContent !== txt) st.textContent = txt;
   });
 
   window.EXAMPLES = { econPage, essPage, bizPage, decorate, ECON, ESS, CONCEPTS };

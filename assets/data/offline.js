@@ -48,6 +48,9 @@
   // Each saved key has a known shape; a backup value of the wrong shape is skipped so no page breaks.
   const PLAIN = { 'econ-mode': /^(econ|biz|ess)$/, 'econ-lang': /^(en|vi)$/, 'econ-last': /^[\w-]{1,40}$/, 'econ-theme-v1': /^(light|dark)$/, 'econ-slide-view-v1': /^(grid|player)$/ };
   const OBJ_OF_OBJ = /^(econ-bizund-v1|econ-concepts-v1|econ-srs-v1|econ-mistakes-v1|ess-und|rv-qstate-v1)$/;
+  // Keys the app reads as one object of small values (studied topics, confidence, flashcard marks, flagged slides,
+  // last slide per subject): a bare "true" or number would break the page that loads them.
+  const OBJ = /^(econ-done|econ-confidence-v1|econ-fc-v1|econ-slide-flags-v1|econ-slide-last-v1)$/;
   const fin = x => typeof x === 'number' && Number.isFinite(x);
   const optBool = (o, f) => !Object.prototype.hasOwnProperty.call(o, f) || typeof o[f] === 'boolean';
   const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -61,6 +64,7 @@
     if (k === 'econ-level-v1') return v === 'all' || v === 'sl' || v === 'hl';
     if (k === 'econ-cloze-v1') return isObj(v) && (v.right === undefined || fin(v.right)) && (v.total === undefined || fin(v.total));
     if (OBJ_OF_OBJ.test(k) && !(isObj(v) && Object.values(v).every(isObj))) return false;
+    if (OBJ.test(k) && !isObj(v)) return false;
     if (k === 'econ-mistakes-v1') return Object.values(v).every(x => fin(x.s));
     if (k === 'rv-qstate-v1') return Object.values(v).every(x => optBool(x, 'd') && optBool(x, 'm'));
     if (OBJ_OF_OBJ.test(k)) return true;
@@ -153,16 +157,20 @@
   async function cachedShare(sb) {
     try {
       const c = await caches.open(OFFLINE_CACHE), re = new RegExp('/assets/' + sb + '-slides/.+\\.webp$');
-      const n = (await c.keys()).filter(r => re.test(new URL(r.url).pathname)).length, total = slideUrls(sb).length;
-      return total ? Math.round(n / total * 100) : 0;
+      // Count only files this subject's decks still use, and round down: 99.6% is not "Saved", so Save stays offered.
+      const want = new Set(slideUrls(sb).map(u => new URL(u, location.href).pathname)), total = want.size;
+      const n = (await c.keys()).filter(r => { const p = new URL(r.url).pathname; return re.test(p) && want.has(p); }).length;
+      return !total ? 0 : n >= total ? 100 : Math.floor(n / total * 100);
     } catch (e) { return 0; }
   }
-  async function refreshRows() { for (const sb of Object.keys(SUBJ)) { if (job && job.sb === sb) continue; const p = await cachedShare(sb); setRow(sb, p >= 100 ? 'saved' : p > 0 ? 'partial' : 'none', p); } }
-  let job = null;
+  // A save still running (the page was left and opened again) shows its progress, not the cache's share.
+  async function refreshRows() { for (const sb of Object.keys(SUBJ)) { if (job && job.sb === sb) { setRow(sb, 'saving', Math.floor((job.done + job.fail) / job.total * 100)); continue; } const p = await cachedShare(sb); if (job && job.sb === sb) continue; setRow(sb, p >= 100 ? 'saved' : p > 0 ? 'partial' : 'none', p); } }
+  let job = null, removing = null;
   async function saveOffline(sb) {
     if (job) { say('Already saving slides. Wait for it to finish.'); return; }
     const urls = slideUrls(sb);
-    job = { sb, done: 0, fail: 0, full: false };
+    if (removing === sb) { say('Still removing these slides. Try again in a moment.'); return; }
+    job = { sb, done: 0, fail: 0, full: false, total: urls.length || 1 };
     setRow(sb, 'saving', 0);
     let cache; try { cache = await caches.open(OFFLINE_CACHE); } catch (e) { job = null; setRow(sb, 'none', 0); say('This browser would not let the app store slides.'); return; }
     let i = 0;
@@ -180,6 +188,9 @@
     await refreshRows(); usage();
   }
   async function removeOffline(sb) {
+    // One remove at a time, and never while the same subject is being saved.
+    if (removing || (job && job.sb === sb)) return;
+    removing = sb;
     try {
       const re = new RegExp('/assets/' + sb + '-slides/.+\\.webp$');
       for (const name of (await caches.keys()).filter(n => n === OFFLINE_CACHE || n.startsWith('econ-app-'))) {
@@ -188,6 +199,7 @@
       }
       say(SUBJ[sb][0] + ' slides removed from this device.');
     } catch (e) { say('Could not remove the saved slides.'); }
+    removing = null;
     await refreshRows(); usage();
   }
   async function usage() {

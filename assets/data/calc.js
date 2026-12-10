@@ -25,7 +25,7 @@
         let read = '';
         const unit = Math.abs(Math.abs(e) - 1) < 1e-9; // exactly 1 (allowing for rounding) is the boundary, not either side
         if (kind === 'PED') { const a = Math.abs(e); read = unit ? 'Unit elastic.' : a > 1 ? 'Elastic: buyers react strongly.' : 'Inelastic: buyers hardly react.'; }
-        if (kind === 'YED') read = e < 0 ? 'Inferior good: demand falls as income rises.' : Math.abs(e - 1) < 1e-9 ? 'Unit income elastic: demand grows at the same rate as income, the boundary between a necessity and a luxury.' : e > 1 ? 'Normal luxury good: demand grows faster than income.' : 'Normal necessity: demand rises less than income.';
+        if (kind === 'YED') read = Math.abs(e) < 1e-9 ? 'Zero YED: demand is perfectly income inelastic, neither rising nor falling as income changes.' : e < 0 ? 'Inferior good: demand falls as income rises.' : Math.abs(e - 1) < 1e-9 ? 'Unit income elastic: demand grows at the same rate as income, the boundary between a necessity and a luxury.' : e > 1 ? 'Normal luxury good: demand grows faster than income.' : 'Normal necessity: demand rises less than income.';
         if (kind === 'PES') read = unit ? 'Unit elastic supply.' : e > 1 ? 'Elastic supply.' : 'Inelastic supply.';
         if (kind === 'XED') read = e > 0 ? 'Substitutes: positive XED.' : e < 0 ? 'Complements: negative XED.' : 'Unrelated goods.';
         return { steps: [
@@ -36,7 +36,7 @@
       }
     },
     tax: {
-      title: 'Indirect tax: incidence, revenue and welfare loss', subj: 'econ', topics: ['tax', 'advalorem', 'subsidy'],
+      title: 'Indirect tax: incidence, revenue and welfare loss', subj: 'econ', topics: ['tax', 'subsidy'],
       formula: 'Linear curves: Qd = a minus bP, Qs = c + dP. A specific tax t shifts supply up by t.',
       tex: 'Q_d = a - bP \\quad Q_s = c + d(P - t)',
       fields: [['a', 'Demand: a in Qd = a minus bP', '120'], ['b', 'Demand: b', '2'], ['c', 'Supply: c in Qs = c + dP', '0'], ['d', 'Supply: d', '2'], ['t', 'Tax per unit (use a negative number for a subsidy)', '6']],
@@ -46,6 +46,7 @@
         const p0 = (a - c) / (b + d), q0 = a - b * p0;
         const pc = (a - c + d * t) / (b + d), pp = pc - t, q1 = a - b * pc;
         if (q1 < 0 || q0 < 0) return bad('These numbers give a negative quantity. Try smaller values.');
+        if (p0 < 0 || pc < 0 || pp < 0) return bad('These numbers give a negative price. Try smaller values.');
         const rev = t * q1, cons = (pc - p0) * q1, prod = (p0 - pp) * q1, dwl = 0.5 * Math.abs(t) * Math.abs(q0 - q1);
         const sub = t < 0;
         return { steps: [
@@ -56,8 +57,9 @@
           ['New quantity', f(a) + ' minus ' + f(b) + ' x ' + f(pc), f(q1)],
           [sub ? 'Government spending on the subsidy' : 'Government tax revenue', f(Math.abs(t)) + ' x ' + f(q1), f(Math.abs(rev))],
           // With a subsidy the consumer price falls and the producer price rises, so the working is written the other way round to stay positive.
-          [sub ? 'Gain to consumers' : 'Paid by consumers', sub ? '(' + f(p0) + ' minus ' + f(pc) + ') x ' + f(q1) : '(' + f(pc) + ' minus ' + f(p0) + ') x ' + f(q1), f(Math.abs(cons))],
-          [sub ? 'Gain to producers' : 'Paid by producers', sub ? '(' + f(pp) + ' minus ' + f(p0) + ') x ' + f(q1) : '(' + f(p0) + ' minus ' + f(pp) + ') x ' + f(q1), f(Math.abs(prod))],
+          // These two shares add up to the subsidy spending; the welfare gains are smaller by the welfare loss below.
+          [sub ? 'Share of the subsidy passed to consumers' : 'Paid by consumers', sub ? '(' + f(p0) + ' minus ' + f(pc) + ') x ' + f(q1) : '(' + f(pc) + ' minus ' + f(p0) + ') x ' + f(q1), f(Math.abs(cons))],
+          [sub ? 'Share of the subsidy kept by producers' : 'Paid by producers', sub ? '(' + f(pp) + ' minus ' + f(p0) + ') x ' + f(q1) : '(' + f(p0) + ' minus ' + f(pp) + ') x ' + f(q1), f(Math.abs(prod))],
           ['Welfare loss (triangle)', '0.5 x ' + f(Math.abs(t)) + ' x (' + f(Math.max(q0, q1)) + ' minus ' + f(Math.min(q0, q1)) + ')', f(dwl)]],
           answer: (sub ? 'Subsidy' : 'Tax') + ': price to consumers ' + f(pc) + ', quantity ' + f(q1), note: sub ? 'Consumers and producers share the subsidy; the split depends on the slopes (elasticities).' : 'The side with the steeper (less elastic) curve pays more of the tax.' };
       }
@@ -88,7 +90,7 @@
       title: 'Price index and inflation (CPI)', subj: 'econ', topics: ['adas-n'],
       formula: 'Index = cost of basket this year / cost in base year x 100; inflation = (new index minus old index) / old index x 100',
       tex: '\\text{Index} = \\dfrac{\\text{cost of basket now}}{\\text{cost in base year}} \\times 100',
-      fields: [['base', 'Base year prices (comma separated)', '2, 5, 10'], ['now', 'This year prices (same order)', '2.2, 5.5, 10.5'], ['w', 'Weights or quantities (same order)', '50, 30, 20']],
+      fields: [['base', 'Base year prices (comma separated)', '2, 5, 10'], ['now', 'This year prices (same order)', '2.2, 5.5, 10.5'], ['w', 'Quantities in the basket (same order)', '50, 30, 20']],
       calc(v) {
         const p0 = list(v.base), p1 = list(v.now), w = list(v.w);
         if (!p0.length || p0.length !== p1.length || p0.length !== w.length || [...p0, ...p1, ...w].some(isNaN)) return bad('Enter three lists of the same length.');
@@ -127,11 +129,13 @@
       tex: '\\text{Gini} = \\dfrac{A}{A + B}',
       fields: [['q', 'Income share of each quintile, poorest first (%)', '5, 10, 15, 25, 45']],
       calc(v) {
-        const s = list(v.q);
-        if (s.length < 2 || s.some(isNaN) || s.some(x => x < 0)) return bad('Enter at least two shares, poorest group first.');
-        if (s.some((x, i) => i > 0 && x < s[i - 1])) return bad('List the shares from the poorest group to the richest, so each share is at least as big as the one before.', 'q');
-        const tot = s.reduce((a, b) => a + b, 0);
+        const s0 = list(v.q);
+        if (s0.length < 2 || s0.some(isNaN) || s0.some(x => x < 0)) return bad('Enter at least two shares, poorest group first.');
+        if (s0.some((x, i) => i > 0 && x < s0[i - 1])) return bad('List the shares from the poorest group to the richest, so each share is at least as big as the one before.', 'q');
+        const tot = s0.reduce((a, b) => a + b, 0);
         if (Math.abs(tot - 100) > 0.5) return bad('The shares should add up to 100 (they add up to ' + f(tot) + ').');
+        // Rescale rounded shares (for example 100.4) to exactly 100, so the Lorenz curve ends on the diagonal and Gini stays between 0 and 1.
+        const s = s0.map(x => x * 100 / tot);
         let cy = 0; const pts = [[0, 0]]; s.forEach((x, i) => { cy += x; pts.push([(i + 1) / s.length * 100, cy]); });
         let B = 0; for (let i = 1; i < pts.length; i++) B += (pts[i][0] - pts[i - 1][0]) * (pts[i][1] + pts[i - 1][1]) / 2;
         const g = (5000 - B) / 5000;
@@ -157,21 +161,23 @@
         if (q < 0) return bad('Expected sales cannot be negative.', 'q');
         const c = p - vc;
         if (c <= 0) return bad('Price must be above variable cost, or the business can never break even.');
-        const be = fc / c, mos = q - be, profit = c * q - fc, tq = (fc + tp) / c;
+        // Snap results within rounding error of a whole number (100 / 0.1 gives 1000.0000000001), so every step uses the same units.
+        const snap = x => Math.abs(x - Math.round(x)) < 1e-9 * Math.max(1, Math.abs(x)) ? Math.round(x) + 0 : x;
+        const be = snap(fc / c), beU = Math.ceil(be), mos = snap(q - beU), profit = snap(c * q - fc), tq = snap((fc + tp) / c);
         const W = 300, H = 200, maxQ = Math.max(q, be, 1) * 1.3, maxY = Math.max(p * maxQ, fc + vc * maxQ, 1) * 1.05;
         const X = x => 34 + x / maxQ * (W - 44), Y = y => H - 22 - y / maxY * (H - 34);
         const svg = '<svg class="calc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Break-even chart"><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(maxQ) + '" y2="' + Y(0) + '" class="calc-ax"/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(maxY) + '" class="calc-ax"/>' +
           '<line x1="' + X(0) + '" y1="' + Y(fc) + '" x2="' + X(maxQ) + '" y2="' + Y(fc) + '" class="calc-ln3"/><line x1="' + X(0) + '" y1="' + Y(fc) + '" x2="' + X(maxQ) + '" y2="' + Y(fc + vc * maxQ) + '" class="calc-ln2"/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(maxQ) + '" y2="' + Y(p * maxQ) + '" class="calc-ln"/>' +
           '<line x1="' + X(be) + '" y1="' + Y(0) + '" x2="' + X(be) + '" y2="' + Y(p * be) + '" class="calc-dash"/><circle cx="' + X(be) + '" cy="' + Y(p * be) + '" r="3.5" class="calc-pt"/>' +
-          '<text x="' + (X(maxQ) - 2) + '" y="' + (Y(p * maxQ) - 4) + '" class="calc-tx" text-anchor="end">Revenue</text><text x="' + (X(maxQ) - 2) + '" y="' + (Y(fc + vc * maxQ) + 12) + '" class="calc-tx" text-anchor="end">Total cost</text><text x="' + (X(maxQ) - 2) + '" y="' + (Y(fc) - 4) + '" class="calc-tx" text-anchor="end">Fixed cost</text><text x="' + X(be) + '" y="' + (H - 6) + '" class="calc-tx" text-anchor="middle">BEQ ' + f(Math.ceil(be), 0) + '</text></svg>';
+          '<text x="' + (X(maxQ) - 2) + '" y="' + (Y(p * maxQ) - 4) + '" class="calc-tx" text-anchor="end">Revenue</text><text x="' + (X(maxQ) - 2) + '" y="' + (Y(fc + vc * maxQ) + 12) + '" class="calc-tx" text-anchor="end">Total cost</text><text x="' + (X(maxQ) - 2) + '" y="' + (Y(fc) - 4) + '" class="calc-tx" text-anchor="end">Fixed cost</text><text x="' + X(be) + '" y="' + (H - 6) + '" class="calc-tx" text-anchor="middle">BEQ ' + f(beU, 0) + '</text></svg>';
         return { steps: [
           ['Contribution per unit', f(p) + ' minus ' + f(vc), f(c)],
-          ['Break-even quantity', f(fc) + ' / ' + f(c), (Math.abs(be - Math.round(be)) < 1e-9 ? f(Math.round(be), 0) + ' units' : f(be) + ' (round up to ' + f(Math.ceil(be), 0) + ' units)')],
-          ['Break-even revenue', f(Math.ceil(be), 0) + ' x ' + f(p), f(Math.ceil(be) * p)],
-          ['Margin of safety', f(q) + ' minus ' + f(Math.ceil(be), 0), f(q - Math.ceil(be), 0) + ' units'],
+          ['Break-even quantity', f(fc) + ' / ' + f(c), (be === beU ? f(be, 0) + ' units' : f(be) + ' (round up to ' + f(beU, 0) + ' units)')],
+          ['Break-even revenue', f(beU, 0) + ' x ' + f(p), f(beU * p)],
+          ['Margin of safety', f(q) + ' minus ' + f(beU, 0), f(mos, 0) + ' units'],
           ['Profit at expected sales', f(c) + ' x ' + f(q) + ' minus ' + f(fc), f(profit)],
           ['Output for target profit', '(' + f(fc) + ' + ' + f(tp) + ') / ' + f(c), f(Math.ceil(tq), 0) + ' units']],
-          answer: 'Break-even at ' + f(Math.ceil(be), 0) + ' units', note: mos >= 0 ? 'Expected sales are above break-even, so the business makes a profit.' : 'Expected sales are below break-even, so the business makes a loss.', svg };
+          answer: 'Break-even at ' + f(beU, 0) + ' units', note: profit > 0 ? 'Expected sales are above break-even, so the business makes a profit.' : profit === 0 ? 'Expected sales equal the break-even quantity, so the business breaks even (no profit, no loss).' : 'Expected sales are below break-even, so the business makes a loss.', svg };
       }
     },
     invest: {
@@ -195,7 +201,7 @@
           ['Average yearly profit', '(' + f(total) + ' minus ' + f(cost) + ') / ' + cf.length, f((total - cost) / cf.length)],
           ['ARR', f((total - cost) / cf.length) + ' / ' + f(cost) + ' x 100', pct(arr)], ...dsteps,
           ['NPV', f(pv) + ' minus ' + f(cost), f(npv)]],
-          answer: 'Payback ' + pbTxt + ', ARR ' + pct(arr, 1) + ', NPV ' + f(npv, 0), note: npv >= 0 ? 'A positive NPV means the project earns more than the discount rate.' : 'A negative NPV means the project earns less than the discount rate.' };
+          answer: 'Payback ' + pbTxt + ', ARR ' + pct(arr, 1) + ', NPV ' + f(npv, 0), note: Math.abs(npv) < 0.005 ? 'An NPV of zero means the project earns exactly the discount rate.' : npv > 0 ? 'A positive NPV means the project earns more than the discount rate.' : 'A negative NPV means the project earns less than the discount rate.' };
       }
     },
     cashflow: {

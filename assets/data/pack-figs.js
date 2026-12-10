@@ -10,7 +10,7 @@
 // Only pf-* classes (06-study-tools.css), so diagrams follow the theme and print light. No ids.
 (function () {
   'use strict';
-  const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // The viewBox has a small margin on every side: a box drawn at x=0 would lose half its stroke, and a long line of text
   // at the right edge would be cut off. Width and height come from the page CSS, so the figure scales to its container.
   const PAD = 6;
@@ -24,15 +24,19 @@
   const C = (x, y, r, cls) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="' + cls + '"/>';
   const sgn = n => (n > 0) - (n < 0);
   // Right-angle connector through the given points, rounded corners, drawn head at the end.
+  // A corner's radius shrinks on a short segment (two corners share it; the last one also leaves room for the head),
+  // so the path never doubles back on itself.
   const Arr = (pts, head) => {
-    const H = 8, W = 4.5, r = 8, n = pts.length, d = [];
+    const H = 8, W = 4.5, r = 8, n = pts.length, d = [], cut = head === false ? 0 : H;
     const dir = i => [sgn(pts[i + 1][0] - pts[i][0]), sgn(pts[i + 1][1] - pts[i][1])];
+    const len = i => Math.abs(pts[i + 1][0] - pts[i][0]) + Math.abs(pts[i + 1][1] - pts[i][1]);
     d.push('M' + pts[0][0] + ' ' + pts[0][1]);
     for (let i = 1; i < n - 1; i++) {
       const a = dir(i - 1), b = dir(i), p = pts[i];
-      d.push('L' + (p[0] - a[0] * r) + ' ' + (p[1] - a[1] * r) + 'Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + b[0] * r) + ' ' + (p[1] + b[1] * r));
+      const rr = Math.max(0, Math.min(r, i === 1 ? len(0) : len(i - 1) / 2, i === n - 2 ? len(i) - cut : len(i) / 2));
+      d.push('L' + (p[0] - a[0] * rr) + ' ' + (p[1] - a[1] * rr) + 'Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + b[0] * rr) + ' ' + (p[1] + b[1] * rr));
     }
-    const [ux, uy] = dir(n - 2), end = pts[n - 1], cut = head === false ? 0 : H;
+    const [ux, uy] = dir(n - 2), end = pts[n - 1];
     d.push('L' + (end[0] - ux * cut) + ' ' + (end[1] - uy * cut));
     let s = '<path d="' + d.join('') + '" class="pf-l"/>';
     if (head !== false) s += '<polygon points="' + [end[0], end[1], end[0] - ux * H - uy * W, end[1] - uy * H + ux * W, end[0] - ux * H + uy * W, end[1] - uy * H - ux * W].join(',') + '" class="pf-ah"/>';

@@ -123,7 +123,7 @@
     const sq = (x, y, cls) => R(x, y, 28, 28, cls);
     let s = T(0, 44, 'Level above', 'pf-lab') + T(0, 110, 'Your level', 'pf-lab');
     const panels = [
-      ['Job enrichment', ['vertical: harder tasks', 'from the level above'], ['Assistant chef plans', 'menus, hires staff']],
+      ['Job enrichment', ['vertical: harder tasks', 'from the level above'], ['Assistant chef runs', 'first interviews']],
       ['Job enlargement', ['horizontal: more tasks', 'at the same level'], ['Station chef cooks', 'every menu item']],
       ['Job rotation', ['same level: switch', 'between tasks in turn'], ['Station chefs swap', 'stations each week']]];
     panels.forEach((p, i) => {

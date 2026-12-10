@@ -36,10 +36,10 @@
     <svg class="esvg" data-view="v1" viewBox="0 0 920 452" role="img" aria-label="ESS 1.1 Environmental Value System diagram">
       <defs>
         <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1b6b4f"/>
+          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--accent2)"/>
         </marker>
         <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1d4ed8"/>
+          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--blue)"/>
         </marker>
       </defs>
       <g class="vp">
@@ -77,8 +77,8 @@
         </g>
 
         <g data-tip="outputs">
-          <path class="flow-anim" d="M560,145 L636,112" fill="none" stroke="#1b6b4f" stroke-width="2" marker-end="url(#arr-g)"/>
-          <path class="flow-anim" d="M560,198 L636,226" fill="none" stroke="#1b6b4f" stroke-width="2" marker-end="url(#arr-g)"/>
+          <path class="flow-anim" d="M560,145 L636,112" fill="none" stroke="var(--accent2)" stroke-width="2" marker-end="url(#arr-g)"/>
+          <path class="flow-anim" d="M560,198 L636,226" fill="none" stroke="var(--accent2)" stroke-width="2" marker-end="url(#arr-g)"/>
 
           <path d="M642,84 L824,84 L824,72 L878,97 L824,122 L824,110 L642,110 Z" fill="var(--green-bg)" stroke="var(--accent2)" stroke-width="1.6"/>
           <text x="742" y="101" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">Perspectives &amp; Decisions</text>
@@ -97,19 +97,19 @@
         <g transform="translate(80,336)">
           <line x1="20" y1="22" x2="740" y2="22" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>
           <g data-tip="eco" class="evs-band" id="band-eco">
-            <rect x="20" y="18" width="235" height="8" rx="4" fill="#15803d"/>
-            <circle cx="137" cy="22" r="10" fill="var(--surface)" stroke="#15803d" stroke-width="3"/>
-            <text x="137" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Ecocentric (Nature-centered)</text>
+            <rect x="20" y="18" width="235" height="8" rx="4" fill="var(--green)"/>
+            <circle cx="137" cy="22" r="10" fill="var(--surface)" stroke="var(--green)" stroke-width="3"/>
+            <text x="137" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--green)">Ecocentric (Nature-centered)</text>
           </g>
           <g data-tip="anthro" class="evs-band" id="band-anthro">
-            <rect x="262" y="18" width="235" height="8" rx="4" fill="#b45309"/>
-            <circle cx="380" cy="22" r="10" fill="var(--surface)" stroke="#b45309" stroke-width="3"/>
-            <text x="380" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Anthropocentric (Human-managed)</text>
+            <rect x="262" y="18" width="235" height="8" rx="4" fill="var(--amber)"/>
+            <circle cx="380" cy="22" r="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="3"/>
+            <text x="380" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)">Anthropocentric (Human-managed)</text>
           </g>
           <g data-tip="techno" class="evs-band" id="band-techno">
-            <rect x="504" y="18" width="236" height="8" rx="4" fill="#1d4ed8"/>
-            <circle cx="622" cy="22" r="10" fill="var(--surface)" stroke="#1d4ed8" stroke-width="3"/>
-            <text x="622" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Technocentric (Tech-centered)</text>
+            <rect x="504" y="18" width="236" height="8" rx="4" fill="var(--blue)"/>
+            <circle cx="622" cy="22" r="10" fill="var(--surface)" stroke="var(--blue)" stroke-width="3"/>
+            <text x="622" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--blue)">Technocentric (Tech-centered)</text>
           </g>
         </g>
       </g>
@@ -135,6 +135,10 @@
     slug: 'evs-model',
     defaultView: 'v1',
     defaultTip: 'process',
+    // clicking a stance band on the continuum selects it like the toolbar button
+    onTipClick: function (key) {
+      if (key === 'eco' || key === 'anthro' || key === 'techno') setStance(key);
+    },
     tips: {
       boundary: {
         code: '1.1.7',
@@ -181,24 +185,26 @@
     }
   });
 
-  document.querySelectorAll('[data-stance]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-stance]').forEach(function (b) { b.classList.remove('on'); });
-      btn.classList.add('on');
-      var st = btn.getAttribute('data-stance');
-      ['eco', 'anthro', 'techno'].forEach(function (k) {
-        var g = document.getElementById('band-' + k);
-        if (g) g.style.opacity = (st === 'all' || st === k) ? '1' : '0.28';
-      });
-      var lbl = document.getElementById('stance-lbl');
-      if (st === 'all') {
-        lbl.textContent = 'Click any arrow or stance to inspect';
-        ctrl.showTip('process');
-      } else {
-        lbl.textContent = st === 'eco' ? 'Ecocentric: Intrinsic value & restraint' : (st === 'anthro' ? 'Anthropocentric: Laws, taxes & regulation' : 'Technocentric: Green tech & innovation');
-        ctrl.showTip(st);
-      }
+  function setStance(st) {
+    document.querySelectorAll('[data-stance]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-stance') === st);
     });
+    ['eco', 'anthro', 'techno'].forEach(function (k) {
+      var g = document.getElementById('band-' + k);
+      if (g) g.style.opacity = (st === 'all' || st === k) ? '1' : '0.28';
+    });
+    var lbl = document.getElementById('stance-lbl');
+    if (st === 'all') {
+      lbl.textContent = 'Click any arrow or stance to inspect';
+      ctrl.showTip('process');
+    } else {
+      lbl.textContent = st === 'eco' ? 'Ecocentric: Intrinsic value & restraint' : (st === 'anthro' ? 'Anthropocentric: Laws, taxes & regulation' : 'Technocentric: Green tech & innovation');
+      ctrl.showTip(st);
+    }
+  }
+
+  document.querySelectorAll('[data-stance]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setStance(btn.getAttribute('data-stance')); });
   });
 </script>
 </body>

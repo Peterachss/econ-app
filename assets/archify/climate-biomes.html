@@ -53,16 +53,16 @@
         <path d="M90,294 Q460,234 830,294 L830,336 L90,336 Z" fill="var(--warm)" stroke="var(--ink)" stroke-width="2.2"/>
 
         <g id="belt-grp">
-          <path d="M90,294 Q155,282 220,275 L220,296 Q155,303 90,314 Z" fill="var(--accent)" opacity="0.88" data-tip="b_trf"/>
-          <path d="M220,275 Q335,264 450,264 L450,285 Q335,285 220,296 Z" fill="var(--amber)" opacity="0.85" data-tip="b_des"/>
-          <path d="M450,264 Q565,264 680,275 L680,296 Q565,285 450,285 Z" fill="var(--accent2)" opacity="0.85" data-tip="b_temp"/>
-          <path d="M680,275 Q755,282 830,294 L830,314 Q755,303 680,296 Z" fill="var(--blue)" opacity="0.72" data-tip="b_tun"/>
+          <path id="belt-trf" d="M90,294 Q155,282 220,275 L220,296 Q155,303 90,314 Z" fill="var(--accent)" opacity="0.88" data-tip="b_trf"/>
+          <path id="belt-des" d="M220,275 Q335,264 450,264 L450,285 Q335,285 220,296 Z" fill="var(--amber)" opacity="0.85" data-tip="b_des"/>
+          <path id="belt-temp" d="M450,264 Q565,264 680,275 L680,296 Q565,285 450,285 Z" fill="var(--accent2)" opacity="0.85" data-tip="b_temp"/>
+          <path id="belt-tun" d="M680,275 Q755,282 830,294 L830,314 Q755,303 680,296 Z" fill="var(--blue)" opacity="0.72" data-tip="b_tun"/>
         </g>
 
         <g data-tip="hadley">
           <path class="flow-anim" d="M124,258 C118,120 164,74 236,74 C308,74 352,120 344,234" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ma-b)"/>
           <path class="flow-anim" d="M326,242 L144,262" fill="none" stroke="var(--red)" stroke-width="2.6" marker-end="url(#ma-r)"/>
-          <circle cx="236" cy="152" r="35" fill="var(--surface)" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="236" cy="152" r="44" fill="var(--surface)" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="4 3"/>
           <text x="236" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--red)">Hadley Cell</text>
           <text x="236" y="164" text-anchor="middle" font-size="10.5" fill="var(--muted)">0° to 30°</text>
           <text x="236" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red)">NE / SE Trade Winds</text>
@@ -71,7 +71,7 @@
         <g data-tip="ferrel">
           <path class="flow-anim" d="M582,240 C588,116 534,78 468,78 C404,78 364,118 368,234" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#ma-b)"/>
           <path class="flow-anim" d="M388,236 L564,240" fill="none" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#ma-g)"/>
-          <circle cx="474" cy="150" r="35" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="474" cy="150" r="44" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
           <text x="474" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">Ferrel Cell</text>
           <text x="474" y="162" text-anchor="middle" font-size="10.5" fill="var(--muted)">30° to 60°</text>
           <text x="474" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Westerlies -></text>
@@ -80,7 +80,7 @@
         <g data-tip="polar">
           <path class="flow-anim" d="M604,240 C610,128 654,94 712,94 C770,94 806,136 800,256" fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#ma-b)"/>
           <path class="flow-anim" d="M784,262 L624,244" fill="none" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#ma-b)"/>
-          <circle cx="708" cy="166" r="34" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="708" cy="166" r="44" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
           <text x="708" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--blue)">Polar Cell</text>
           <text x="708" y="178" text-anchor="middle" font-size="10.5" fill="var(--muted)">60° to 90°</text>
           <text x="708" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--blue)">Polar Easterlies</text>
@@ -89,7 +89,7 @@
         <g data-tip="b_trf">
           <circle cx="116" cy="256" r="13" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
           <text x="116" y="260" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--blue)">L</text>
-          <text x="134" y="326" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--ink)">0° Equator · Rainforest</text>
+          <text x="160" y="326" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--ink)">0° Equator · Rainforest</text>
         </g>
         <g data-tip="b_des">
           <circle cx="356" cy="242" r="13" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="2"/>
@@ -104,7 +104,7 @@
         <g data-tip="b_tun">
           <circle cx="802" cy="256" r="13" fill="var(--amber-bg)" stroke="var(--blue)" stroke-width="2"/>
           <text x="802" y="260" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--blue)">H</text>
-          <text x="786" y="326" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--ink)">90° Poles · Tundra / Ice</text>
+          <text x="760" y="326" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--ink)">90° Poles · Tundra / Ice</text>
         </g>
 
         <text id="shift-note" x="460" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--red)"></text>
@@ -134,12 +134,12 @@
         <text x="835" y="336" text-anchor="middle" font-size="11" fill="var(--muted)">+30°C</text>
 
         <g data-tip="b_tun">
-          <path d="M126,282 Q165,244 260,256 Q290,276 285,314 L126,314 Z" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
-          <text x="206" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--blue)">Tundra</text>
+          <path d="M126,303 Q205,300 285,303 L285,315 L126,315 Z" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="206" y="313" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blue)">Tundra</text>
         </g>
 
         <g data-tip="b_boreal">
-          <path d="M262,254 Q300,192 430,204 Q446,238 424,264 L288,268 Z" fill="var(--warm)" stroke="var(--accent2)" stroke-width="2"/>
+          <path d="M262,299 L262,254 Q300,192 430,204 Q436,236 424,252 L424,299 Z" fill="var(--warm)" stroke="var(--accent2)" stroke-width="2"/>
           <text x="358" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">Boreal / Taiga</text>
         </g>
 
@@ -149,13 +149,13 @@
         </g>
 
         <g data-tip="b_grass">
-          <path d="M424,252 L614,250 Q734,236 742,272 L676,294 L424,294 Z" fill="var(--amber-bg)" fill-opacity="0.72" stroke="var(--amber)" stroke-width="2"/>
+          <path d="M424,252 L614,250 Q734,236 836,272 L836,301 L424,301 Z" fill="var(--amber-bg)" fill-opacity="0.72" stroke="var(--amber)" stroke-width="2"/>
           <text x="580" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)">Grassland / Savanna</text>
         </g>
 
         <g data-tip="b_des">
-          <path d="M676,294 L742,272 L836,274 L836,314 L676,314 Z" fill="var(--red-bg)" stroke="var(--red)" stroke-width="2"/>
-          <text x="768" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--red)">Hot Desert</text>
+          <path d="M676,303 L836,303 L836,315 L676,315 Z" fill="var(--red-bg)" stroke="var(--red)" stroke-width="2"/>
+          <text x="756" y="313" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red)">Hot Desert</text>
         </g>
 
         <g data-tip="b_trf">
@@ -190,7 +190,24 @@
 (function () {
   var wRng = document.getElementById('warm-rng');
   var wOut = document.getElementById('warm-out');
-  var beltGrp = document.getElementById('belt-grp');
+  var belts = ['belt-trf', 'belt-des', 'belt-temp', 'belt-tun'].map(function (id) { return document.getElementById(id); });
+  var EARTH_L = 90, EARTH_R = 830, BELT_EDGES = [220, 450, 680];
+
+  // top of the Earth surface drawn by 'M90,294 Q460,234 830,294'
+  function surfY(x) {
+    var t = (x - EARTH_L) / (EARTH_R - EARTH_L);
+    return 294 - 120 * t * (1 - t);
+  }
+
+  function beltPath(xa, xb) {
+    var top = [], bot = [], n = Math.max(2, Math.round((xb - xa) / 10));
+    for (var i = 0; i <= n; i++) {
+      var x = xa + (xb - xa) * i / n;
+      top.push(x.toFixed(1) + ',' + surfY(x).toFixed(1));
+      bot.unshift(x.toFixed(1) + ',' + (surfY(x) + 20).toFixed(1));
+    }
+    return 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z';
+  }
   var shiftNote = document.getElementById('shift-note');
   var triRead = document.getElementById('tri-read');
 
@@ -198,7 +215,8 @@
     var dC = Number(wRng.value);
     wOut.textContent = '+' + dC.toFixed(1) + ' °C';
     var px = Math.round(dC * 16);
-    beltGrp.setAttribute('transform', 'translate(' + px + ',0)');
+    var edges = [EARTH_L].concat(BELT_EDGES.map(function (e) { return e + px; }), [EARTH_R]);
+    belts.forEach(function (b, i) { b.setAttribute('d', beltPath(edges[i], edges[i + 1])); });
     if (dC === 0) {
       shiftNote.textContent = '';
       triRead.textContent = 'Baseline Biomes (L at 0° & 60° = Wet | H at 30° & 90° = Dry)';

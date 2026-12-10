@@ -75,8 +75,8 @@
           <text x="88" y="292" text-anchor="middle" font-size="11" font-weight="800" fill="var(--amber)">SUN</text>
           <text x="88" y="338" text-anchor="middle" font-size="10.2" fill="var(--muted)">~1,000,000 kJ/m2/yr</text>
           <path class="flow-anim" d="M116,288 L282,288" fill="none" stroke="var(--amber)" stroke-width="3.5" marker-end="url(#ma-a)"/>
-          <text x="196" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--amber)">1-2% fixed</text>
-          <text x="196" y="280" text-anchor="middle" font-size="9.8" fill="var(--muted)">by chlorophyll</text>
+          <text x="160" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--amber)">1-2% fixed</text>
+          <text x="160" y="280" text-anchor="middle" font-size="9.8" fill="var(--muted)">by chlorophyll</text>
         </g>
 
         <g data-tip="t1">
@@ -90,7 +90,7 @@
           <rect id="bar-t2" x="390" y="198" width="150" height="50" rx="4" fill="var(--green-bg)" fill-opacity="0.72" stroke="var(--accent2)" stroke-width="2.2"/>
           <text x="352" y="220" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent)">T2: Herbivores</text>
           <text x="352" y="235" text-anchor="end" font-size="10.2" fill="var(--muted)">Primary Consumers</text>
-          <line x1="358" y1="224" x2="386" y2="224" stroke="var(--accent2)" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <line id="lead-t2" x1="358" y1="224" x2="386" y2="224" stroke="var(--accent2)" stroke-width="1.4" stroke-dasharray="3 2"/>
           <text id="lbl-t2" x="465" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">840 kJ</text>
         </g>
 
@@ -98,7 +98,7 @@
           <rect id="bar-t3" x="421" y="132" width="88" height="46" rx="4" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="2"/>
           <text x="352" y="152" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--amber)">T3: Carnivores</text>
           <text x="352" y="167" text-anchor="end" font-size="10.2" fill="var(--muted)">Secondary Consumers</text>
-          <line x1="358" y1="156" x2="416" y2="156" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <line id="lead-t3" x1="358" y1="156" x2="416" y2="156" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="3 2"/>
           <text id="lbl-t3" x="465" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">84 kJ</text>
         </g>
 
@@ -106,8 +106,8 @@
           <rect id="bar-t4" x="441" y="70" width="48" height="40" rx="4" fill="var(--red-bg)" stroke="var(--red)" stroke-width="2"/>
           <text x="352" y="88" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--red)">T4: Apex Predators</text>
           <text x="352" y="103" text-anchor="end" font-size="10.2" fill="var(--muted)">Tertiary Consumers</text>
-          <line x1="358" y1="90" x2="436" y2="90" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="3 2"/>
-          <text id="lbl-t4" x="465" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">8.4</text>
+          <line id="lead-t4" x1="358" y1="90" x2="436" y2="90" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <text id="lbl-t4" x="465" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">8.4 kJ</text>
         </g>
 
         <g data-tip="transfer">
@@ -118,12 +118,12 @@
 
         <g data-tip="heat">
           <path class="flow-anim" d="M644,282 L750,234" fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#ma-b)"/>
-          <path class="flow-anim" d="M566,224 L750,188" fill="none" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#ma-b)"/>
-          <path class="flow-anim" d="M524,156 L750,136" fill="none" stroke="var(--blue)" stroke-width="2.2" marker-end="url(#ma-b)"/>
-          <path class="flow-anim" d="M500,90 L750,86" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ma-b)"/>
+          <path id="heat-t2" class="flow-anim" d="M566,224 L750,188" fill="none" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#ma-b)"/>
+          <path id="heat-t3" class="flow-anim" d="M524,156 L750,136" fill="none" stroke="var(--blue)" stroke-width="2.2" marker-end="url(#ma-b)"/>
+          <path id="heat-t4" class="flow-anim" d="M500,90 L750,86" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#ma-b)"/>
 
           <rect x="756" y="48" width="146" height="206" rx="10" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="1.8"/>
-          <text x="829" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)">~90% Heat Loss</text>
+          <text id="lbl-heat-pct" x="829" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)">~90% Heat Loss</text>
           <text x="829" y="84" text-anchor="middle" font-size="10.2" fill="var(--ink)">2nd Law Entropy (R)</text>
           <text id="lbl-heat1" x="829" y="132" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--blue)">T3 -> T4: -75.6 kJ</text>
           <text id="lbl-heat2" x="829" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--blue)">T2 -> T3: -756 kJ</text>
@@ -235,7 +235,7 @@
 
         <g data-tip="tox_t2">
           <circle cx="430" cy="251" r="58" fill="var(--warm)" stroke="var(--accent2)" stroke-width="2"/>
-          <text x="430" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Zooplankton (T2)</text>
+          <text x="430" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Zooplankton (T2)</text>
           <text x="430" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)">0.2 ppm</text>
           <circle cx="404" cy="270" r="3.5" fill="var(--red)"/><circle cx="418" cy="270" r="3.5" fill="var(--red)"/><circle cx="432" cy="270" r="3.5" fill="var(--red)"/><circle cx="446" cy="270" r="3.5" fill="var(--red)"/>
           <circle cx="412" cy="283" r="3.5" fill="var(--red)"/><circle cx="426" cy="283" r="3.5" fill="var(--red)"/><circle cx="440" cy="283" r="3.5" fill="var(--red)"/>
@@ -302,6 +302,14 @@
   var lblH1 = document.getElementById('lbl-heat1');
   var lblH2 = document.getElementById('lbl-heat2');
   var lblH3 = document.getElementById('lbl-heat3');
+  var lblHeatPct = document.getElementById('lbl-heat-pct');
+  var BAR_CX = 465, LEAD_GAP = 4;
+  // leader lines end at each bar's left edge; heat arrows start at its right edge
+  var bars = [
+    { bar: barT2, lead: document.getElementById('lead-t2'), heat: document.getElementById('heat-t2'), y: 224, to: '750,188' },
+    { bar: barT3, lead: document.getElementById('lead-t3'), heat: document.getElementById('heat-t3'), y: 156, to: '750,136' },
+    { bar: barT4, lead: document.getElementById('lead-t4'), heat: document.getElementById('heat-t4'), y: 90, to: '750,86' }
+  ];
 
   function fmt(n) {
     if (n >= 100) return Math.round(n).toLocaleString('en-US');
@@ -324,7 +332,8 @@
     lblT1.textContent = 'NPP = ' + fmt(t1) + ' kJ/m2/yr (GPP ' + fmt(gpp) + ' - R ' + fmt(resp1) + ')';
     lblT2.textContent = fmt(t2) + ' kJ (' + pct + '%)';
     lblT3.textContent = fmt(t3) + ' kJ';
-    lblT4.textContent = fmt(t4);
+    lblT4.textContent = fmt(t4) + ' kJ';
+    lblHeatPct.textContent = '~' + (100 - Number(pct)) + '% Heat Loss';
 
     lblH3.textContent = 'T1 -> T2: -' + fmt(t1 - t2) + ' kJ';
     lblH2.textContent = 'T2 -> T3: -' + fmt(t2 - t3) + ' kJ';
@@ -332,13 +341,14 @@
 
     var w2 = Math.max(116, Math.min(196, Math.round(350 * Math.pow(eff, 0.36))));
     var w3 = Math.max(70, Math.min(130, Math.round(w2 * Math.pow(eff, 0.32))));
-    var w4 = Math.max(42, Math.min(82, Math.round(w3 * Math.pow(eff, 0.28))));
-    barT2.setAttribute('width', w2);
-    barT2.setAttribute('x', 465 - w2 / 2);
-    barT3.setAttribute('width', w3);
-    barT3.setAttribute('x', 465 - w3 / 2);
-    barT4.setAttribute('width', w4);
-    barT4.setAttribute('x', 465 - w4 / 2);
+    var w4 = Math.max(48, Math.min(82, Math.round(w3 * Math.pow(eff, 0.28))));
+    [w2, w3, w4].forEach(function (w, i) {
+      var b = bars[i];
+      b.bar.setAttribute('width', w);
+      b.bar.setAttribute('x', BAR_CX - w / 2);
+      b.lead.setAttribute('x2', BAR_CX - w / 2 - LEAD_GAP);
+      b.heat.setAttribute('d', 'M' + (BAR_CX + w / 2 + LEAD_GAP) + ',' + b.y + ' L' + b.to);
+    });
 
     pyrRead.textContent = 'NPP ' + fmt(t1) + ' -> T2 ' + fmt(t2) + ' -> T3 ' + fmt(t3) + ' -> T4 ' + fmt(t4) + ' kJ/m2/yr';
   }

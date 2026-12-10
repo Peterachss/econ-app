@@ -19,7 +19,8 @@
 
   // Confidence: 0 not started, 1 reviewing, 2 confident. Topics already ticked as studied count as confident.
   // Confident is the same as "studied", so the old studied list stays the source of truth; only "Reviewing" is stored here.
-  const confAll = () => load(K_CONF, {}) || {};
+  // Only a plain object can hold per-topic marks; anything else (an old or hand-edited value) starts empty.
+  const confAll = () => { const v = load(K_CONF, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
   function isStudied(id) { try { return typeof studied !== 'undefined' && !!studied[id]; } catch (e) { return false; } }
   function confOf(id) { if (isStudied(id)) return 2; const c = confAll(); return has(c, id) && +c[id] === 1 ? 1 : 0; }
   function setConf(id, v) {

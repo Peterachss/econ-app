@@ -323,7 +323,7 @@
 
   window.PACK_FIGS.b56 = [
     { at: 'Just-in-time (JIT) vs.', kind: 'svg', svg: jit, cap: 'JIT trades low stock costs for risk; JIC trades storage cost for security. Pick the side that fits the product and the supplier.' },
-    { at: 'Stock control, stockpiling', kind: 'svg', svg: stock, cap: 'Place the order when stock hits the re-order level. The buffer covers use during the lead time, and the delivery lifts stock back to the maximum.' },
+    { at: 'Stock control, stockpiling', kind: 'svg', svg: stock, cap: 'Place the order when stock hits the re-order level. Stock between the re-order level and the buffer is used up during the lead time. The buffer is the minimum kept in case of unexpected demand or a late delivery, and the delivery lifts stock back to the maximum.' },
     { at: 'Capacity utilization rate', kind: 'svg', svg: ratios, cap: 'All three are output over something, times 100 where the answer is a percentage. Write the formula, then substitute.' },
     S('b56', 44, 'Productivity and operating leverage', 'TRIES: the determinants of productivity', 'Slide with five determinants of productivity: technology, rivalry, innovation, entrepreneurship, skills and experience'),
     S('b56', 42, 'Productivity and operating leverage', 'The 4Es: benefits of higher productivity', 'Slide with the four benefits of higher productivity: economies of scale, earnings, efficiency, evolution'),

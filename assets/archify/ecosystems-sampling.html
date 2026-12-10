@@ -73,7 +73,7 @@
         </g>
 
         <path id="j-path" class="flow-anim" d="" fill="none" stroke="var(--red)" stroke-width="3" data-tip="j_curve"/>
-        <text id="j-lbl" x="345" y="66" font-size="12" font-weight="700" fill="var(--red)" data-tip="j_curve">J-Curve (Exponential overshoot -&gt; crash)</text>
+        <text id="j-lbl" x="394" y="60" font-size="12" font-weight="700" fill="var(--red)" data-tip="j_curve">J-Curve (Exponential overshoot -&gt; crash)</text>
 
         <path id="s-path" d="" fill="none" stroke="var(--accent2)" stroke-width="3.6" stroke-linecap="round" data-tip="s_curve"/>
         <text id="s-lbl" x="595" y="196" font-size="12" font-weight="700" fill="var(--accent)" data-tip="s_curve">S-Curve (Logistic equilibrium)</text>
@@ -139,20 +139,22 @@
           <text x="756" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">N = (n1 x n2) / m2</text>
 
           <circle cx="756" cy="184" r="76" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
-          <circle cx="756" cy="108" r="24" fill="var(--green-bg)" stroke="var(--accent)" stroke-width="2"/>
-          <text x="756" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent)">1. n1</text>
-          <text x="756" y="119" text-anchor="middle" font-size="9.5" fill="var(--ink)">Mark &amp; release</text>
+          <circle cx="756" cy="108" r="30" fill="var(--green-bg)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="756" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent)">1. n1</text>
+          <text x="756" y="113" text-anchor="middle" font-size="9.5" fill="var(--ink)">Mark &amp;</text>
+          <text x="756" y="124" text-anchor="middle" font-size="9.5" fill="var(--ink)">release</text>
 
-          <circle cx="832" cy="184" r="24" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="832" cy="184" r="28" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.6"/>
           <text x="832" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Mix</text>
           <text x="832" y="194" text-anchor="middle" font-size="9" fill="var(--muted)">Randomly</text>
 
-          <circle cx="756" cy="260" r="24" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
-          <text x="756" y="258" text-anchor="middle" font-size="11" font-weight="800" fill="var(--blue)">2. n2</text>
-          <text x="756" y="271" text-anchor="middle" font-size="9.5" fill="var(--ink)">Recapture m2</text>
+          <circle cx="756" cy="260" r="30" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="756" y="253" text-anchor="middle" font-size="11" font-weight="800" fill="var(--blue)">2. n2</text>
+          <text x="756" y="265" text-anchor="middle" font-size="9.5" fill="var(--ink)">Recapture</text>
+          <text x="756" y="276" text-anchor="middle" font-size="9.5" fill="var(--ink)">(m2)</text>
 
-          <path class="flow-anim" d="M782,114 Q822,126 830,158" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ln-arr)"/>
-          <path class="flow-anim" d="M830,210 Q820,244 782,254" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ln-arr)"/>
+          <path class="flow-anim" d="M786,116 Q822,124 830,152" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ln-arr)"/>
+          <path class="flow-anim" d="M830,214 Q820,244 788,252" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ln-arr)"/>
 
           <text x="756" y="180" text-anchor="middle" font-size="11" fill="var(--muted)">Est. Pop N</text>
           <text id="lin-svg-n" x="756" y="200" text-anchor="middle" font-size="20" font-weight="800" fill="var(--accent)">260</text>
@@ -241,8 +243,15 @@
   drawCurves();
 
   var lN1 = document.getElementById('l-n1'), lN2 = document.getElementById('l-n2'), lM2 = document.getElementById('l-m2');
-  var biasOn = false;
+  var biasOn = false, m2BeforeBias = +lM2.value;
+  // recaptured marked animals (m2) can never exceed either sample size
+  function clampM2() {
+    var cap = Math.min(60, +lN1.value, +lN2.value);
+    lM2.max = cap;
+    if (+lM2.value > cap) lM2.value = cap;
+  }
   function updateLincoln() {
+    clampM2();
     var n1 = +lN1.value, n2 = +lN2.value, m2 = +lM2.value;
     document.getElementById('lo-n1').textContent = n1;
     document.getElementById('lo-n2').textContent = n2;
@@ -260,7 +269,12 @@
   document.getElementById('l-bias').addEventListener('click', function () {
     biasOn = !biasOn;
     this.classList.toggle('on', biasOn);
-    lM2.value = biasOn ? Math.max(5, Math.round(+lM2.value * 0.5)) : 20;
+    if (biasOn) {
+      m2BeforeBias = +lM2.value;
+      lM2.value = Math.max(5, Math.round(m2BeforeBias * 0.5));
+    } else {
+      lM2.value = m2BeforeBias;
+    }
     updateLincoln();
   });
   updateLincoln();

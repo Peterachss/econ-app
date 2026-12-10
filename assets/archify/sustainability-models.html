@@ -36,15 +36,18 @@
       <g class="vp">
         <g id="pb-wedges"></g>
         <circle cx="308" cy="205" r="144" fill="var(--green-bg)" fill-opacity="0.45" stroke="var(--accent)" stroke-width="5" data-tip="ceiling"/>
-        <circle cx="308" cy="205" r="118" fill="var(--green-bg)" stroke="#15803d" stroke-width="3" data-tip="safe"/>
-        <circle cx="308" cy="205" r="68" fill="var(--surface)" stroke="#15803d" stroke-width="3" data-tip="foundation"/>
+        <circle cx="308" cy="205" r="118" fill="var(--green-bg)" stroke="var(--green)" stroke-width="3" data-tip="safe"/>
+        <circle cx="308" cy="205" r="68" fill="var(--surface)" stroke="var(--green)" stroke-width="3" data-tip="foundation"/>
         <circle cx="308" cy="205" r="56" fill="var(--red-bg)" stroke="var(--red)" stroke-width="2" data-tip="shortfall"/>
-        <text x="308" y="199" text-anchor="middle" font-size="12" font-weight="800" fill="var(--red)">SHORTFALL</text>
-        <text x="308" y="215" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Unmet needs</text>
-        <text x="308" y="229" text-anchor="middle" font-size="9.5" fill="var(--muted)">(Inner hole)</text>
+        <g pointer-events="none">
+          <text x="308" y="199" text-anchor="middle" font-size="12" font-weight="800" fill="var(--red)">SHORTFALL</text>
+          <text x="308" y="215" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Unmet needs</text>
+          <text x="308" y="229" text-anchor="middle" font-size="9.5" fill="var(--muted)">(Inner hole)</text>
 
-        <text x="308" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">SAFE &amp; JUST SPACE</text>
-        <text x="308" y="308" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Regenerative &amp; Distributive Zone</text>
+          <text x="308" y="127" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">SAFE &amp; JUST SPACE</text>
+          <text x="308" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Regenerative &amp;</text>
+          <text x="308" y="305" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Distributive Zone</text>
+        </g>
 
         <g transform="translate(626,38)">
           <rect x="0" y="0" width="276" height="332" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
@@ -57,8 +60,8 @@
           </g>
 
           <g data-tip="safe">
-            <rect x="12" y="110" width="252" height="58" rx="6" fill="var(--green-bg)" stroke="#15803d" stroke-width="1.2"/>
-            <text x="22" y="129" font-size="12" font-weight="700" fill="#15803d">Middle Ring: Safe &amp; Just Space</text>
+            <rect x="12" y="110" width="252" height="58" rx="6" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.2"/>
+            <text x="22" y="129" font-size="12" font-weight="700" fill="var(--green)">Middle Ring: Safe &amp; Just Space</text>
             <text x="22" y="147" font-size="10.5" fill="var(--ink)">Meets human needs without overshooting</text>
           </g>
 
@@ -84,12 +87,12 @@
           <rect x="30" y="34" width="275" height="330" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.4"/>
           <text x="167" y="60" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Weak Sustainability (Venn)</text>
           <text x="167" y="78" text-anchor="middle" font-size="10.5" fill="var(--muted)">Treats Economy as equal to Environment</text>
-          <circle cx="167" cy="162" r="56" fill="#15803d" fill-opacity="0.24" stroke="#15803d" stroke-width="2.2"/>
-          <circle cx="131" cy="222" r="56" fill="#1d4ed8" fill-opacity="0.24" stroke="#1d4ed8" stroke-width="2.2"/>
-          <circle cx="203" cy="222" r="56" fill="#b45309" fill-opacity="0.24" stroke="#b45309" stroke-width="2.2"/>
-          <text x="167" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Environment</text>
-          <text x="112" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Social</text>
-          <text x="222" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Economy</text>
+          <circle cx="167" cy="162" r="56" fill="var(--green)" fill-opacity="0.24" stroke="var(--green)" stroke-width="2.2"/>
+          <circle cx="131" cy="222" r="56" fill="var(--blue)" fill-opacity="0.24" stroke="var(--blue)" stroke-width="2.2"/>
+          <circle cx="203" cy="222" r="56" fill="var(--amber)" fill-opacity="0.24" stroke="var(--amber)" stroke-width="2.2"/>
+          <text x="167" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Environment</text>
+          <text x="112" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Social</text>
+          <text x="222" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Economy</text>
           <text x="167" y="328" text-anchor="middle" font-size="11" fill="var(--muted)">Assumes GDP can substitute for nature</text>
         </g>
 
@@ -97,12 +100,12 @@
           <rect x="322" y="34" width="275" height="330" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
           <text x="459" y="60" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">Strong Sustainability (Nested)</text>
           <text x="459" y="78" text-anchor="middle" font-size="10.5" fill="var(--muted)">Economy depends completely on Nature</text>
-          <circle cx="459" cy="204" r="102" fill="#15803d" fill-opacity="0.22" stroke="#15803d" stroke-width="2.6"/>
-          <circle cx="459" cy="216" r="72" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2.2"/>
-          <circle cx="459" cy="228" r="42" fill="#b45309" fill-opacity="0.28" stroke="#b45309" stroke-width="2.2"/>
-          <text x="459" y="124" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">ENVIRONMENT</text>
-          <text x="459" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">SOCIETY</text>
-          <text x="459" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">ECONOMY</text>
+          <circle cx="459" cy="204" r="102" fill="var(--green)" fill-opacity="0.22" stroke="var(--green)" stroke-width="2.6"/>
+          <circle cx="459" cy="216" r="72" fill="var(--blue)" fill-opacity="0.22" stroke="var(--blue)" stroke-width="2.2"/>
+          <circle cx="459" cy="228" r="42" fill="var(--amber)" fill-opacity="0.28" stroke="var(--amber)" stroke-width="2.2"/>
+          <text x="459" y="128" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--green)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ENVIRONMENT</text>
+          <text x="459" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--blue)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SOCIETY</text>
+          <text x="459" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="var(--amber)" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ECONOMY</text>
           <text x="459" y="328" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent)">Matches IB ESS systems reality</text>
         </g>
 
@@ -118,8 +121,8 @@
           <text x="680" y="222" text-anchor="middle" font-size="10" fill="var(--ink)">Resource</text>
           <text x="680" y="236" text-anchor="middle" font-size="10" fill="var(--ink)">demand + CO2</text>
 
-          <rect x="794" y="156" width="72" height="54" rx="6" fill="var(--green-bg)" stroke="#15803d" stroke-width="2"/>
-          <text x="830" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">Biocapacity</text>
+          <rect x="794" y="156" width="72" height="54" rx="6" fill="var(--green-bg)" stroke="var(--green)" stroke-width="2"/>
+          <text x="830" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="var(--green)">Biocapacity</text>
           <text x="830" y="196" text-anchor="middle" font-size="10" fill="var(--ink)">Earth supply</text>
 
           <text x="752" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red)">Earth Overshoot Day arrived earlier</text>
@@ -130,10 +133,10 @@
     <svg class="esvg" data-view="fly" viewBox="0 0 920 410" hidden role="img" aria-label="Circular Economy Butterfly Diagram">
       <defs>
         <marker id="bf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#15803d"/>
+          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--green)"/>
         </marker>
         <marker id="bf-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0e7490"/>
+          <path d="M1,1.5 L8.5,5 L1,8.5 z" fill="var(--teal)"/>
         </marker>
       </defs>
       <g class="vp">
@@ -155,29 +158,29 @@
         <line x1="460" y1="262" x2="460" y2="316" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="4 4"/>
 
         <g data-tip="bio_wing">
-          <text x="190" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">BIOLOGICAL CYCLE (Left Wing)</text>
+          <text x="190" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="var(--green)">BIOLOGICAL CYCLE (Left Wing)</text>
           <text x="190" y="56" text-anchor="middle" font-size="11" fill="var(--muted)">Biodegradable nutrients safely regenerate soil</text>
-          <path class="flow-anim" d="M402,240 C150,350 96,92 388,58" fill="none" stroke="#15803d" stroke-width="3.2" marker-end="url(#bf-g)"/>
-          <rect x="66" y="138" width="114" height="36" rx="18" fill="var(--green-bg)" stroke="#15803d" stroke-width="1.8"/>
-          <text x="123" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Regenerate Soil</text>
+          <path class="flow-anim" d="M402,240 C150,350 96,92 388,58" fill="none" stroke="var(--green)" stroke-width="3.2" marker-end="url(#bf-g)"/>
+          <rect x="66" y="138" width="114" height="36" rx="18" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.8"/>
+          <text x="123" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--green)">Regenerate Soil</text>
           <path class="flow-anim" d="M402,235 C220,295 190,132 402,146" fill="none" stroke="#22c55e" stroke-width="2.6" marker-end="url(#bf-g)"/>
-          <rect x="190" y="188" width="128" height="34" rx="17" fill="var(--green-bg)" stroke="#15803d" stroke-width="1.6"/>
-          <text x="254" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Compost &amp; Biogas</text>
+          <rect x="190" y="188" width="128" height="34" rx="17" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.6"/>
+          <text x="254" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--green)">Compost &amp; Biogas</text>
           <path class="flow-anim" d="M404,244 C315,270 315,190 404,225" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#bf-g)"/>
-          <text x="345" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Cascades</text>
+          <text x="360" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">Cascades</text>
         </g>
 
         <g data-tip="tech_wing">
-          <text x="730" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0e7490">TECHNICAL CYCLE (Right Wing)</text>
+          <text x="730" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="var(--teal)">TECHNICAL CYCLE (Right Wing)</text>
           <text x="730" y="56" text-anchor="middle" font-size="11" fill="var(--muted)">Finite metals/plastics stay circulating (inner loops = best)</text>
-          <path class="flow-anim" d="M518,240 C770,350 824,92 532,58" fill="none" stroke="#0e7490" stroke-width="3.2" marker-end="url(#bf-t)"/>
-          <rect x="742" y="138" width="108" height="36" rx="18" fill="var(--blue-bg)" stroke="#0e7490" stroke-width="1.8"/>
-          <text x="796" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e7490">Recycle Materials</text>
+          <path class="flow-anim" d="M518,240 C770,350 824,92 532,58" fill="none" stroke="var(--teal)" stroke-width="3.2" marker-end="url(#bf-t)"/>
+          <rect x="742" y="138" width="108" height="36" rx="18" fill="var(--blue-bg)" stroke="var(--teal)" stroke-width="1.8"/>
+          <text x="796" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">Recycle Materials</text>
           <path class="flow-anim" d="M518,235 C698,295 726,132 518,146" fill="none" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#bf-t)"/>
-          <rect x="598" y="188" width="132" height="34" rx="17" fill="var(--blue-bg)" stroke="#0e7490" stroke-width="1.6"/>
-          <text x="664" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e7490">Reuse &amp; Refurbish</text>
+          <rect x="598" y="188" width="132" height="34" rx="17" fill="var(--blue-bg)" stroke="var(--teal)" stroke-width="1.6"/>
+          <text x="664" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">Reuse &amp; Refurbish</text>
           <path class="flow-anim" d="M516,244 C606,270 606,190 516,225" fill="none" stroke="#0891b2" stroke-width="2.2" marker-end="url(#bf-t)"/>
-          <text x="578" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">Share / Repair</text>
+          <text x="560" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="var(--teal)">Share / Repair</text>
         </g>
       </g>
     </svg>

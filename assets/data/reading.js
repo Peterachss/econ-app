@@ -11,12 +11,14 @@
   const glob = n => { try { return { FORMULAS: typeof FORMULAS !== 'undefined' ? FORMULAS : [], BIZFORM: typeof BIZFORM !== 'undefined' ? BIZFORM : [], ESSFORM: typeof ESSFORM !== 'undefined' ? ESSFORM : [], GLOSS: typeof GLOSS !== 'undefined' ? GLOSS : [], BIZTERMS: typeof BIZTERMS !== 'undefined' ? BIZTERMS : [], ESSTERMS: typeof ESSTERMS !== 'undefined' ? ESSTERMS : [] }[n] || []; } catch (e) { return []; } };
 
   // ---- Stacked fractions: "(A − B) ÷ C × 100" becomes a real fraction ----
+  // A group is (...) or [...]; it keeps its own bracket type when it is not a bare numerator or denominator.
+  const CLOSE = { '(': ')', '[': ']' };
   function tokens(s) {
     const out = []; let i = 0, buf = '';
     const flush = () => { if (buf.trim()) out.push({ k: 't', v: buf.trim() }); buf = ''; };
     while (i < s.length) {
       const ch = s[i];
-      if (ch === '(') { let d = 1, j = i + 1; while (j < s.length && d) { if (s[j] === '(') d++; else if (s[j] === ')') d--; j++; } flush(); out.push({ k: 'g', v: s.slice(i + 1, j - 1) }); i = j; continue; }
+      if (CLOSE[ch]) { const c = CLOSE[ch]; let d = 1, j = i + 1; while (j < s.length && d) { if (s[j] === ch) d++; else if (s[j] === c) d--; j++; } flush(); out.push({ k: 'g', v: s.slice(i + 1, j - 1), o: ch, c: c }); i = j; continue; }
       const m = /^ ([×+−=÷]) /.exec(s.slice(i));
       if (m) { flush(); out.push({ k: 'o', v: m[1] }); i += 3; continue; }
       buf += ch; i++;
@@ -24,8 +26,10 @@
     flush(); return out;
   }
   const hasDiv = s => tokens(s).some(t => t.k === 'o' && t.v === '÷');
-  function piece(t, bare) { if (t.k === 't') return esc(t.v); const inner = frac(t.v); return bare || hasDiv(t.v) ? inner : '(' + inner + ')'; }
-  function frac(s) {
+  function piece(t, bare) { if (t.k === 't') return esc(t.v); const inner = frac(t.v); return bare || hasDiv(t.v) ? inner : t.o + inner + t.c; }
+  // Several formulas on one line ("A = B ÷ C; D = E ÷ F") are set one by one, so a fraction never swallows the "; ".
+  function frac(s) { return String(s).split('; ').map(fracOne).join('; '); }
+  function fracOne(s) {
     const ts = tokens(String(s)), out = [];
     for (let i = 0; i < ts.length; i++) {
       const t = ts[i];
@@ -88,6 +92,7 @@
   }
   function showPop(btn) {
     const src = mode() === 'biz' ? glob('BIZTERMS') : mode() === 'ess' ? glob('ESSTERMS') : glob('GLOSS'), r = src[+btn.getAttribute('data-gl')]; if (!r) return;
+    if (popFor !== btn) popClick = false;
     if (!pop) { pop = document.createElement('div'); pop.id = 'gl-pop'; pop.className = 'gl-pop'; pop.setAttribute('role', 'tooltip'); document.body.appendChild(pop); }
     pop.innerHTML = '<b>' + r[0] + '</b><span>' + r[1] + '</span>'; pop.hidden = false; popFor = btn; lang(pop);
     const rc = btn.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 24);
@@ -96,7 +101,10 @@
     const below = rc.bottom + 8 + pop.offsetHeight < window.innerHeight;
     pop.style.left = left + 'px'; pop.style.top = (below ? rc.bottom + 8 : Math.max(8, rc.top - pop.offsetHeight - 8)) + 'px';
   }
-  function hidePop() { if (pop) pop.hidden = true; popFor = null; }
+  // popClick: the open popover was opened by a click. Focus (which a press also gives) and hover open it too,
+  // so a first click must keep it open; only a second click on the same term closes it.
+  let popClick = false;
+  function hidePop() { if (pop) pop.hidden = true; popFor = null; popClick = false; }
 
   // ---- Formula drawer ----
   let drawer = null, drawerFrom = null;
@@ -154,13 +162,15 @@
     let h = '<article class="pp-topic"><h2>' + esc(num(t.id) + t.title) + (t.hl ? ' (HL)' : '') + '</h2>';
     h += figAt(f => f.at === 'top');
     if (b) h += '<div class="basic-box"><p><b>In plain English:</b> ' + esc(b.tldr) + '</p><ul>' + (b.pts || []).map(p => '<li><b>' + esc(p[0]) + ':</b> ' + esc(p[1]) + '</li>').join('') + '</ul></div>';
-    if (Array.isArray(t.notes)) h += t.notes.map((n, i) => '<h3>' + n.h + '</h3>' + n.html + figAt(f => (f.at === 'first' && i === 0) || (f.at && f.at !== 'top' && f.at !== 'first' && String(n.h).indexOf(f.at) >= 0))).join('');
+    const named = hd => f => f.at && f.at !== 'top' && f.at !== 'first' && String(hd).indexOf(f.at) >= 0;
+    if (Array.isArray(t.notes)) h += t.notes.map((n, i) => '<h3>' + n.h + '</h3>' + n.html + figAt(f => (f.at === 'first' && i === 0) || named(n.h)(f))).join('');
     else {
+      // Graph topics have fixed sections; a figure follows the section its "at" names, as in the notes above.
       if (t.what) h += '<h3>Summary</h3><p>' + t.what + '</p>';
       if (t.meaning) h += '<h3>Key idea</h3><p>' + t.meaning + '</p>';
       h += figAt(f => f.at === 'first' || f.at === 'Key idea' || f.at === 'Summary');
-      if (Array.isArray(t.draw)) h += '<h3>Constructing the diagram</h3><ol>' + t.draw.map(x => '<li>' + x + '</li>').join('') + '</ol>';
-      if (Array.isArray(t.tips)) h += '<h3>Examiner tips</h3><ul>' + t.tips.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+      if (Array.isArray(t.draw)) h += '<h3>Constructing the diagram</h3><ol>' + t.draw.map(x => '<li>' + x + '</li>').join('') + '</ol>' + figAt(named('Constructing the diagram'));
+      if (Array.isArray(t.tips)) h += '<h3>Examiner tips</h3><ul>' + t.tips.map(x => '<li>' + x + '</li>').join('') + '</ul>' + figAt(named('Examiner tips'));
     }
     h += figAt(() => true);
     if (t.q) h += '<h3>Exam practice</h3><p><b>Question:</b> ' + t.q + '</p>' + (t.a ? '<p><b>Model answer:</b> ' + t.a + '</p>' : '');
@@ -313,7 +323,7 @@
   document.addEventListener('click', e => {
     const t = e.target; if (!t.closest) return;
     const th = t.closest('#rd-theme'); if (th) { const n = theme() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(K_THEME, n); } catch (x) { /* not saved */ } applyTheme(n); return; }
-    const gl = t.closest('.gl-t'); if (gl) { if (popFor === gl && pop && !pop.hidden) hidePop(); else showPop(gl); return; }
+    const gl = t.closest('.gl-t'); if (gl) { if (popFor === gl && pop && !pop.hidden && popClick) hidePop(); else { showPop(gl); popClick = true; } return; }
     if (pop && !pop.hidden && !t.closest('#gl-pop')) hidePop();
     const rd = t.closest('[data-rd]');
     if (rd) { const a = rd.getAttribute('data-rd'); if (a === 'collapse') setAll(false); else if (a === 'expand') setAll(true); else if (a === 'print') printNamed(); else if (a === 'drawer') openDrawer(); return; }

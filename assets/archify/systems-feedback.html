@@ -104,7 +104,8 @@
         <g data-tip="transformation">
           <path class="flow-anim" d="M369,226 L369,176" fill="none" stroke="var(--accent2)" stroke-width="2.6" marker-end="url(#ma-g)"/>
           <polygon points="369,188 380,199 369,210 358,199" fill="var(--surface)" stroke="var(--accent2)" stroke-width="2"/>
-          <text x="390" y="203" font-size="11" font-weight="700" fill="var(--accent)">Transformation: Photosynthesis</text>
+          <text x="390" y="196" font-size="11" font-weight="700" fill="var(--accent)">Transformation:</text>
+          <text x="390" y="210" font-size="11" font-weight="700" fill="var(--accent)">Photosynthesis</text>
         </g>
 
         <g data-tip="transfer">
@@ -161,12 +162,12 @@
           <path class="flow-anim" d="M322,102 C386,130 386,266 326,294" fill="none" stroke="var(--accent2)" stroke-width="3" marker-end="url(#fb-g)"/>
           <circle cx="366" cy="194" r="14" fill="var(--green-bg)" stroke="var(--accent2)" stroke-width="2"/>
           <text x="366" y="199" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent)">+</text>
-          <text x="366" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">More food</text>
+          <text x="348" y="198" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--muted)">More food</text>
 
           <path class="flow-anim" d="M146,294 C86,266 86,130 150,102" fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#fb-g)"/>
           <circle cx="106" cy="194" r="14" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
           <text x="106" y="199" text-anchor="middle" font-size="18" font-weight="800" fill="var(--blue)">-</text>
-          <text x="106" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">More hunting</text>
+          <text x="124" y="198" text-anchor="start" font-size="10.5" font-weight="600" fill="var(--muted)">More hunting</text>
 
           <text x="236" y="346" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--muted)">Maintains steady-state equilibrium around K</text>
         </g>
@@ -192,16 +193,16 @@
           <text x="556" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Heat Absorbed</text>
 
           <path class="flow-anim" d="M760,110 C795,122 812,144 812,170" fill="none" stroke="var(--red)" stroke-width="2.6" marker-end="url(#fb-r)"/>
-          <text x="802" y="136" font-size="14" font-weight="800" fill="var(--red)">+</text>
+          <text x="813" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="var(--red)">+</text>
 
           <path class="flow-anim" d="M812,224 C812,254 790,278 762,290" fill="none" stroke="var(--red)" stroke-width="2.6" marker-end="url(#fb-r)"/>
-          <text x="804" y="268" font-size="14" font-weight="800" fill="var(--red)">-</text>
+          <text x="811" y="277" text-anchor="middle" font-size="14" font-weight="800" fill="var(--red)">-</text>
 
           <path class="flow-anim" d="M604,290 C576,278 556,254 556,224" fill="none" stroke="var(--red)" stroke-width="2.6" marker-end="url(#fb-r)"/>
-          <text x="560" y="268" font-size="14" font-weight="800" fill="var(--red)">-</text>
+          <text x="556" y="277" text-anchor="middle" font-size="14" font-weight="800" fill="var(--red)">-</text>
 
           <path class="flow-anim" d="M556,170 C556,142 574,120 604,108" fill="none" stroke="var(--red)" stroke-width="2.6" marker-end="url(#fb-r)"/>
-          <text x="560" y="136" font-size="14" font-weight="800" fill="var(--red)">+</text>
+          <text x="555" y="130" text-anchor="middle" font-size="14" font-weight="800" fill="var(--red)">+</text>
 
           <text x="683" y="346" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--red)">Amplifies disturbance toward a tipping point (- x - = +)</text>
         </g>
@@ -363,37 +364,59 @@
   var tpBall = document.getElementById('tp-ball');
   var tpRead = document.getElementById('tp-read');
 
+  // the landscape curve drawn in Tab 3 (quadratic segments, x rises along each one)
+  var CURVE = [[85, 84, 175, 305, 268, 295], [268, 295, 360, 285, 450, 148], [450, 148, 535, 148, 640, 322], [640, 322, 745, 338, 835, 96]];
+  var BALL_LIFT = 20; // ball radius 18 + half the 4px curve stroke
+
+  // centre of a ball resting on the curve at horizontal position x
+  function ballOnCurve(x) {
+    var sg = CURVE[CURVE.length - 1];
+    for (var i = 0; i < CURVE.length; i++) { if (x <= CURVE[i][4]) { sg = CURVE[i]; break; } }
+    var lo = 0, hi = 1, t = 0.5;
+    for (var k = 0; k < 30; k++) {
+      t = (lo + hi) / 2;
+      var xt = (1 - t) * (1 - t) * sg[0] + 2 * (1 - t) * t * sg[2] + t * t * sg[4];
+      if (xt < x) lo = t; else hi = t;
+    }
+    var px = (1 - t) * (1 - t) * sg[0] + 2 * (1 - t) * t * sg[2] + t * t * sg[4];
+    var py = (1 - t) * (1 - t) * sg[1] + 2 * (1 - t) * t * sg[3] + t * t * sg[5];
+    var dx = 2 * (1 - t) * (sg[2] - sg[0]) + 2 * t * (sg[4] - sg[2]);
+    var dy = 2 * (1 - t) * (sg[3] - sg[1]) + 2 * t * (sg[5] - sg[3]);
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = dy / len, ny = -dx / len;
+    if (ny > 0) { nx = -nx; ny = -ny; }
+    return { x: px + nx * BALL_LIFT, y: py + ny * BALL_LIFT };
+  }
+
   function updateBall() {
     var v = +stressRng.value;
     stressOut.textContent = v + '%';
     if (!flipped && v >= 70) flipped = true;
     if (flipped && v <= 20) flipped = false;
 
-    var cx, cy, label, fill;
+    var x, label, fill;
     if (!flipped) {
-      var t = v / 70;
-      cx = 268 + t * (445 - 268);
-      cy = 276 - Math.pow(t, 1.35) * (276 - 134);
+      x = 260 + (v / 70) * (440 - 260);
       fill = v > 52 ? '#b45309' : '#1b6b4f';
       label = v > 52
         ? 'Near Tipping Point! (' + v + '%, Negative feedback straining)'
         : 'Stable Rainforest in Basin 1 (' + v + '% stress)';
     } else {
-      var t2 = Math.max(0, (v - 20) / 80);
-      cx = 520 + t2 * (640 - 520);
-      cy = 228 + Math.sin(t2 * Math.PI * 0.7) * 76;
+      x = 505 + ((v - 20) / 80) * (653 - 505);
       fill = '#b91c1c';
       label = v < 70
         ? 'HYSTERESIS: Stress dropped to ' + v + '%, still stuck in Savanna! (Drop <= 20% to recover)'
         : 'TIPPED! Positive feedback locked Savanna (Basin 2)';
     }
+    var pos = ballOnCurve(x);
     var cir = tpBall.querySelector('circle');
     var txt = tpBall.querySelector('text');
-    cir.setAttribute('cx', cx.toFixed(1));
-    cir.setAttribute('cy', cy.toFixed(1));
+    cir.setAttribute('cx', pos.x.toFixed(1));
+    cir.setAttribute('cy', pos.y.toFixed(1));
     cir.setAttribute('fill', fill);
-    txt.setAttribute('x', cx.toFixed(1));
-    txt.setAttribute('y', (cy + 4).toFixed(1));
+    txt.setAttribute('x', pos.x.toFixed(1));
+    txt.setAttribute('y', (pos.y + 4).toFixed(1));
+    tpBall.setAttribute('data-tip', flipped ? 'basin2' : 'basin1');
     tpRead.textContent = label;
   }
 
@@ -403,6 +426,7 @@
     stressRng.value = 25;
     updateBall();
   });
+  updateBall();
 </script>
 </body>
 </html>

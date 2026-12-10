@@ -112,11 +112,14 @@
         if (!svg) return;
         var clone = svg.cloneNode(true);
         clone.removeAttribute('hidden');
+        // hidden layers (e.g. closed-system blockers) must not show up in the standalone file
+        clone.querySelectorAll('[hidden]').forEach(function (n) { n.parentNode.removeChild(n); });
         var cs = getComputedStyle(root);
+        var vars = ['bg', 'surface', 'warm', 'ink', 'muted', 'line', 'accent', 'accent2', 'amber', 'amber-bg', 'blue', 'blue-bg', 'red', 'red-bg', 'green-bg', 'green', 'teal'];
         var style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
         style.textContent =
           'svg{background:' + cs.getPropertyValue('--bg') + ';font-family:system-ui,sans-serif}' +
-          ':root{--bg:' + cs.getPropertyValue('--bg') + ';--surface:' + cs.getPropertyValue('--surface') + ';--warm:' + cs.getPropertyValue('--warm') + ';--ink:' + cs.getPropertyValue('--ink') + ';--muted:' + cs.getPropertyValue('--muted') + ';--line:' + cs.getPropertyValue('--line') + ';--accent:' + cs.getPropertyValue('--accent') + ';--accent2:' + cs.getPropertyValue('--accent2') + ';--amber:' + cs.getPropertyValue('--amber') + ';--amber-bg:' + cs.getPropertyValue('--amber-bg') + ';--blue:' + cs.getPropertyValue('--blue') + ';--blue-bg:' + cs.getPropertyValue('--blue-bg') + ';--red:' + cs.getPropertyValue('--red') + ';--red-bg:' + cs.getPropertyValue('--red-bg') + ';--green-bg:' + cs.getPropertyValue('--green-bg') + '}';
+          ':root{' + vars.map(function (k) { return '--' + k + ':' + cs.getPropertyValue('--' + k).trim(); }).join(';') + '}';
         clone.insertBefore(style, clone.firstChild);
         var blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' });
         var a = document.createElement('a');
@@ -134,7 +137,11 @@
       var tipEl = t.closest('[data-tip]');
       // a drag-pan ends in a click on whatever is under the pointer: ignore it
       if (tipEl && Date.now() - dragEndedAt < 350) return;
-      if (tipEl) { showTip(tipEl.getAttribute('data-tip')); return; }
+      if (tipEl) {
+        showTip(tipEl.getAttribute('data-tip'));
+        if (typeof cfg.onTipClick === 'function') cfg.onTipClick(tipEl.getAttribute('data-tip'));
+        return;
+      }
     });
 
     var stage = document.getElementById('stage');
