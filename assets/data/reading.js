@@ -226,6 +226,33 @@
   }
   // packBusy stays true until the pack prints or is abandoned; packRun cancels a pending print when the user goes Back.
   let packBusy = false, packRun = 0;
+  // ---- Printed file names: browsers name a saved PDF after document.title, so give it a clear one while printing ----
+  const SUBJ = { biz: 'Business', ess: 'ESS', econ: 'Economics' };
+  let packIds = [], titleBefore = null;
+  const clean = s => String(s).replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+  const today = () => new Date().toLocaleDateString('en-CA');
+  function printName() {
+    const subj = SUBJ[mode()] || 'Revision', ts = topics();
+    if (location.hash === '#printpack' && document.querySelector('.pp-out')) {
+      const picked = ts.filter(t => packIds.includes(t.id));
+      const what = picked.length === 1 ? num(picked[0].id) + picked[0].title
+        : picked.length > 1 && picked.length <= 3 ? picked.map(t => num(t.id).trim() || t.title).join(', ')
+        : picked.length + ' topics';
+      return clean(subj + ' revision pack - ' + what + ' - ' + today());
+    }
+    const id = decodeURIComponent(location.hash.slice(1)), t = ts.find(x => x.id === id);
+    if (t) return clean(subj + ' ' + num(t.id) + t.title + ' - notes - ' + today());
+    // The breadcrumb's last item is the bare page name; the h1 can also hold the subject line.
+    const h = document.querySelector('#main .rv-cp-cur') || document.querySelector('#main h1');
+    const name = h ? h.textContent.trim() : 'Revision Desk';
+    return clean((name.toLowerCase().startsWith(subj.toLowerCase()) ? '' : subj + ' ') + name + ' - ' + today());
+  }
+  function namePrint() { if (titleBefore === null) titleBefore = document.title; document.title = printName(); }
+  function unnamePrint() { if (titleBefore !== null) { document.title = titleBefore; titleBefore = null; } }
+  // beforeprint also covers Ctrl+P and the browser menu, not just the app's own Print buttons.
+  window.addEventListener('beforeprint', namePrint);
+  window.addEventListener('afterprint', unnamePrint);
+  function printNamed() { namePrint(); window.print(); setTimeout(unnamePrint, 1000); }
   function printPack() {
     const ids = Array.from(document.querySelectorAll('[data-ppt]:checked')).map(c => c.getAttribute('data-ppt'));
     if (!ids.length) { say('Tick at least one topic first.'); return; }
@@ -241,6 +268,7 @@
     });
   }
   function buildPack(ids, main, run) {
+    packIds = ids.slice();
     const ts = topics().filter(t => ids.includes(t.id));
     main.innerHTML = '<div class="card notes pp-out"><p class="pp-acts no-print"><button type="button" class="reset" data-pp="back">Back to topic choice</button></p><h1>Revision pack</h1><p class="what">' + ts.length + ' topic' + (ts.length === 1 ? '' : 's') + '</p>' + ts.map(topicPrintHTML).join('') + '</div>';
     lang(main);
@@ -254,7 +282,7 @@
     Promise.race([loaded, new Promise(r => setTimeout(r, wait))]).then(() => setTimeout(() => {
       const still = run === packRun && out && out.isConnected && location.hash === '#printpack';
       packBusy = false;
-      if (still) window.print();
+      if (still) printNamed();
     }, 150));
   }
   const PACK_WAIT_BASE = 5000, PACK_WAIT_PER_IMG = 250, PACK_WAIT_MAX = 30000;
@@ -286,7 +314,7 @@
     const gl = t.closest('.gl-t'); if (gl) { if (popFor === gl && pop && !pop.hidden) hidePop(); else showPop(gl); return; }
     if (pop && !pop.hidden && !t.closest('#gl-pop')) hidePop();
     const rd = t.closest('[data-rd]');
-    if (rd) { const a = rd.getAttribute('data-rd'); if (a === 'collapse') setAll(false); else if (a === 'expand') setAll(true); else if (a === 'print') window.print(); else if (a === 'drawer') openDrawer(); return; }
+    if (rd) { const a = rd.getAttribute('data-rd'); if (a === 'collapse') setAll(false); else if (a === 'expand') setAll(true); else if (a === 'print') printNamed(); else if (a === 'drawer') openDrawer(); return; }
     const h = t.closest('#main article.art > section > h3.rd-h'); if (h) { const s = h.parentElement; setSection(s, s.classList.contains('rd-closed')); return; }
     const fd = t.closest('[data-fd="close"]'); if (fd) { closeDrawer(); return; }
     const pp = t.closest('[data-pp]');
