@@ -469,6 +469,11 @@
   });
 
   window.CALCS = CALCS;
+  // The maths drill shows the same working as the calculator for the numbers it generated.
+  window.CALC_WORK = function (key, v) {
+    const c = CALCS[key], r = c && c.calc(v);
+    return r && !r.error ? resultHTML(c, r) : '';
+  };
   // Topic pages get their calculators after the Summary; formula sheets get every calculator for that subject.
   window.addTopicCalcs = function (id) {
     const main = document.getElementById('main'); if (!main || main.querySelector('.calc[data-calc]')) return;

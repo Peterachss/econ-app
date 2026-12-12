@@ -59,7 +59,7 @@
 
   function misPage(head) {
     const m = load(KEY_MIS), pre = subj() + ':', keys = Object.keys(m).filter(k => k.indexOf(pre) === 0);
-    if (!keys.length) return head + '<p class="obj">No mistakes saved. Missed multiple-choice answers and recall questions you mark "To review" appear here until you get them right twice in a row.</p>';
+    if (!keys.length) return head + '<p class="obj">No mistakes saved. Missed multiple-choice answers, recall questions you mark "To review" and maths drill questions you get wrong appear here until you get them right twice in a row.</p>';
     const rows = keys.map(k => {
       const p = k.split(':'), kind = p[1], id = p.slice(2).join(':'), streak = count(m[k] && m[k].s);
       if (kind === 'mcq' && typeof ESSMCQ !== 'undefined' && ESSMCQ[+id]) {
@@ -68,6 +68,7 @@
       }
       const t = (typeof T !== 'undefined' ? T : []).find(x => x.id === id);
       if (kind === 'recall' && t) return '<div class="mis-item"><p class="mis-q">' + esc((typeof NUM !== 'undefined' && NUM[id]) || '') + ' ' + plain(t.q) + '</p><details><summary>Show answer</summary><p>' + plain(t.a) + '</p></details><div class="mis-opts"><button type="button" data-mis="' + esc(k) + '" data-mis-ok="1">I got it right</button><button type="button" data-mis="' + esc(k) + '" data-mis-ok="0">Still unsure</button></div><p class="mis-st">Right ' + streak + ' of 2 times in a row</p></div>';
+      if (kind === 'drill' && window.DRILL) return '<div class="mis-item"><p class="mis-q"><span>Maths drill</span>: <span>' + esc(DRILL.label(id)) + '</span></p><div class="mis-opts"><button type="button" data-dr-focus="' + esc(id) + '">Practise this type</button></div><p class="mis-st">Right ' + streak + ' of 2 times in a row</p></div>';
       return '';
     }).join('');
     return head + '<p class="obj">' + keys.length + ' to fix. Each one leaves this list after two right answers in a row.</p>' + rows;
@@ -131,6 +132,8 @@
 
   document.addEventListener('click', e => {
     const t = e.target; if (!t.closest) return;
+    const df = t.closest('[data-dr-focus]');
+    if (df && window.DRILL) { DRILL.focus(df.getAttribute('data-dr-focus')); if (typeof qmode !== 'undefined') qmode = 'drill'; rerender(); return; }
     const sr = t.closest('[data-sr]');
     if (sr && srsCur) { const v = sr.getAttribute('data-sr'); if (v === 'show') { srsShow = true; rerender(); return; }
       const s = load(KEY_SRS), k = tid(srsCur), prev = has(s, k) ? s[k] : null; s[k] = sm2(prev, +v); if (!prev) s[k].first = today(); save(KEY_SRS, s); srsCur = null; srsShow = false; rerender(); return; }
@@ -155,6 +158,16 @@
     // Called by the existing quiz handlers so missed answers land in the mistake notebook.
     recordMcq(gi, ok) { const m = load(KEY_MIS), k = subj() + ':mcq:' + gi; if (!ok) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } },
     recordRecall(id, got) { const m = load(KEY_MIS), k = subj() + ':recall:' + id; if (!got) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } else if (has(m, k) && m[k] && typeof m[k] === 'object') { m[k].s = count(m[k].s) + 1; if (m[k].s >= 2) delete m[k]; save(KEY_MIS, m); } },
+    // Maths drill: a wrong answer adds the question type; two right answers in a row remove it.
+    recordDrill(type, ok) {
+      const m = load(KEY_MIS), k = subj() + ':drill:' + type;
+      if (!ok) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); return; }
+      if (!has(m, k) || !m[k] || typeof m[k] !== 'object') return;
+      m[k].s = count(m[k].s) + 1;
+      if (m[k].s >= 2) { delete m[k]; if (window.toast) toast('Fixed: removed from your mistakes.'); }
+      save(KEY_MIS, m);
+    },
+    misHas: key => has(load(KEY_MIS), subj() + ':' + key),
     // Adds a command-term hint under exam practice questions on topic pages.
     decorate() { document.querySelectorAll('#main .practice').forEach(sec => { if (sec.querySelector('.cmd-hint')) return; const q = sec.querySelector('p'); const c = q && cmdOf(q.textContent); if (c) q.insertAdjacentHTML('afterend', '<p class="cmd-hint"><b>' + c[0] + ':</b> ' + esc(c[1]) + '</p>'); }); },
     COMMAND

@@ -647,7 +647,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
    ]
   ],
   "seven": [
-   "Calculate payback period (in years and months), ARR and, for HL, NPV, with full working and the correct units. Then apply the decision rule: shorter payback, higher ARR compared with the bank interest rate, positive NPV. Calculate is the command term, but the mark is also for stating the decision.",
+   "Calculate payback period (in years and months), ARR and, for HL, NPV, with full working and the correct units. Payback is not on the formulae sheet, so learn its formula; ARR and NPV are given. Then apply the decision rule: shorter payback, higher ARR compared with the bank interest rate, positive NPV. Calculate is the command term, but the mark is also for stating the decision.",
    "Evaluate, do not just compute. Compare projects on the numbers, then bring in qualitative factors (risk profile, objectives, economic outlook, corporate image) and recommend with a reason, for example a low-risk firm preferring a quick payback. Link to ethics when an ethical stance outweighs profit, and to sustainability and change in the case.",
    "HL only: NPV and Hofstede's cultural dimensions. Explain how cultural attitudes to risk and long-term thinking can shape investment decisions, tied to the specific country in the case."
   ]
@@ -1019,7 +1019,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
    ]
   ],
   "seven": [
-   "For Calculate questions, marks follow working: write the formula, substitute the case numbers, give units and add a short conclusion. Know unit contribution, break-even quantity, profit or loss (TR - TC), margin of safety and target profit quantity.",
+   "For Calculate questions, marks follow working: write the formula, substitute the case numbers, give units and add a short conclusion. Know unit contribution, total contribution (unit contribution x quantity sold, or TR - TVC), break-even quantity (FC / unit contribution), profit or loss (TR - TC), margin of safety and target profit quantity. None of these are on the formulae sheet.",
    "If asked to draw a break-even chart, label FC, TC, TR, the break-even point and the margin of safety. Explain how a change in price or cost moves break-even quantity, profit and margin of safety.",
    "For Evaluate or Discuss, judge the limits (linear, static, garbage in garbage out, ignores qualitative factors) and say whether the business should go ahead. HL students also apply contribution to make-or-buy, contribution costing and absorption costing."
   ]
@@ -1050,7 +1050,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
    ]
   ],
   "seven": [
-   "For Calculate questions, show working and say what the answer means for the firm. Know capacity utilization rate, defect rate, labour productivity (output / workers), productivity rate and cost to buy against cost to make. Your slides note that the capacity utilization formula is on the formulae sheet.",
+   "For Calculate questions, show working and say what the answer means for the firm. Know capacity utilization rate, defect rate, labour productivity (output / workers), productivity rate, operating leverage (the IB term; some books say operating gearing) and cost to buy against cost to make. Your slides note that the capacity utilization formula is on the formulae sheet.",
    "To Discuss JIT against JIC, or make against buy, weigh cost savings and cash flow against reliance on suppliers and the risk of running out, use qualitative factors (supplier reliability, core competencies) alongside the numbers, and give a justified view.",
    "Link to sustainability and ethics of global supply chains, and to change, since a single supply problem can disrupt many firms. This unit is HL only."
   ]
@@ -1107,14 +1107,14 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
     "Minor improvements to products or processes. It is cheaper and less risky, so most innovation is of this kind."
    ],
    [
-    "Radical innovation",
+    "Disruptive (radical) innovation",
     "Major, disruptive change with higher risk but a big source of competitive advantage, such as streaming replacing DVDs."
    ]
   ],
   "seven": [
    "Define research, development, innovation and each type of intellectual property precisely, and match each to the right item (a patent to a product design, a registered trademark to a logo).",
    "For Evaluate or Discuss, weigh first-mover advantages (premium prices, image, market share) against cost and the risk of failure, and consider whether the firm is in a sunrise or sunset industry. Conclude whether R&D is worth it for this firm.",
-   "Link to creativity and change (incremental against radical), and to ethics or sustainability (for example clean energy R&D). Porter's generic strategies is the toolkit item. This unit is HL only."
+   "Link to creativity and change (incremental against disruptive, the IB guide's word), and to ethics or sustainability (for example clean energy R&D). Porter's generic strategies is the toolkit item. This unit is HL only."
   ]
  },
  "b59": {
@@ -1145,7 +1145,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
   "seven": [
    "This unit is mostly AO3, so expect Discuss or Evaluate on the benefits, risks and ethical implications of technology for decisions and stakeholders. Define the terms first, then judge for the case.",
    "Name the right type of analytics or tool, apply it to the case, and weigh benefits against risks (cost, cyber attack, over-reliance) for named stakeholders such as customers, employees and shareholders. End with a justified conclusion.",
-   "Link to ethics (privacy, consent, employee monitoring) and change. Descriptive statistics is the toolkit item for this unit."
+   "Link to ethics (privacy, consent, employee monitoring) and change. Descriptive statistics is the toolkit item for this unit. This unit is HL only."
   ]
  },
  "e11": {
@@ -1821,7 +1821,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
   ],
   "seven": [
    "Draw and label: D and S crossing at E, a price line at Pe, the consumer surplus triangle below D and above the price, and the producer surplus triangle above S and below the price, shaded differently.",
-   "Explain why total surplus is highest at equilibrium: at Qe marginal benefit equals marginal cost, which is allocative efficiency. If numbers are given, areas are half times base times height.",
+   "Explain why total surplus is highest at equilibrium: at Qe marginal benefit equals marginal cost, which is allocative efficiency. If numbers are given, areas are half times base times height (calculating surplus from a diagram is HL only).",
    "To evaluate, show how a change (higher demand, a tax, a price control) alters each surplus, note that a tax or price control also creates deadweight loss, and add that surplus ignores fairness and externalities."
   ]
  },
@@ -1937,7 +1937,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
   ],
   "seven": [
    "Distinguish clearly: a specific tax is a fixed sum per unit (parallel shift of S), an ad valorem tax is a percentage of price (S pivots, the gap widens as price rises). Use the VAT example.",
-   "Draw and label S and S plus tax, Pc, Pp, the new quantity, and shade consumer burden, producer burden and deadweight loss. If numbers are given: consumer burden = rise in price times new quantity, producer burden = fall in net price times new quantity, revenue = tax per unit times new quantity.",
+   "Draw and label S and S plus tax, Pc, Pp, the new quantity, and shade consumer burden, producer burden and deadweight loss. If numbers are given (calculations are HL only): consumer burden = rise in price times new quantity, producer burden = fall in net price times new quantity, revenue = tax per unit times new quantity.",
    "To evaluate, discuss elasticity, the fact that ad valorem taxes take more from higher-priced purchases, and whether the tax matches external costs."
   ]
  },
