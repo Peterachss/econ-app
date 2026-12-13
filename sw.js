@@ -2,8 +2,14 @@
 // Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
 // Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
 // econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
-const CACHE = 'econ-app-fe0a2c27';
+const CACHE = 'econ-app-4ef1d8b1';
 const OFFLINE = 'econ-slides-offline';
+// Google Fonts (Manrope, Inter) live on another origin. They are kept in their own cache, which survives app
+// updates, so the app keeps its typefaces with no connection.
+const FONTS = 'econ-fonts';
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+// The stylesheet the app links to (tools/build.js copies it from src/econ-app.html).
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap";
 const ASSETS = [
  "./",
  "./index.html",
@@ -17,8 +23,10 @@ const ASSETS = [
  "./assets/data/math.js?v=29136f42",
  "./assets/data/calc.js?v=2a5260ae",
  "./assets/data/drill.js?v=bf7a8f58",
- "./assets/data/study.js?v=623f98bf",
+ "./assets/data/papers.js?v=4bb5f5e3",
+ "./assets/data/study.js?v=ba0fc699",
  "./assets/data/progress.js?v=87575337",
+ "./assets/data/tracker.js?v=0cd198ab",
  "./assets/data/palette.js?v=754f9b30",
  "./assets/data/studio-plus.js?v=55c6c420",
  "./assets/data/examples.js?v=7ed372e2",
@@ -26,7 +34,7 @@ const ASSETS = [
  "./assets/data/videos-teacher.js?v=5f93f8ff",
  "./assets/data/pack-figs.js?v=04da86b9",
  "./assets/data/reading.js?v=89369b8f",
- "./assets/data/offline.js?v=7708a1bb",
+ "./assets/data/offline.js?v=3ed2199f",
  "./assets/data/pack-b1.js?v=074ea7e5",
  "./assets/data/pack-b2.js?v=2810cfb2",
  "./assets/data/pack-b3.js?v=ed34f888",
@@ -58,12 +66,15 @@ const NETWORK_TIMEOUT_MS = 5000;
 self.addEventListener('install', (e) => {
   // cache: 'reload' skips the browser's HTTP cache, so a fresh deploy never precaches an old page.
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map((u) => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting()));
+  // Best effort: fetch the font stylesheet and every font file it names now, so the first offline visit already
+  // has the right typefaces (including the Vietnamese subsets). A failure here never blocks the install.
+  e.waitUntil(warmFonts().catch(() => {}));
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== OFFLINE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== OFFLINE && k !== FONTS).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -75,10 +86,29 @@ const keep = (req, res) => {
 };
 const fromCache = (req) => caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true }));
 
+// Fonts: the cached copy first (font files never change at a given URL), refreshed in the background. The
+// stylesheet link has no crossorigin attribute, so its response is opaque (status 0): store that too.
+function warmFonts() {
+  if (!/^https:\/\/fonts\.googleapis\.com\//.test(FONT_CSS)) return Promise.resolve();
+  return caches.open(FONTS).then((c) => fetch(FONT_CSS).then((res) => {
+    if (!res.ok) return null;
+    return res.clone().text().then((css) => {
+      const files = (css.match(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g) || []).map((m) => m.slice(4, -1));
+      return Promise.all([c.put(FONT_CSS, res)].concat(files.map((f) => fetch(f).then((r) => (r.ok ? c.put(f, r) : null)).catch(() => null))));
+    });
+  }));
+}
+const fontFetch = (req) => caches.open(FONTS).then((c) => c.match(req, { ignoreVary: true }).then((hit) => {
+  const net = fetch(req).then((res) => { if (res && (res.ok || (res.type === 'opaque' && !hit))) c.put(req, res.clone()).catch(() => {}); return res; });
+  if (hit) { net.catch(() => {}); return hit; }
+  return net.catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+}));
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (FONT_HOSTS.includes(url.hostname)) { e.respondWith(fontFetch(req)); return; }
   if (url.origin !== self.location.origin) return;
 
   if (isSlide(url)) {

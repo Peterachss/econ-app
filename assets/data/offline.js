@@ -12,7 +12,7 @@
 
   // ---- Backup ----
   function savedKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && PREFIX.test(k)) out.push(k); } } catch (e) { /* storage blocked */ } return out.sort(); }
-  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress', 'rv-qstate-v1': 'Question bank progress' };
+  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress', 'rv-qstate-v1': 'Question bank progress', 'econ-visits-v1': 'Study tracker', 'econ-papers-v1': 'Exam paper marks' };
   const ICO = {
     down: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/>',
     up: '<path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14"/>',
@@ -20,7 +20,7 @@
     file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>'
   };
   const ico = k => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
-  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1', 'rv-qstate-v1'];
+  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1', 'rv-qstate-v1', 'econ-visits-v1', 'econ-papers-v1'];
   function itemCount(k) {
     let raw = null; try { raw = localStorage.getItem(k); } catch (e) { return 0; }
     try { const v = JSON.parse(raw); if (Array.isArray(v)) return v.length; if (v && typeof v === 'object') return Object.keys(v).length; } catch (e) { /* plain value */ }
@@ -47,7 +47,7 @@
   }
   // Each saved key has a known shape; a backup value of the wrong shape is skipped so no page breaks.
   const PLAIN = { 'econ-mode': /^(econ|biz|ess)$/, 'econ-lang': /^(en|vi)$/, 'econ-last': /^[\w-]{1,40}$/, 'econ-theme-v1': /^(light|dark)$/, 'econ-slide-view-v1': /^(grid|player)$/ };
-  const OBJ_OF_OBJ = /^(econ-bizund-v1|econ-concepts-v1|econ-srs-v1|econ-mistakes-v1|ess-und|rv-qstate-v1)$/;
+  const OBJ_OF_OBJ = /^(econ-bizund-v1|econ-concepts-v1|econ-srs-v1|econ-mistakes-v1|ess-und|rv-qstate-v1|econ-visits-v1|econ-papers-v1)$/;
   // Keys the app reads as one object of small values (studied topics, confidence, flashcard marks, flagged slides,
   // last slide per subject): a bare "true" or number would break the page that loads them.
   const OBJ = /^(econ-done|econ-confidence-v1|econ-fc-v1|econ-slide-flags-v1|econ-slide-last-v1)$/;
@@ -66,6 +66,8 @@
     if (OBJ_OF_OBJ.test(k) && !(isObj(v) && Object.values(v).every(isObj))) return false;
     if (OBJ.test(k) && !isObj(v)) return false;
     if (k === 'econ-mistakes-v1') return Object.values(v).every(x => fin(x.s));
+    if (k === 'econ-visits-v1') return Object.values(v).every(x => fin(x.n) && /^\d{4}-\d{2}-\d{2}$/.test(x.l));
+    if (k === 'econ-papers-v1') return Object.values(v).every(x => fin(x.s) && fin(x.m) && x.m > 0);
     if (k === 'rv-qstate-v1') return Object.values(v).every(x => optBool(x, 'd') && optBool(x, 'm'));
     if (OBJ_OF_OBJ.test(k)) return true;
     if (k === 'econ-slide-notes-v1' || k === 'econ-quiz') return isObj(v) && Object.values(v).every(x => typeof x === 'string');
@@ -138,10 +140,18 @@
       + '<div class="ui-progress" aria-hidden="true"><span data-offbar="' + sb + '" style="width:0%"></span></div></div>'
       + '<button type="button" class="ui-btn ui-btn-sec off-btn" data-off="' + sb + '">Save</button></li>';
   }
+  // The app itself (pages, practice, diagrams, progress) is cached by the service worker on the first visit;
+  // only the slide pictures need the Save buttons below.
+  function appReady() { try { return !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { return false; } }
+  function appStatusHTML() {
+    return appReady()
+      ? '<div class="ui-banner is-success off-app"><span>The app works offline on this device: notes, diagrams, practice and your progress. Videos need internet. Save slides below to take them too.</span></div>'
+      : '<div class="ui-banner is-info off-app"><span>Open the app once more with internet and it will be ready to use offline.</span></div>';
+  }
   function offlineSection() {
     const head = '<div class="bk-hd"><span class="bk-ic">' + ico('cloud') + '</span><div><h2 id="bk-h3">Slides offline</h2><p>Keep a subject\'s slides on this device for use without internet.</p></div></div>';
     if (!canCache()) return '<section class="ui-card bk-card" aria-labelledby="bk-h3">' + head + '<div class="ui-banner is-info">This browser cannot keep slides offline here.</div></section>';
-    return '<section class="ui-card bk-card bk-off" aria-labelledby="bk-h3">' + head + '<ul class="off-list">' + Object.keys(SUBJ).map(offRow).join('') + '</ul>'
+    return '<section class="ui-card bk-card bk-off" aria-labelledby="bk-h3">' + head + appStatusHTML() + '<ul class="off-list">' + Object.keys(SUBJ).map(offRow).join('') + '</ul>'
       + '<div class="off-usage"><div class="off-usage-t"><span>Storage used</span><span id="bk-usage">Checking...</span></div><div class="ui-progress is-thin" aria-hidden="true"><span id="bk-usebar" style="width:0%"></span></div></div></section>';
   }
   function setRow(sb, state, pct) {
@@ -234,5 +244,8 @@
   ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest && e.target.closest('[data-bk-drop]'); if (!d) return; e.preventDefault(); d.classList.add('is-over'); }));
   ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { const d = e.target.closest && e.target.closest('[data-bk-drop]'); if (!d) return; e.preventDefault(); d.classList.remove('is-over'); if (ev === 'drop' && e.dataTransfer && e.dataTransfer.files[0]) readBackup(e.dataTransfer.files[0]); }));
 
-  window.OFFLINE = { backupPage, decorate, usage, savedKeys };
+  // Tell the reader when the connection drops or comes back, so a missing video or slide is not a surprise.
+  window.addEventListener('offline', () => say('You are offline. Saved pages, practice and your progress still work.'));
+  window.addEventListener('online', () => say('Back online.'));
+  window.OFFLINE = { backupPage, decorate, usage, savedKeys, appReady };
 })();

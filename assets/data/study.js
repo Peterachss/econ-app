@@ -38,6 +38,17 @@
     return due.concat(fresh.slice(0, Math.max(0, NEW_PER_DAY - newToday)));
   }
   function dueCount() { return dueList().length; }
+  // A definition missed anywhere in practice (flashcards, Endless, Quiz, Fill the blank, exam papers) comes back
+  // in Due today: it is due now, its interval restarts and its ease drops, as an "Again" grade would. A term never
+  // seen before does not use up the day's new-card allowance, and a second miss on the same day costs no more ease.
+  function recordTerm(name, ok) {
+    if (ok) return false;
+    const x = terms().find(t => t[0] === name); if (!x) return false;
+    const s = load(KEY_SRS), k = tid(x), prev = has(s, k) && s[k] && typeof s[k] === 'object' ? s[k] : null;
+    const c = Object.assign({ ef: 2.5, n: 0, int: 0 }, prev), again = !!prev && prev.due === today() && !count(prev.n);
+    s[k] = Object.assign(c, { n: 0, int: 0, ef: again ? c.ef : Math.max(1.3, c.ef - 0.2), due: today(), miss: count(c.miss) + 1 });
+    return save(KEY_SRS, s);
+  }
   function misCount() { const m = load(KEY_MIS), pre = subj() + ':'; return Object.keys(m).filter(k => k.indexOf(pre) === 0).length; }
 
   function modesExtra(qmode) {
@@ -52,7 +63,7 @@
     if (!srsCur || srsSubj !== subj() || !list.some(x => tid(x) === tid(srsCur))) { srsCur = list[0]; srsSubj = subj(); srsShow = false; }
     const x = srsCur, c = load(KEY_SRS)[tid(x)];
     return head + '<p class="obj">' + list.length + ' cards due today. Say the definition in your head, then check.</p>' +
-      '<div class="sr-card"><p class="sr-tag">' + (c ? 'Review' : 'New card') + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</p><p class="sr-term">' + esc(x[0]) + '</p>' +
+      '<div class="sr-card"><p class="sr-tag">' + (c ? (c.miss && !count(c.n) ? 'Missed in practice' : 'Review') : 'New card') + (x[2] ? ' (' + esc(x[2]) + ')' : '') + '</p><p class="sr-term">' + esc(x[0]) + '</p>' +
       (srsShow ? '<p class="sr-def">' + (x[3] ? esc(defText(x)) : plain(x[1])) + '</p><p class="sr-ask">How well did you know it?</p><div class="sr-grades"><button type="button" data-sr="1">Again</button><button type="button" data-sr="3">Hard</button><button type="button" data-sr="4">Good</button><button type="button" data-sr="5">Easy</button></div>'
         : '<button type="button" class="sr-show" data-sr="show">Show definition</button>') + '</div>';
   }
@@ -149,12 +160,13 @@
     const f = e.target; if (!f.matches || !f.matches('[data-clz]')) return; e.preventDefault();
     const inp = document.getElementById('clz-in'); if (!inp || !clzCur) return;
     const ok = inp.value.trim().toLowerCase().replace(/[^a-z-]/g, '') === clzCur.ans.toLowerCase();
+    if (!ok) recordTerm(clzCur.term, false);
     const st = load(KEY_CLZ); st.total = count(st.total) + 1; st.right = count(st.right) + (ok ? 1 : 0); save(KEY_CLZ, st); clzRes = { ok }; rerender();
   });
 
   window.STUDY = {
     handles: m => ['due', 'mistakes', 'cloze', 'bank'].includes(m),
-    modesExtra, page, dueCount, misCount,
+    modesExtra, page, dueCount, misCount, recordTerm,
     // Called by the existing quiz handlers so missed answers land in the mistake notebook.
     recordMcq(gi, ok) { const m = load(KEY_MIS), k = subj() + ':mcq:' + gi; if (!ok) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } },
     recordRecall(id, got) { const m = load(KEY_MIS), k = subj() + ':recall:' + id; if (!got) { m[k] = { s: 0, t: today() }; save(KEY_MIS, m); } else if (has(m, k) && m[k] && typeof m[k] === 'object') { m[k].s = count(m[k].s) + 1; if (m[k].s >= 2) delete m[k]; save(KEY_MIS, m); } },
