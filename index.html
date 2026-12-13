@@ -265,18 +265,21 @@
 }
 /* Graph and figure plates: Economics graphs (.chart, .pp-graph), revision pack figures (svg.pf) and the graph key
    swatches sit on light paper in dark mode, with the light subject colours, so outlines and hairlines keep their contrast. */
-:root[data-theme="dark"] :is(.chart svg,.pp-graph svg,svg.pf,.key svg.sw){
+:root[data-theme="dark"] :is(.chart svg,.pp-graph svg,svg.pf,.key svg.sw,.rv-fw-grid svg){
   --bg:#ffffff;--surface:#ffffff;--surface-subtle:#f1f5f9;--canvas:#f4f4f4;
   --ink:#032254;--ink-2:#2e4871;--ink-3:#596d8e;--rule:#cbd5e1;--rule-faint:#e2e8f0;
   --subj:#b52209;--surface-tint:#f9edea;--green:#b52209;--mid:#c2410c;--curve2:#1976d2;
   --green-wash:rgba(181,34,9,.16);--curve2-wash:rgba(25,118,210,.22);
+  --on-subj:#ffffff;--hero-bg:#f9edea;--control-border-strong:#596d8e;--data-amber:#b45309;
+  --rv-blue:#1976d2;--rv-sky:#d4eaf8;--rv-sky-soft:rgba(212,234,248,.5);--rv-amber-bg:#fdf8ec;
+  --ok-bg:#ecfdf3;--ok-border:#12b76a;--ok-ink:#065f46;
   background:var(--bg);border-radius:var(--r-control);
 }
-:root[data-theme="dark"][data-subj="biz"] :is(.chart svg,.pp-graph svg,svg.pf,.key svg.sw){
-  --subj:#1d4ed8;--surface-tint:#eef3fb;--green:#1d4ed8;--mid:#6d28d9;--curve2:#0f766e;--green-wash:rgba(29,78,216,.16);--curve2-wash:rgba(15,118,110,.22);
+:root[data-theme="dark"][data-subj="biz"] :is(.chart svg,.pp-graph svg,svg.pf,.key svg.sw,.rv-fw-grid svg){
+  --hero-bg:#eef3fb;--subj:#1d4ed8;--surface-tint:#eef3fb;--green:#1d4ed8;--mid:#6d28d9;--curve2:#0f766e;--green-wash:rgba(29,78,216,.16);--curve2-wash:rgba(15,118,110,.22);
 }
-:root[data-theme="dark"][data-subj="ess"] :is(.chart svg,.pp-graph svg,svg.pf,.key svg.sw){
-  --subj:#157a4b;--surface-tint:#edf6f1;--green:#157a4b;--mid:#4d7c0f;--curve2:#1976d2;--green-wash:rgba(21,122,75,.16);--curve2-wash:rgba(25,118,210,.22);
+:root[data-theme="dark"][data-subj="ess"] :is(.chart svg,.pp-graph svg,svg.pf,.key svg.sw,.rv-fw-grid svg){
+  --hero-bg:#edf6f1;--subj:#157a4b;--surface-tint:#edf6f1;--green:#157a4b;--mid:#4d7c0f;--curve2:#1976d2;--green-wash:rgba(21,122,75,.16);--curve2-wash:rgba(25,118,210,.22);
 }
 /* ESS diagram plates: .ed computes its alias tokens (--line, --accent, --red-bg...) from the dark page tokens,
    so re-declare them on the plate itself, where they resolve against the light plate values above. */
@@ -2051,7 +2054,9 @@ math[display="block"]{display:block math;margin:0 auto;overflow-x:auto;overflow-
 .dg-chips .ui-chip{min-height:36px}
 .dg-dim .dg-part{opacity:.18;transition:opacity var(--t-pop) var(--ease)}
 .dg-dim .dg-part.is-on{opacity:1}
-.dg-badge{fill:var(--subj);stroke:var(--surface);stroke-width:1.5}
+/* Graph part badge; the halo is a filled disc behind it (not a stroke) so it separates the badge from curves */
+.dg-halo{fill:var(--surface);stroke:none}
+.dg-badge{fill:var(--subj);stroke:none}
 .dg-badge-t{fill:var(--on-subj);font:700 10px var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 @media (max-width:900px){.dg-wrap{grid-template-columns:minmax(0,1fr)}}
 @media (hover:hover) and (pointer:fine){.dg-li:hover{background:var(--surface-subtle);color:var(--ink)}}
@@ -2630,7 +2635,7 @@ function chartParts(s,uid){
   if((s.pts||[]).length){pt={id:'k'+(++n),n,kind:'point',name:(s.pts||[]).some(p=>!p.nodrop)?(s.xlabel?'Point on the graph. Dotted lines show its values on the axes':'Point on the graph. Dotted lines show its price and quantity on the axes'):'Marked point'};list.push(pt)}
   return {list,cur,area,pt}}
 const dgAttr=(kind,q)=>' data-kind="'+kind+'"'+(q?' data-part="'+q.id+'"':'');
-const dgBadge=(q,x,y)=>q?'<g class="dg-callout" data-part="'+q.id+'" aria-hidden="true"><circle class="dg-badge" cx="'+Math.min(Math.max(x,78),568).toFixed(1)+'" cy="'+Math.min(Math.max(y,14),340).toFixed(1)+'" r="9"/><text class="dg-badge-t" x="'+Math.min(Math.max(x,78),568).toFixed(1)+'" y="'+(Math.min(Math.max(y,14),340)+0.5).toFixed(1)+'">'+q.n+'</text></g>':'';
+const dgBadge=(q,x,y)=>q?'<g class="dg-callout" data-part="'+q.id+'" aria-hidden="true"><circle class="dg-halo" cx="'+Math.min(Math.max(x,78),568).toFixed(1)+'" cy="'+Math.min(Math.max(y,14),340).toFixed(1)+'" r="10.5"/><circle class="dg-badge" cx="'+Math.min(Math.max(x,78),568).toFixed(1)+'" cy="'+Math.min(Math.max(y,14),340).toFixed(1)+'" r="9"/><text class="dg-badge-t" x="'+Math.min(Math.max(x,78),568).toFixed(1)+'" y="'+(Math.min(Math.max(y,14),340)+0.5).toFixed(1)+'">'+q.n+'</text></g>':'';
 function render(s,uid){
   const P=chartParts(s,uid),badges=[];
   let o=`<svg viewBox="0 0 580 380" role="img" aria-label="${String(s.alt||'Economics graph').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"><defs><pattern id="h${uid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--green)" stroke-width="2" opacity=".85"/></pattern><clipPath id="cp${uid}"><rect x="68" y="16" width="492" height="317"/></clipPath><marker id="arr${uid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" style="fill:var(--ink)"/></marker></defs>`;
@@ -5376,10 +5381,10 @@ if(document.addEventListener){
           <div class="rv-panel-hd"><h3>Visual model: Hierarchy of objectives</h3><span style="font:600 12.5px var(--sans);color:var(--ink-3)">Click any tier to inspect</span></div>
           <div class="rv-fw-grid">
             <svg viewBox="0 0 460 280" role="img" aria-label="Hierarchy of business objectives pyramid">
-              <g data-fwi="0" style="cursor:pointer"><polygon points="154,22 306,22 330,86 130,86" style="fill:var(--subj);stroke:var(--bg);stroke-width:2"/><text x="230" y="60" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:13px">Vision</text></g>
-              <g data-fwi="1" style="cursor:pointer"><polygon points="130,86 330,86 364,146 96,146" style="fill:var(--rv-blue);stroke:var(--bg);stroke-width:2"/><text x="230" y="122" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:13px">Mission Statement</text></g>
-              <g data-fwi="2" style="cursor:pointer"><polygon points="96,146 364,146 396,204 64,204" style="fill:var(--rv-sky);stroke:var(--bg);stroke-width:2"/><text x="230" y="180" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:13px">Strategic Objectives</text></g>
-              <g data-fwi="3" style="cursor:pointer"><polygon points="64,204 396,204 428,262 32,262" style="fill:var(--canvas);stroke:var(--rule);stroke-width:1.5"/><text x="230" y="238" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:13px">Tactical Objectives</text></g>
+              <g data-fwi="0" style="cursor:pointer"><polygon points="154,22 306,22 329.6,85 130.4,85" style="fill:var(--subj);stroke:none"/><text x="230" y="60" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:13px">Vision</text></g>
+              <g data-fwi="1" style="cursor:pointer"><polygon points="129.4,87 330.6,87 363.4,145 96.6,145" style="fill:var(--rv-blue);stroke:none"/><text x="230" y="122" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:13px">Mission Statement</text></g>
+              <g data-fwi="2" style="cursor:pointer"><polygon points="95.4,147 364.6,147 395.4,203 64.6,203" style="fill:var(--rv-sky);stroke:none"/><text x="230" y="180" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:13px">Strategic Objectives</text></g>
+              <g data-fwi="3" style="cursor:pointer"><polygon points="63.4,205 396.6,205 428,262 32,262" style="fill:var(--canvas);stroke:var(--control-border-strong);stroke-width:1.5"/><text x="230" y="238" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:13px">Tactical Objectives</text></g>
             </svg>
             <div class="rv-fw-side" id="rv-fw-detail"><b>Vision</b><p style="margin:6px 0 0">${this.items[0].d}</p></div>
           </div>
@@ -5401,9 +5406,9 @@ if(document.addEventListener){
             <svg viewBox="0 0 460 280" role="img" aria-label="Mendelow stakeholder power and interest matrix">
               <text x="25" y="140" text-anchor="middle" transform="rotate(-90 25 140)" class="lbl">POWER</text>
               <text x="250" y="268" text-anchor="middle" class="lbl">INTEREST</text>
-              <g data-fwi="0" style="cursor:pointer"><rect x="65" y="20" width="180" height="106" rx="8" style="fill:var(--rv-amber-bg);stroke:var(--rv-amber);stroke-width:1.5"/><text x="155" y="68" text-anchor="middle" style="stroke:none;font-weight:700">Keep Satisfied</text><text x="155" y="88" text-anchor="middle" class="lbl" style="stroke:none">High Power · Low Interest</text></g>
+              <g data-fwi="0" style="cursor:pointer"><rect x="65" y="20" width="180" height="106" rx="8" style="fill:var(--rv-amber-bg);stroke:var(--data-amber);stroke-width:1.5"/><text x="155" y="68" text-anchor="middle" style="stroke:none;font-weight:700">Keep Satisfied</text><text x="155" y="88" text-anchor="middle" class="lbl" style="stroke:none">High Power · Low Interest</text></g>
               <g data-fwi="1" style="cursor:pointer"><rect x="255" y="20" width="180" height="106" rx="8" style="fill:var(--hero-bg);stroke:var(--subj);stroke-width:2"/><text x="345" y="68" text-anchor="middle" style="fill:var(--subj);stroke:none;font-weight:800">Manage Closely</text><text x="345" y="88" text-anchor="middle" class="lbl" style="stroke:none">High Power · High Interest</text></g>
-              <g data-fwi="2" style="cursor:pointer"><rect x="65" y="136" width="180" height="106" rx="8" style="fill:var(--canvas);stroke:var(--rule);stroke-width:1.5"/><text x="155" y="184" text-anchor="middle" style="stroke:none;font-weight:700">Monitor</text><text x="155" y="204" text-anchor="middle" class="lbl" style="stroke:none">Low Power · Low Interest</text></g>
+              <g data-fwi="2" style="cursor:pointer"><rect x="65" y="136" width="180" height="106" rx="8" style="fill:var(--canvas);stroke:var(--control-border-strong);stroke-width:1.5"/><text x="155" y="184" text-anchor="middle" style="stroke:none;font-weight:700">Monitor</text><text x="155" y="204" text-anchor="middle" class="lbl" style="stroke:none">Low Power · Low Interest</text></g>
               <g data-fwi="3" style="cursor:pointer"><rect x="255" y="136" width="180" height="106" rx="8" style="fill:var(--rv-sky-soft);stroke:var(--rv-blue);stroke-width:1.5"/><text x="345" y="184" text-anchor="middle" style="stroke:none;font-weight:700">Keep Informed</text><text x="345" y="204" text-anchor="middle" class="lbl" style="stroke:none">Low Power · High Interest</text></g>
             </svg>
             <div class="rv-fw-side" id="rv-fw-detail"><b>Manage closely (High power, High interest)</b><p style="margin:6px 0 0">${this.items[1].d}</p></div>
@@ -5425,11 +5430,11 @@ if(document.addEventListener){
           <div class="rv-panel-hd"><h3>Visual model: Maslow's hierarchy of needs</h3><span style="font:600 12.5px var(--sans);color:var(--ink-3)">Click any level to view workplace tools</span></div>
           <div class="rv-fw-grid">
             <svg viewBox="0 0 460 280" role="img" aria-label="Maslow five-tier hierarchy of needs pyramid">
-              <g data-fwi="0" style="cursor:pointer"><polygon points="148,18 312,18 338,68 122,68" style="fill:var(--subj);stroke:var(--bg);stroke-width:2"/><text x="230" y="48" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:12.5px">Self-actualisation</text></g>
-              <g data-fwi="1" style="cursor:pointer"><polygon points="122,68 338,68 364,118 96,118" style="fill:var(--rv-blue);stroke:var(--bg);stroke-width:2"/><text x="230" y="98" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:12.5px">Esteem needs</text></g>
-              <g data-fwi="2" style="cursor:pointer"><polygon points="96,118 364,118 390,168 70,168" style="fill:var(--rv-sky);stroke:var(--bg);stroke-width:2"/><text x="230" y="148" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:12.5px">Social &amp; belonging</text></g>
-              <g data-fwi="3" style="cursor:pointer"><polygon points="70,168 390,168 416,218 44,218" style="fill:var(--ok-bg);stroke:var(--bg);stroke-width:2"/><text x="230" y="198" text-anchor="middle" style="fill:var(--ok-ink);stroke:none;font-weight:700;font-size:12.5px">Safety &amp; security</text></g>
-              <g data-fwi="4" style="cursor:pointer"><polygon points="44,218 416,218 442,266 18,266" style="fill:var(--canvas);stroke:var(--rule);stroke-width:1.5"/><text x="230" y="246" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:12.5px">Physiological (pay, food, shelter)</text></g>
+              <g data-fwi="0" style="cursor:pointer"><polygon points="148,18 312,18 337.5,67 122.5,67" style="fill:var(--subj);stroke:none"/><text x="230" y="48" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:12.5px">Self-actualisation</text></g>
+              <g data-fwi="1" style="cursor:pointer"><polygon points="121.5,69 338.5,69 363.5,117 96.5,117" style="fill:var(--rv-blue);stroke:none"/><text x="230" y="98" text-anchor="middle" style="fill:var(--on-subj);stroke:none;font-weight:700;font-size:12.5px">Esteem needs</text></g>
+              <g data-fwi="2" style="cursor:pointer"><polygon points="95.5,119 364.5,119 389.5,167 70.5,167" style="fill:var(--rv-sky);stroke:none"/><text x="230" y="148" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:12.5px">Social &amp; belonging</text></g>
+              <g data-fwi="3" style="cursor:pointer"><polygon points="69.5,169 390.5,169 415.5,217 44.5,217" style="fill:var(--ok-bg);stroke:none"/><text x="230" y="198" text-anchor="middle" style="fill:var(--ok-ink);stroke:none;font-weight:700;font-size:12.5px">Safety &amp; security</text></g>
+              <g data-fwi="4" style="cursor:pointer"><polygon points="43.5,219 416.5,219 442,266 18,266" style="fill:var(--canvas);stroke:var(--control-border-strong);stroke-width:1.5"/><text x="230" y="246" text-anchor="middle" style="fill:var(--ink);stroke:none;font-weight:700;font-size:12.5px">Physiological (pay, food, shelter)</text></g>
             </svg>
             <div class="rv-fw-side" id="rv-fw-detail"><b>5. Self-actualisation</b><p style="margin:6px 0 0">${this.items[0].d}</p></div>
           </div>
