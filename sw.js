@@ -2,7 +2,7 @@
 // Pages, scripts and data: network first (falls back to the cache after 5 seconds or when offline).
 // Slide pictures: cache first (they never change). "Save slides offline" stores whole subjects in
 // econ-slides-offline, which survives app updates; those requests carry x-offline-save so they are not stored twice.
-const CACHE = 'econ-app-b05dcf32';
+const CACHE = 'econ-app-3ab29bb1';
 const OFFLINE = 'econ-slides-offline';
 // Google Fonts (Manrope, Inter) live on another origin. They are kept in their own cache, which survives app
 // updates, so the app keeps its typefaces with no connection.
@@ -31,6 +31,7 @@ const ASSETS = [
  "./assets/data/palette.js?v=d7b5b4ea",
  "./assets/data/studio-plus.js?v=55c6c420",
  "./assets/data/examples.js?v=7ed372e2",
+ "./assets/data/more-examples.js?v=d2962a4c",
  "./assets/data/videos.js?v=af26b1ff",
  "./assets/data/videos-teacher.js?v=5f93f8ff",
  "./assets/data/pack-figs.js?v=04da86b9",
