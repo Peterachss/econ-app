@@ -107,7 +107,7 @@
     b59: ['Explain two benefits of customer loyalty programmes.', 'Discuss the ethical implications of a business using big data about its customers.'],
     e11: ['Outline how an individual\'s environmental value system (EVS) is shaped by inputs. [4]', 'Discuss how different environmental value systems may lead to different responses to one named environmental issue.'],
     e12: ['Distinguish between transfers and transformations in a system, giving an example of each. [4]', 'Evaluate the use of models to understand environmental systems.'],
-    e13: ['Outline what is meant by natural capital and natural income. [4]', 'Evaluate the doughnut economics model as a way of achieving sustainability.'],
+    e13: ['Outline what is meant by an ecological footprint and why it is compared with biocapacity. [4]', 'Evaluate the doughnut economics model as a way of achieving sustainability.'],
     e21: ['Distinguish between the habitat and the niche of a species. [3]', 'Evaluate the methods used to estimate the size of animal populations.'],
     e22: ['Explain why energy is lost at each trophic level. [4]', 'Discuss the implications of energy loss along food chains for human food production.'],
     e23: ['Outline two ways in which human activities have changed the carbon cycle. [4]', 'Evaluate strategies to reduce carbon dioxide concentrations in the atmosphere.'],
@@ -122,7 +122,7 @@
     b34: ['pfp', 'retained'], b35: ['gpm', 'pm', 'roce', 'current', 'acid'], b36: ['stock-times', 'debtor', 'gearing'], b37: ['cash-close'], b38: ['payback', 'arr', 'npv'], b55: ['be-q', 'be-mos', 'be-profit', 'be-target'],
     e21: ['lincoln', 'simpson'], e22: ['npp', 'nsp', 'ecoeff']
   };
-  const HL_CALC = { npv: 1 };
+  const HL_CALC = { npv: 1, nsp: 1, ecoeff: 1 }; // nsp and ecoeff: ESS 2.2.24 and 2.2.28 are HL only
 
   // ---- Markbands, in our own words, modelled on how IB markbands are laid out ----
   const BANDS = {
@@ -336,7 +336,7 @@
     if (t.closest('[data-pp-save]')) { saveMark(); rerender('[data-pp-save]'); return; }
     if (t.closest('[data-pp-reset]')) { S.key = ''; rerender('[data-pp-paper="' + S.paper + '"]'); return; }
     const go = t.closest('[data-pp-go]');
-    if (go) { S.topic = go.getAttribute('data-pp-id'); S.paper = go.getAttribute('data-pp-go') === 'p2' ? 'p2' : 'p1'; try { qmode = 'papers'; } catch (err) { /* practice page not loaded */ } }
+    if (go) preset(go.getAttribute('data-pp-id'), go.getAttribute('data-pp-go'));
   });
   document.addEventListener('change', e => {
     const el = e.target; if (!el.matches) return;
@@ -362,5 +362,7 @@
     list.insertAdjacentHTML('beforebegin', '<div class="ui-banner is-info pp-go"><p><span>Practise this topic as a full exam question, with a mark scheme.</span></p><div class="pp-go-b"><a class="ui-btn ui-btn-sec" href="#quiz" data-pp-go="p1" data-pp-id="' + esc(id) + '">Paper 1 style</a><a class="ui-btn ui-btn-sec" href="#quiz" data-pp-go="p2" data-pp-id="' + esc(id) + '">Paper 2 style</a></div></div>');
   }
 
-  window.PAPERS = { page, build, decorate, termsOf, STEMS, BANDS, CALC };
+  // Open Exam papers on one topic and paper (also used by the Ctrl+K search).
+  function preset(id, paper) { S.topic = id; S.paper = paper === 'p2' ? 'p2' : 'p1'; try { qmode = 'papers'; } catch (err) { /* practice page not loaded */ } }
+  window.PAPERS = { page, build, decorate, termsOf, preset, STEMS, BANDS, CALC };
 })();

@@ -1236,7 +1236,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
    ]
   ],
   "seven": [
-   "Define sustainability, sustainable development, natural capital and natural income precisely. When given footprint data, say whether footprint or biocapacity is larger and what that means (overshoot or not).",
+   "Define sustainability, sustainable development, ecological footprint and biocapacity precisely. When given footprint data, say whether footprint or biocapacity is larger and what that means (overshoot or not).",
    "Evaluate indicators: GDP counts money transactions only and ignores natural capital loss, pollution costs, unpaid work and inequality, while footprints and planetary boundaries bring in environmental limits. Support the points with named data or a named country.",
    "Add environmental justice and transboundary spillovers (richer countries importing goods and outsourcing emissions, water use and waste) for a balanced evaluation that compares different perspectives."
   ]
@@ -2652,7 +2652,7 @@ window.TOPIC_BASIC = window.TOPIC_BASIC || {};
    ],
    [
     "Tools",
-    "The policy interest rate, buying or selling bonds (open market operations), reserve requirements and, in a crisis, quantitative easing."
+    "The policy interest rate, buying or selling bonds (open market operations), reserve requirements and, in a crisis, quantitative easing (these three tools are HL only)."
    ],
    [
     "The aim",

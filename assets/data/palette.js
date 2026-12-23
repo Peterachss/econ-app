@@ -73,6 +73,7 @@
     formula: 'Formula', formulas: 'Formula', equation: 'Formula', calc: 'Formula', calculator: 'Formula', calculate: 'Formula', ratio: 'Formula', ratios: 'Formula',
     diagram: 'Topic', graph: 'Topic', curve: 'Topic', shift: 'Topic',
     slide: 'Slide', slides: 'Slide', deck: 'Slide',
+    exam: 'Exam question', question: 'Exam question', questions: 'Exam question', paper: 'Exam question',
     example: 'Example', examples: 'Example', case: 'Example', study: 'Example',
     define: 'Term', definition: 'Term', meaning: 'Term', term: 'Term', terms: 'Term'
   };
@@ -213,6 +214,16 @@
         kw: name + ' formula', rank: 6
       });
     }));
+    // Exam papers: each topic's paper 1 and paper 2 stems. Opening one starts Exam papers on that topic.
+    const STEMS = (window.PAPERS && PAPERS.STEMS) || {};
+    ALL.forEach(t => {
+      const list = has(STEMS, t.id) && Array.isArray(STEMS[t.id]) ? STEMS[t.id] : [];
+      list.forEach((q, i) => {
+        if (typeof q !== 'string' || !q.trim()) return;
+        const stem = q.replace(/\s*\[\d+(?: marks?)?\]\s*$/, ''), lab = stem.charAt(0).toUpperCase() + stem.slice(1);
+        add({ kind: 'Exam question', s: subjOf(t), id: t.id, href: '#quiz', paper: i === 1 ? 'p2' : 'p1', label: lab.slice(0, 120), sub: (NUMS[t.id] ? NUMS[t.id] + ' ' : '') + t.title + (i === 1 ? ', paper 2 style' : ', paper 1 style'), text: stem, kw: t.title + ' exam question', rank: 4 });
+      });
+    });
     const exObj = window.EXAMPLES || {};
     if (exObj.ECON) Object.keys(exObj.ECON).forEach(tid => {
       const list = exObj.ECON[tid]; if (!Array.isArray(list)) return;
@@ -293,7 +304,7 @@
   }
   function pushRecent(it) {
     if (!it || !it.label || !it.href) return;
-    const item = { kind: it.kind, s: it.s || '', id: it.id || '', href: it.href, label: it.label, sub: it.sub || '', term: it.term || '', calcKey: it.calcKey || '' };
+    const item = { kind: it.kind, s: it.s || '', id: it.id || '', href: it.href, label: it.label, sub: it.sub || '', term: it.term || '', calcKey: it.calcKey || '', paper: it.paper || '' };
     const next = [item, ...recent().filter(x => !(x.href === item.href && x.label === item.label))].slice(0, 5);
     try { localStorage.setItem(K_REC, JSON.stringify(next)); } catch (e) {}
   }
@@ -334,6 +345,7 @@
     if (q && q.value) { q.value = ''; if (typeof applySearch === 'function') applySearch(''); }
     const sg = document.getElementById('sugg');
     if (sg) sg.hidden = true;
+    if (it.kind === 'Exam question' && window.PAPERS && PAPERS.preset) PAPERS.preset(it.id, it.paper);
     if (location.hash === it.href) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = it.href.slice(1);
     if (it.kind === 'Term') setTimeout(() => {
       const want = norm(it.term || it.label), b = Array.from(document.querySelectorAll('#main td b')).find(x => norm(x.textContent) === want);

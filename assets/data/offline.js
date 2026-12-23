@@ -12,7 +12,7 @@
 
   // ---- Backup ----
   function savedKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && PREFIX.test(k)) out.push(k); } } catch (e) { /* storage blocked */ } return out.sort(); }
-  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress', 'rv-qstate-v1': 'Question bank progress', 'econ-visits-v1': 'Study tracker', 'econ-papers-v1': 'Exam paper marks' };
+  const LABELS = { 'econ-done': 'Studied topics', 'econ-quiz': 'Self-test results', 'econ-srs-v1': 'Due today (spaced repetition)', 'econ-mistakes-v1': 'Mistakes notebook', 'econ-slide-notes-v1': 'Slide notes', 'econ-slide-flags-v1': 'Flagged slides', 'econ-confidence-v1': 'Confidence', 'econ-bizund-v1': 'Business checklist', 'ess-und': 'ESS checklist', 'econ-cards-v1': 'Your flashcards', 'econ-concepts-v1': 'Concept plans', 'econ-level-v1': 'Level filter', 'econ-theme-v1': 'Theme', 'econ-mode': 'Subject', 'econ-lang': 'Language', 'econ-fc-v1': 'Flashcard progress', 'rv-qstate-v1': 'Question bank progress', 'econ-visits-v1': 'Study tracker', 'econ-papers-v1': 'Exam paper marks', 'econ-plan-v1': 'Exam dates and daily plan' };
   const ICO = {
     down: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/>',
     up: '<path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14"/>',
@@ -20,7 +20,7 @@
     file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>'
   };
   const ico = k => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
-  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1', 'rv-qstate-v1', 'econ-visits-v1', 'econ-papers-v1'];
+  const SHOWN = ['econ-confidence-v1', 'econ-done', 'econ-lang', 'econ-level-v1', 'econ-mode', 'econ-slide-notes-v1', 'econ-theme-v1', 'econ-quiz', 'econ-srs-v1', 'econ-mistakes-v1', 'econ-slide-flags-v1', 'econ-cards-v1', 'econ-bizund-v1', 'ess-und', 'econ-concepts-v1', 'econ-fc-v1', 'rv-qstate-v1', 'econ-visits-v1', 'econ-papers-v1', 'econ-plan-v1'];
   function itemCount(k) {
     let raw = null; try { raw = localStorage.getItem(k); } catch (e) { return 0; }
     try { const v = JSON.parse(raw); if (Array.isArray(v)) return v.length; if (v && typeof v === 'object') return Object.keys(v).length; } catch (e) { /* plain value */ }
